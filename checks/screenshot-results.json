@@ -1,0 +1,24 @@
+[
+  {
+    "language": "ko",
+    "kept_search_term": true,
+    "invalid_date_retains_title": true,
+    "no_due_date_recovered": true,
+    "edit_invalid_date_recovered": true,
+    "stale_disconnect_writes": 0,
+    "chat_membership_change_visible": true,
+    "reordered_recipients_ignored": true,
+    "recipient_only_change_verified": true
+  },
+  {
+    "language": "en",
+    "kept_search_term": true,
+    "invalid_date_retains_title": true,
+    "no_due_date_recovered": true,
+    "edit_invalid_date_recovered": true,
+    "stale_disconnect_writes": 0,
+    "chat_membership_change_visible": true,
+    "reordered_recipients_ignored": true,
+    "recipient_only_change_verified": true
+  }
+]

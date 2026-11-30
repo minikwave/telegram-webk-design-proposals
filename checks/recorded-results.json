@@ -1,0 +1,24 @@
+{
+  "bot": {
+    "disconnect_writes": 0,
+    "still_connected": true,
+    "added": "Transfer Stars",
+    "removed": "Reply to Messages",
+    "uncaught_errors": [],
+    "external_requests": []
+  },
+  "topics": {
+    "restored_query": "weekend-route",
+    "restored_focused_message": 74,
+    "captionless_pdf": true,
+    "uncaught_errors": [],
+    "external_requests": []
+  },
+  "follow": {
+    "done_then_reopened": true,
+    "original_message_focused": true,
+    "source_text_contains": "North Gate",
+    "uncaught_errors": [],
+    "external_requests": []
+  }
+}

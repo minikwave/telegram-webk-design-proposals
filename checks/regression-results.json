@@ -1,0 +1,50 @@
+[
+  {
+    "language": "en",
+    "width": 480,
+    "theme": "light",
+    "stale_writes": 0,
+    "ordinary_writes": 1,
+    "granted_and_revoked_displayed": true,
+    "repeat_clears_diff": true,
+    "replacement_blocks_write": true,
+    "file_download_matches": true,
+    "focus_ring_restored": true,
+    "task_survives_tab_reload": true,
+    "task_reopened_original_focused": true,
+    "script_errors": [],
+    "external_requests": []
+  },
+  {
+    "language": "ko",
+    "width": 320,
+    "theme": "dark",
+    "stale_writes": 0,
+    "ordinary_writes": 1,
+    "granted_and_revoked_displayed": true,
+    "repeat_clears_diff": true,
+    "replacement_blocks_write": true,
+    "file_download_matches": true,
+    "focus_ring_restored": true,
+    "task_survives_tab_reload": true,
+    "task_reopened_original_focused": true,
+    "script_errors": [],
+    "external_requests": []
+  },
+  {
+    "language": "en",
+    "width": 1280,
+    "theme": "dark",
+    "stale_writes": 0,
+    "ordinary_writes": 1,
+    "granted_and_revoked_displayed": true,
+    "repeat_clears_diff": true,
+    "replacement_blocks_write": true,
+    "file_download_matches": true,
+    "focus_ring_restored": true,
+    "task_survives_tab_reload": true,
+    "task_reopened_original_focused": true,
+    "script_errors": [],
+    "external_requests": []
+  }
+]

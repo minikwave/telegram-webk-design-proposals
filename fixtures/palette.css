@@ -1,0 +1,67 @@
+/* Experiment B. Edit these pairs, rebuild B.html, then compare on the same screen. */
+:root {
+  --lab-action: #146C9C;
+  --lab-on-action: #FFFFFF;
+  --lab-action-surface: #E6F3FA;
+  --lab-done: #176951;
+  --lab-done-surface: #E5F5EE;
+  --lab-review: #805000;
+  --lab-review-surface: #FFF1D4;
+  --lab-danger: #AA343C;
+  --lab-on-danger: #FFFFFF;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --lab-action: #80CAFF;
+    --lab-on-action: #102433;
+    --lab-action-surface: #19384A;
+    --lab-done: #86D9B7;
+    --lab-done-surface: #16382C;
+    --lab-review: #F6CD83;
+    --lab-review-surface: #403119;
+    --lab-danger: #FFB0AC;
+    --lab-on-danger: #361819;
+  }
+}
+/* Let the system's high-contrast palette and the original UI rules take precedence. */
+@media (forced-colors: none) {
+  :root {
+    --primary-color: var(--lab-action);
+    --warning-color: var(--lab-review);
+    --danger-color: var(--lab-danger);
+  }
+  .topic-lens-primary,
+  :root .sourcebound-dialog .sourcebound-body > .sourcebound-save {
+    background: var(--lab-action);
+    color: var(--lab-on-action);
+    border-color: var(--lab-action);
+  }
+  #map-download:not([hidden]) {
+    box-sizing: border-box;
+    border-radius: .5rem;
+    padding: .65rem .8rem;
+    color: var(--lab-action);
+    background: var(--lab-action-surface);
+    text-decoration: underline;
+    text-underline-offset: .17em;
+  }
+  .sourcebound-item[data-status=done] {border-inline-start-color: var(--lab-done);}
+  .sourcebound-item[data-status=done] .sourcebound-state,
+  .authority-lens-added {
+    border-radius: .4rem;
+    padding: .1rem .45rem;
+  }
+  .sourcebound-item[data-status=done] .sourcebound-state {
+    color: var(--lab-done);
+    background: var(--lab-done-surface);
+  }
+  .authority-lens-added,
+  .authority-lens-status[data-review=changed] {
+    color: var(--lab-review);
+    background-color: var(--lab-review-surface);
+  }
+  :root .authority-lens-controls button:nth-child(3) {
+    color: var(--lab-on-danger);
+    background-color: var(--lab-danger);
+  }
+}

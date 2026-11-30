@@ -1,0 +1,89 @@
+{
+  "upstream": "4cef169d5e1657e26440020c617f413927b50dfa",
+  "platform": "Windows x64",
+  "delivered_client": "Web K",
+  "patch_preimages_verified": true,
+  "postimages_match_all_57_files": true,
+  "unit_files": 10,
+  "unit_tests_passed": 152,
+  "unit_tests_failed": 0,
+  "unit_tests_skipped": 0,
+  "unit_process_timezone": "America/New_York",
+  "full_webk_vite_production_bundle": true,
+  "upstream_bundle_checker": "checked 680 chunks, no miscompiled defaults and no lost string literals",
+  "project_wide_typecheck": {
+    "success": true,
+    "upstream_diagnostics_before_fix": 6,
+    "diagnostics": [],
+    "compatibility_patch": "WebK-Typecheck.patch",
+    "compatibility_test_files": 3,
+    "offline_compatibility_tests_passed": 47,
+    "account_backed_bot_photo_test_run": false
+  },
+  "sample_rebuilds": 3,
+  "video_metadata": {
+    "bot": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 720,
+          "height": 1120,
+          "r_frame_rate": "25/1"
+        }
+      ],
+      "format": {
+        "duration": "13.960000"
+      }
+    },
+    "topics": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 720,
+          "height": 1120,
+          "r_frame_rate": "25/1"
+        }
+      ],
+      "format": {
+        "duration": "17.520000"
+      }
+    },
+    "follow": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 720,
+          "height": 1120,
+          "r_frame_rate": "25/1"
+        }
+      ],
+      "format": {
+        "duration": "16.840000"
+      }
+    }
+  },
+  "authenticated_account_test": false,
+  "live_business_bot_test": false,
+  "production_bundle_browser_smoke": {
+    "isolated_context": true,
+    "external_requests_blocked": true,
+    "title": "Telegram Web",
+    "qr_and_phone_entry_rendered": true,
+    "phone_number_input_rendered_after_click": true
+  },
+  "bilingual_product_screenshots": 16,
+  "windows_browser_regression": {
+    "bundled_chromium_configurations_passed": 3,
+    "installed_chrome_configurations_passed": 3,
+    "firefox": "isolated profile startup timed out before scenarios",
+    "edge": "browser closed during automated startup before scenarios"
+  },
+  "feature_postimages_verified": 57,
+  "compatibility_patch_preimages_verified": 3
+}

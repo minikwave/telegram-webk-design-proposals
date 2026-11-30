@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Business bot access · Telegram Design Lab</title><style>
+:root{--primary-color:#176795;--primary-text-color:#192d34;--secondary-text-color:#405965;--surface-color:#fff;--background-color:#eef4f6;--border-color:#c4d0d5;--danger-color:#a82e2c;font:16px/1.45 system-ui;color:#192d34;background:#eef4f6}*{box-sizing:border-box}body{margin:0}main{max-width:530px;margin:8vh auto;padding:28px}h1{font-size:clamp(2.05rem,7vw,3rem);letter-spacing:-.045em;line-height:1.08;margin:15px 0}.eyebrow{font-size:.75rem;font-weight:730;letter-spacing:.08em;color:#43616f}p{color:#415e6a}section{background:white;border:1px solid #c6d4d9;padding:22px;border-radius:20px;margin-top:25px}label{display:grid;gap:8px;font-size:.92rem;font-weight:650;margin:0 0 16px}button,select{font:inherit;min-height:44px}select{width:100%;border:1px solid #a9bec8;padding:6px 9px;border-radius:8px;color:#192d34;background:white}main button{background:#176795;color:white;border:0;border-radius:9px;padding:0 17px;margin:2px 0}small{display:block;margin-top:14px;color:#526975}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --primary-color: #92cfff;
+    --primary-text-color: #eef5f6;
+    --secondary-text-color: #b8cbd0;
+    --surface-color: #1c303c;
+    --background-color: #12232d;
+    --border-color: #536c76;
+    --danger-color: #ffb4ac;
+    color: var(--primary-text-color);
+    background: var(--background-color);
+  }
+  .eyebrow, main p, main small { color: var(--secondary-text-color); }
+  main section, main select { background: var(--surface-color); border-color: var(--border-color); }
+  main select { color: var(--primary-text-color); }
+  main button { background: var(--primary-color); color: #102333; }
+  .authority-lens-body { background: var(--surface-color); border-color: var(--border-color); }
+  :root .authority-lens-controls button:nth-child(3) { color: #311211; }
+}
+details {margin-top: 18px;}
+summary {cursor:pointer;}
+</style></head><body><main><div class="eyebrow">TELEGRAM WEB K · LOCAL SAMPLE</div><h1>Business bot access</h1><p>Review what a connected bot can do before you disconnect it.</p><section><button id="open">Review bot access</button><details><summary>Demo settings</summary><label>Test scenario<select id="mode"><option value="guided">Access changes during review</option><option value="lost">Response lost after disconnect</option><option value="lost-kept">Response lost, bot still connected</option><option value="ordinary">Standard disconnect</option><option value="offline">Verification unavailable</option></select></label></details><small>Local simulation · Synthetic account and chats</small></section></main></body></html>

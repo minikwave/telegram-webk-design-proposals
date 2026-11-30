@@ -1,0 +1,50 @@
+/* Native Web K shared interaction primitives. Scoped, GPL-3.0-only.
+   Does not introduce a competing brand inside Telegram. */
+:where(.topic-lens-panel,.sourcebound-dialog,.authority-lens-dialog) {
+  --lens-border: var(--border-color, rgba(140,155,168,.3));
+  --lens-surface: var(--surface-color, var(--background-color));
+  --lens-text: var(--primary-text-color, inherit);
+  --lens-accent: var(--primary-color, #3390ec);
+  color: var(--lens-text);
+  background: var(--lens-surface);
+  border-color: var(--lens-border);
+  font-family: inherit;
+  box-sizing: border-box;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  -webkit-overflow-scrolling: touch;
+}
+:where(.topic-lens-panel,.sourcebound-dialog,.authority-lens-dialog) *,
+:where(.topic-lens-panel,.sourcebound-dialog,.authority-lens-dialog) *::before,
+:where(.topic-lens-panel,.sourcebound-dialog,.authority-lens-dialog) *::after { box-sizing: border-box; }
+:where(.topic-lens-panel,.sourcebound-dialog,.authority-lens-dialog) button:not(:disabled) { -webkit-tap-highlight-color: transparent; }
+:where(.topic-lens-panel,.sourcebound-dialog,.authority-lens-dialog) :is(button,input,select,summary,a):focus-visible {
+  outline: 3px solid var(--lens-accent); outline-offset: 2px;
+}
+:where(.topic-lens-panel,.sourcebound-dialog,.authority-lens-dialog) :is(button,input,select) {
+  max-inline-size: 100%;
+}
+:where(.topic-lens-panel,.sourcebound-dialog,.authority-lens-dialog) :is(button,input,select):disabled {
+  opacity: .55; cursor: not-allowed;
+}
+@media (max-width: 600px) {
+  :where(.topic-lens-panel,.sourcebound-dialog,.authority-lens-dialog) {
+    max-block-size: calc(100dvh - env(safe-area-inset-top) - 14px);
+    padding-block-end: max(12px, env(safe-area-inset-bottom));
+  }
+}
+@media (forced-colors: active) {
+  :where(.topic-lens-panel,.sourcebound-dialog,.authority-lens-dialog) {
+    border: 1px solid CanvasText;
+  }
+  :where(.topic-lens-panel,.sourcebound-dialog,.authority-lens-dialog) :is(button,input,select) {
+    border: 1px solid ButtonText;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :where(.topic-lens-panel,.sourcebound-dialog,.authority-lens-dialog) *,
+  :where(.topic-lens-panel,.sourcebound-dialog,.authority-lens-dialog) *::before,
+  :where(.topic-lens-panel,.sourcebound-dialog,.authority-lens-dialog) *::after {
+    animation: none!important; transition: none!important;
+  }
+}

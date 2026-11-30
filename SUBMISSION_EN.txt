@@ -1,0 +1,13 @@
+Hi Telegram Designers,
+
+We built three proposals for Telegram Web K. Each film was recorded from the working implementation with local sample data.
+
+Business bot access review — If a bot’s access changes while someone is confirming a disconnect, the request stops. A fresh review shows the changed chat selection and the permissions that were granted or removed.
+
+Personal topics — If a PDF is in another topic, widen the search without retyping. Open the file’s original message, then return to the exact result with keyboard focus restored.
+
+Message follow-ups — Turn a message into a private task. If you enter an incomplete date, finish it or choose No due date without losing the title. Complete or reopen the task and jump back to the message.
+
+The accompanying package includes the three MP4s, the source changes against a pinned Web K commit and a runnable demo for each proposal. Open index.html to try them. Live account and business-bot testing is pending.
+
+Blockwave Labs

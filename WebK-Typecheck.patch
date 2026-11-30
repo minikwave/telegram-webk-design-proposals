@@ -1,0 +1,66 @@
+diff --git a/src/tests/api/botProfilePhoto.test.ts b/src/tests/api/botProfilePhoto.test.ts
+index 654f6d536346c6f907badbe5913ca7369739d061..c27cd03536832a45dde048a89c5b717043b576d0 100644
+--- a/src/tests/api/botProfilePhoto.test.ts
++++ b/src/tests/api/botProfilePhoto.test.ts
+@@ -42,7 +42,7 @@ describeOrSkip('bot profile photo', () => {
+     // 1. upload.saveFilePart* -> InputFile
+     const bytes = readFileSync('public/assets/img/logo_512.png');
+     const inputFile = await client.managers.apiFileManager.upload({
+-      file: new Blob([bytes], {type: 'image/png'}),
++      file: new Blob([new Uint8Array(bytes)], {type: 'image/png'}),
+       fileName: 'avatar.png'
+     });
+     console.log('  uploaded', inputFile._, 'parts:', (inputFile as any).parts);
+@@ -82,7 +82,7 @@ describeOrSkip('bot profile photo', () => {
+ 
+     const bytes = readFileSync('public/assets/img/logo_512.png');
+     const file = await client.managers.apiFileManager.upload({
+-      file: new Blob([bytes], {type: 'image/png'}),
++      file: new Blob([new Uint8Array(bytes)], {type: 'image/png'}),
+       fileName: 'avatar.png'
+     });
+     await client.managers.appProfileManager.uploadProfilePhoto({file, botId});
+diff --git a/src/tests/audioTags.test.ts b/src/tests/audioTags.test.ts
+index 34da9f41427f39daffef562de9911606c6a6f1ce..e2580a664621d90b096a24f92fdbf7474f782446 100644
+--- a/src/tests/audioTags.test.ts
++++ b/src/tests/audioTags.test.ts
+@@ -52,7 +52,7 @@ describe('readAudioTags', () => {
+   test.each(TAGGED_AUDIO)('reads $file', async({file, type, title}) => {
+     vi.spyOn(console, 'warn').mockImplementation(noop);
+     const bytes = readFileSync(`src/tests/fixtures/audio/${file}`);
+-    await expect(readAudioTags(new File([bytes], file, {type}))).resolves.toMatchObject({title, performer: TAGGED_AUDIO_PERFORMER});
++    await expect(readAudioTags(new File([new Uint8Array(bytes)], file, {type}))).resolves.toMatchObject({title, performer: TAGGED_AUDIO_PERFORMER});
+   });
+ 
+   // * the cover the shipped mediabunny takes out (patches/mediabunny.patch) is the picture whole: its type, and the
+@@ -60,7 +60,7 @@ describe('readAudioTags', () => {
+   test.each(TAGGED_AUDIO.filter(({cover}) => cover))('takes the whole cover out of $file', async({file, type}) => {
+     const {Input, BlobSource, ALL_FORMATS} = await import('mediabunny');
+     const bytes = readFileSync(`src/tests/fixtures/audio/${file}`);
+-    const input = new Input({source: new BlobSource(new File([bytes], file, {type})), formats: ALL_FORMATS});
++    const input = new Input({source: new BlobSource(new File([new Uint8Array(bytes)], file, {type})), formats: ALL_FORMATS});
+     const [image] = (await input.getMetadataTags()).images;
+     input.dispose();
+     const [start, end] = image.mimeType === 'image/png' ? [[0x89, 0x50], [0x60, 0x82]] : [[0xFF, 0xD8], [0xFF, 0xD9]];
+diff --git a/src/tests/widgetSandboxEngine.test.ts b/src/tests/widgetSandboxEngine.test.ts
+index a27e7d4a00f5fbe7d9f83d1836c97837e1d8dd7c..9509cc76b60e2b9ed9325d4cee4242319363cb45 100644
+--- a/src/tests/widgetSandboxEngine.test.ts
++++ b/src/tests/widgetSandboxEngine.test.ts
+@@ -38,7 +38,7 @@ const sliceOf = (kind: 'jspi' | 'asyncify') => LIMIT_DEFAULTS.cpuLimitMs * (kind
+  */
+ async function runTogether(kind: 'jspi' | 'asyncify', work: (number | [number, number])[], ask = true) {
+   const count = work.length;
+-  const module = await WebAssembly.compile(fs.readFileSync(path.join(WASM, kind === 'jspi' ? 'emscripten-module.wasm' : 'emscripten-module.asyncify.wasm')));
++  const module = await WebAssembly.compile(new Uint8Array(fs.readFileSync(path.join(WASM, kind === 'jspi' ? 'emscripten-module.wasm' : 'emscripten-module.asyncify.wasm'))));
+   const snapshot = await takeSnapshot(module, BUNDLE);
+   const config = {...LIMIT_DEFAULTS, visible: true, viewport: {innerWidth: 300, innerHeight: 300, dpr: 1}, theme: 'light'};
+   const answers: (() => void)[] = [];
+@@ -245,7 +245,7 @@ describe('a glue that was stopped (host/glue.ts)', () => {
+   const config = {...LIMIT_DEFAULTS, visible: true, viewport: {innerWidth: 300, innerHeight: 300, dpr: 1}, theme: 'light'};
+ 
+   it('does not keep a VM handed to it after', async() => {
+-    const module = await WebAssembly.compile(fs.readFileSync(path.join(WASM, 'emscripten-module.wasm')));
++    const module = await WebAssembly.compile(new Uint8Array(fs.readFileSync(path.join(WASM, 'emscripten-module.wasm'))));
+     const snapshot = await takeSnapshot(module, BUNDLE);
+     const posted: string[] = [];
+     const glue = createGlue({post: (msg) => posted.push(msg.type), query: () => ({json: '{}'})});

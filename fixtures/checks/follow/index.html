@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Message Follow-ups · Local demo</title>
+<style>
+:root{color-scheme:light;--primary-color:#126b98;--light-primary-color:#e4f1f8;--primary-text-color:#172936;--secondary-text-color:#475d6b;--surface-color:#fff;--background-color:#f4f7f8;--border-color:#c9d6db;--danger-color:#9e3732;font:16px/1.45 system-ui,sans-serif;color:var(--primary-text-color);background:#dbe5e3}
+*{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,summary:focus-visible{outline:3px solid var(--primary-color);outline-offset:2px}
+main{max-width:680px;margin:auto;min-height:100dvh;position:relative;background:linear-gradient(160deg,#d9e9e2,#e9efde 60%,#dce9e3)}
+.chat-top{box-shadow:0 1px 8px #19392e0c;display:flex;align-items:center;gap:12px;padding:12px 16px;position:sticky;inset-block-start:0;z-index:1;background:var(--surface-color);border-bottom:1px solid var(--border-color)}
+.avatar{flex:none;width:42px;height:42px;display:grid;place-items:center;border-radius:50%;background:#24695d;color:#fff;font-weight:700;letter-spacing:-1px}
+h1{font-size:19px;line-height:1.25;margin:0}.chat-top p{margin:2px 0 0;font-size:12px;color:var(--secondary-text-color)}
+.menu-trigger,.more{min-width:44px;min-height:44px;padding:0;border:none;background:transparent;color:#405762;border-radius:50%;font-size:22px}
+.menu-trigger{margin-inline-start:auto}#friday:not([hidden]){display:contents}.chat-log{padding:20px 14px 14px;display:grid;gap:13px}
+.day{justify-self:center;color:#fff;background:#516b60;font-size:12px;font-weight:600;border-radius:20px;padding:3px 12px}
+.bubble{max-width:94%;padding:9px 14px;border-radius:14px 14px 14px 4px;justify-self:start;background:#fff;box-shadow:0 1px 3px #273c3a26}
+.bubble p{margin:3px 0;font-size:16px;line-height:1.4}.name{color:#246459;font-size:13px;font-weight:700}.time{display:block;text-align:end;font-size:11px;color:#596d73}
+.message-row{display:flex;align-items:center;gap:4px}.bubble[data-focus]{outline:3px solid #167969;outline-offset:2px}
+.reply{justify-self:end;border-radius:14px 14px 4px 14px;background:#d5ecca}
+.menu{background:var(--surface-color);position:absolute;inset-inline-end:14px;z-index:4;border:1px solid var(--border-color);box-shadow:0 6px 22px #263b4933;border-radius:12px;padding:4px;min-width:188px}
+.menu button{border:0;background:transparent;border-radius:8px;min-height:46px;text-align:start;padding:8px 12px;width:100%;color:var(--primary-text-color)}
+.menu button:hover{background:var(--light-primary-color)}.preview-tools{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 14px;color:#344f45}
+.preview-tools button{min-height:44px;border:none;border-radius:22px;padding:6px 12px;color:inherit;background:#ffffffb8;font-size:13px;font-weight:600}
+.preview-tools .language{margin-inline-start:auto}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--surface-color:#202b34;--background-color:#172129;--primary-color:#74c5f3;--light-primary-color:#294353;--primary-text-color:#f2f5f6;--secondary-text-color:#b7c6cd;--border-color:#485a64;--danger-color:#ffaca8;background:#151e22}main{background:linear-gradient(160deg,#19332e,#203935)}.bubble{background:#273a3e}.reply{background:#34534b}.name{color:#98dcce}.time,.more,.menu-trigger{color:#c0d3d4}.preview-tools button{background:#293e3e;color:#e6f3ef}body>.sourcebound-dialog .sourcebound-body>.sourcebound-save{color:#132433}.bubble[data-focus]{outline-color:#87d9c5}}
+</style></head><body><main><header class="chat-top"><span class="avatar" aria-hidden="true">WH</span><div><h1 data-copy="group">Weekend hike</h1><p data-copy="sample">Sample conversation · Web K demo</p></div><button class="menu-trigger" id="chat-actions" aria-label="Chat actions" aria-expanded="false">⋮</button></header>
+<section class="chat-log" aria-label="Sample messages"><span class="day" data-copy="date">Thu, Nov 26</span><div class="bubble"><span class="name">Maya</span><p data-copy="trail">The lakeside trail is open again.</p><span class="time">09:40</span></div>
+<div class="bubble" id="source" tabindex="-1"><span class="name">Noah</span><div class="message-row"><p data-copy="request">Could you confirm the meeting point by Friday? North Gate at 9:00?</p><button class="more" id="msg-actions" aria-label="Message actions" aria-expanded="false">⋮</button></div><span class="time">09:42</span></div>
+<div class="bubble reply"><p data-copy="thanks">Thanks for organizing!</p><span class="time">09:44</span></div><div id="friday" hidden><span class="day" data-copy="friday">Fri, Nov 27</span>
+<div class="bubble"><span class="name">Maya</span><p data-copy="map">I downloaded the trail map.</p><span class="time">08:04</span></div>
+<div class="bubble reply"><p data-copy="rain">Great. Looks clear for tomorrow.</p><span class="time">08:06</span></div>
+<div class="bubble"><span class="name">Noah</span><p data-copy="water">I’ll bring extra water.</p><span class="time">08:12</span></div>
+<div class="bubble"><span class="name">Maya</span><p data-copy="train">We can catch the same train back.</p><span class="time">08:18</span></div>
+</div></section><div class="menu" id="menu" hidden></div>
+<footer class="preview-tools"><button id="try-message" data-copy="try">Try the message menu</button><button class="language" id="language" lang="ko">한국어</button></footer></main><noscript>Enable JavaScript to try the local preview.</noscript></body></html>

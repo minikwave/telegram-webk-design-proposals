@@ -1,0 +1,191 @@
+@use '../../nativeLensPrimitives.scss';
+/* Topic Lens — original optional Telegram Web K client contribution. GPL-3.0-only. */
+.topic-lens-root {
+  position: relative;
+  padding: .25rem .6rem;
+  border-block-end: 1px solid var(--border-color, transparent);
+  font-size: .875rem;
+}
+.topic-lens-launch,
+.topic-lens-chip,
+.topic-lens-secondary,
+.topic-lens-close {
+  border: 0;
+  color: var(--primary-text-color);
+  background: transparent;
+  cursor: pointer;
+}
+.topic-lens-launch {
+  min-height: 38px;
+  padding: .35rem .75rem;
+  color: var(--primary-color);
+  background: var(--surface-color);
+  border-radius: 999px;
+  font-weight: 600;
+}
+.topic-lens-panel {
+  position: absolute;
+  z-index: 4;
+  inset-inline-start: var(--topic-lens-anchor-offset, .25rem);
+  inset-block-start: calc(100% + .25rem);
+  inline-size: min(440px, calc(100vw - 1rem));
+  border: 1px solid var(--border-color, transparent);
+  box-shadow: 0 12px 38px rgba(0, 0, 0, .16);
+  background: var(--surface-color);
+  color: var(--primary-text-color);
+  border-radius: 12px;
+  padding: .7rem;
+  max-height: min(65vh, 36rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.topic-lens-head {display: flex;justify-content:space-between;gap:.6rem;align-items:center}
+.topic-lens-head strong, .topic-lens-head small {display:block}
+.topic-lens-head small, .topic-lens-muted, .topic-lens-result small {color:var(--secondary-text-color)}
+.topic-lens-close {min-width:44px;min-height:44px;font-size:1.35rem}
+.topic-lens-disclosure {color:var(--secondary-text-color);line-height:1.55;margin:.6rem 0;font-size:.8rem}
+.topic-lens-primary, .topic-lens-secondary {min-height:44px;padding:.5rem .9rem;border-radius:11px;font-weight:600}
+.topic-lens-primary, .topic-lens-chip[aria-pressed='true'] {
+  color: var(--primary-text-color);
+  background-color: var(--surface-color);
+  background-color: color-mix(in srgb, var(--primary-color) 16%, var(--surface-color));
+  border: 1px solid var(--primary-color);
+  font-weight: 650;
+}
+.topic-lens-primary {cursor:pointer}
+.topic-lens-secondary {display:block;margin-block-start:.5rem;background:var(--background-color)}
+.topic-lens-muted {display:block;margin-block-start:.45rem}
+.topic-lens-info, .topic-lens-coverage {padding:.7rem;background:var(--background-color);border-radius:10px;font-size:.8rem}
+.topic-lens-chips {display:flex;gap:.4rem;overflow-x:auto;padding:.55rem 0}
+.topic-lens-chip {white-space:nowrap;border:1px solid var(--border-color);border-radius:999px;min-height:40px;padding:.3rem .7rem}
+
+.topic-lens-results {display:flex;flex-direction:column;gap:2px;max-height:17rem;overflow:auto}
+.topic-lens-result {display:flex;flex-direction:column;text-align:start;gap:.35rem;border:0;border-radius:10px;padding:.7rem;background:var(--background-color);color:var(--primary-text-color);cursor:pointer;min-height:58px;width:100%}
+.topic-lens-last-opened {color:var(--primary-text-color)}
+.topic-lens-root .topic-lens-result:focus:has(.topic-lens-last-opened) {
+  outline: 2px solid var(--primary-color);
+  outline-offset: -2px;
+}
+.topic-lens-result-title {overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow-wrap:anywhere}
+.topic-lens-root button:focus-visible {outline:2px solid var(--primary-color);outline-offset:2px}
+@media (max-width:600px) {
+  .topic-lens-panel {
+    position: fixed;
+    inset: auto 0 0 0;
+    inline-size: 100%;
+    max-height: min(70dvh, 38rem);
+    border-radius: 16px 16px 0 0;
+    padding-block-end: max(.7rem, env(safe-area-inset-bottom));
+  }
+  .topic-lens-root {padding: .25rem}
+}
+@media (prefers-reduced-motion:reduce){.topic-lens-root *{animation:none!important;transition:none!important}}
+/* Experimental opt-in Cross-Chat Radar: inherit native theme and preserve chooser. */
+.topic-radar-header,.topic-radar-toolbar{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+.topic-radar-header strong{font-size:var(--font-size-16)}
+.topic-radar-selector{max-height:min(18rem,34vh);overflow:auto;border:1px solid var(--border-color);border-radius:12px;margin-block:.5rem;min-height:3rem}
+.topic-radar-selector .selector{width:100%;max-width:100%}
+.topic-radar-toolbar span{font-size:.75rem;color:var(--secondary-text-color)}
+.topic-radar-list{display:flex;flex-direction:column;gap:0;max-height:19rem;overflow:auto;padding-block:.25rem}
+/* Native-search-density rows: source pointers are revealed only on explicit expand. */
+.topic-radar-term{min-width:0;border-block-end:1px solid var(--border-color);background:var(--surface-color)}
+.topic-radar-summary{display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:center;column-gap:.5rem;row-gap:.15rem;min-height:64px;padding:.45rem .65rem;cursor:pointer;list-style:none}
+.topic-radar-summary::-webkit-details-marker{display:none}
+.topic-radar-summary::marker{content:''}
+.topic-radar-summary:focus-visible{outline:2px solid var(--primary-color);outline-offset:-2px;border-radius:6px}
+.topic-radar-summary strong{grid-column:1;grid-row:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.topic-radar-summary small{grid-column:1;grid-row:2;color:var(--secondary-text-color);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topic-radar-sources{grid-column:2;grid-row:1/span 2;align-self:center;justify-self:end;white-space:nowrap;color:var(--primary-text-color);font-size:.75rem}
+.topic-radar-sources::after{color:var(--primary-color);content:'⌄';display:inline-block;margin-inline-start:.3rem;transform:rotate(0)}
+.topic-radar-term[open] .topic-radar-sources::after{transform:rotate(180deg)}
+.topic-radar-evidence{display:flex;flex-wrap:wrap;gap:.35rem;padding:.25rem .65rem .65rem}
+.topic-radar-evidence button{font-size:.75rem;min-height:44px}
+.topic-radar-skipped{color:var(--secondary-text-color)}
+@media(max-width:600px){.topic-radar-selector{max-height:25vh}.topic-radar-evidence{flex-wrap:nowrap;overflow-x:auto}.topic-radar-summary{min-height:68px}.topic-radar-sources{font-size:.7rem}}
+/* Radar expands the native search popover only when the user opens compare mode. */
+.topic-lens-panel:has(.topic-radar){inline-size:min(560px,calc(100vw - 1rem));max-height:min(82dvh,48rem)}
+.topic-lens-launch{min-height:44px}
+.topic-lens-chip{min-height:44px}
+@media(max-width:600px){.topic-lens-panel:has(.topic-radar){inline-size:100%;max-height:85dvh}}
+
+@media(prefers-reduced-motion:reduce){.topic-radar-sources::after{transition:none}}
+
+/* v0.9.8: navigation in flight, not a completed or authorized action. */
+.topic-lens-result:disabled,.topic-radar-evidence button:disabled{cursor:wait;opacity:.65}
+.topic-radar-summary small{white-space:normal;overflow-wrap:anywhere}
+.topic-radar-sources{white-space:normal;overflow-wrap:anywhere;max-inline-size:7rem;text-align:end}
+
+/* v0.9.9: bounded local result filtering, inherit Telegram theme. */
+.topic-lens-search-tools{display:flex;flex-wrap:wrap;align-items:flex-end;gap:.5rem;margin-block:.6rem;min-width:0}
+.topic-lens-search-tools label{flex:1 1 10rem;min-width:0;display:flex;flex-direction:column;gap:.25rem;font-size:.8rem;color:var(--secondary-text-color);overflow-wrap:anywhere}
+.topic-lens-search-tools input,.topic-lens-search-tools select{box-sizing:border-box;width:100%;min-width:0;min-height:44px;padding:.5rem;border-radius:9px;border:1px solid var(--border-color);background:var(--background-color);color:var(--primary-text-color);font:inherit}
+.topic-lens-search-tools input:focus-visible,.topic-lens-search-tools select:focus-visible{outline:2px solid var(--primary-color);outline-offset:2px}
+.topic-lens-search-tools button{margin:0;min-height:44px}
+.topic-lens-search-tools button:disabled{opacity:.55;cursor:default}
+
+/* v1.0.0 candidate: optional local filter, no additional data collection. */
+.topic-lens-personal{min-width:0;border:1px solid var(--border-color);border-radius:10px;padding:.25rem .65rem;margin-block:.6rem}
+.topic-lens-personal summary{min-height:44px;padding:.65rem .2rem;cursor:pointer;overflow-wrap:anywhere}
+.topic-lens-personal summary:focus-visible{outline:2px solid var(--primary-color);outline-offset:2px}
+.topic-lens-personal .topic-lens-search-tools label{flex-basis:100%}
+.topic-lens-personal .topic-lens-search-tools button{flex:1 1 100px}
+
+/* Local Radar detail uses host tokens and bounded, readable rows. */
+.topic-radar-detail{min-width:0;padding:.5rem .65rem;border-block-start:1px solid var(--border-color);overflow-wrap:anywhere}
+.topic-radar-detail h4{font-size:.875rem;margin:.5rem 0;color:var(--primary-text-color)}
+.topic-radar-distribution,.topic-radar-day{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.3rem .5rem;align-items:center;padding:.3rem 0;color:var(--primary-text-color);font-size:.8rem}
+.topic-radar-distribution small{color:var(--secondary-text-color);text-align:end}
+.topic-radar-distribution meter{grid-column:1/-1;inline-size:100%;block-size:.65rem;accent-color:var(--primary-color)}
+.topic-radar-related{display:flex;flex-wrap:wrap;gap:.35rem}
+.topic-radar-related button{max-inline-size:100%;white-space:normal;overflow-wrap:anywhere;min-height:44px}
+/* Expanded details use the surrounding panel scroll, not nested short lists. */
+.topic-radar-list:has(.topic-radar-term[open]){max-height:none;overflow:visible}
+.topic-radar-distribution meter::-webkit-meter-bar{background:var(--background-color);border:1px solid var(--border-color);border-radius:4px}
+.topic-radar-distribution meter::-webkit-meter-optimum-value{background:var(--primary-color);border-radius:4px}
+.topic-radar-distribution meter::-moz-meter-bar{background:var(--primary-color);border-radius:4px}
+
+/* RC4: analysis-lifetime named personal conditions. */
+.topic-lens-saved-views{border-block-start:1px solid var(--border-color);padding-block-start:.6rem;min-width:0;overflow-wrap:anywhere}
+.topic-lens-saved-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.4rem;align-items:center;margin-block:.3rem}
+.topic-lens-saved-row button{min-width:0;min-height:44px;white-space:normal;overflow-wrap:anywhere;margin:0}
+.topic-lens-saved-row button:first-child{text-align:start}
+
+/* Cached titles are untrusted text; keep long and mixed-direction labels contained. */
+.topic-radar-chat-label{min-inline-size:0;overflow-wrap:anywhere;unicode-bidi:isolate}
+.topic-radar-evidence button{max-inline-size:min(100%,18rem);flex-shrink:0;white-space:normal;overflow-wrap:anywhere;text-align:start}
+.topic-radar-evidence button bdi{min-inline-size:0;overflow-wrap:anywhere;unicode-bidi:isolate}
+/* Named evidence is easier to discover as wrapped controls, not a hidden horizontal strip. */
+.topic-radar-evidence{flex-wrap:wrap;overflow:visible;min-inline-size:0}
+
+.topic-lens-source-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .35rem;
+  min-inline-size: 0;
+}
+.topic-radar-evidence .topic-lens-source-actions {flex: 1 1 100%;}
+.topic-lens-add-task {
+  font: inherit;
+  font-size: .78rem;
+  min-block-size: 44px;
+  max-inline-size: 9rem;
+  border: 1px solid var(--border-color);
+  border-radius: 9px;
+  padding: .35rem .6rem;
+  color: var(--primary-color);
+  background: var(--surface-color, var(--background-color));
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.topic-lens-task-error {grid-column: 1/-1; color: var(--secondary-text-color);}
+@media (max-width: 400px) {
+  .topic-lens-source-actions {grid-template-columns: minmax(0, 1fr) minmax(4.5rem, 6rem);}
+}
+
+.topic-lens-pages {display:flex; align-items:center; justify-content:space-between; gap:.5rem; margin-block:.5rem;}
+.topic-lens-pages span {font-variant-numeric:tabular-nums; color:var(--secondary-text-color);}
+.topic-lens-pages button {min-height:44px;}
+.topic-lens-pages button:disabled {opacity:.5; cursor:default;}
+
+.topic-lens-scope summary {display:list-item; cursor:pointer; color:var(--secondary-text-color); min-height:44px; padding-block:.7rem; box-sizing:border-box;}

@@ -1,0 +1,57 @@
+@use '../nativeLensPrimitives.scss';
+/* Telegram-native styling; scoped to Authority Lens. */
+.authority-lens-dialog{width:min(470px,calc(100vw - 20px));max-height:88dvh;overflow:auto;border:1px solid var(--border-color);border-radius:16px;padding:0;background:var(--surface-color);color:var(--primary-text-color);box-shadow:0 14px 56px #0007}
+.authority-lens-dialog::backdrop{background:#0008}
+.authority-lens-header{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--border-color);padding:13px 16px}
+.authority-lens-header h2{margin:0;font-size:18px}
+.authority-lens-close{width:44px;height:44px;border:0;border-radius:10px;background:transparent;color:var(--secondary-text-color);font-size:24px;cursor:pointer}
+.authority-lens-body{padding:18px;display:grid;gap:15px;font-size:14px}
+.authority-lens-status{padding:14px;border-radius:10px;background:var(--background-color);overflow-wrap:anywhere;line-height:1.6;margin:0}
+.authority-lens-error{font-size:13px;color:var(--danger-color,#d64b53);line-height:1.5;margin:0}
+.authority-lens-error:empty{display:none}
+.authority-lens-controls{display:flex;gap:9px;flex-wrap:wrap}
+.authority-lens-controls button{min-height:44px;border:1px solid var(--border-color);border-radius:10px;color:var(--primary-text-color);background:var(--background-color);padding:8px 12px;cursor:pointer}
+.authority-lens-controls button:disabled{opacity:.5;cursor:not-allowed}
+.authority-lens-controls button[hidden]{display:none!important}
+.authority-lens-controls button:nth-child(3){background:var(--danger-color,#c84649);color:#fff}
+.authority-lens-external{border-top:1px solid var(--border-color);padding-top:12px}
+.authority-lens-external h3{font-size:14px;margin:0 0 6px}
+.authority-lens-external p{color:var(--secondary-text-color);font-size:13px;line-height:1.5}
+.authority-lens-external a{color:var(--primary-color)}
+.authority-lens-dialog :focus-visible{outline:3px solid var(--primary-color);outline-offset:2px}
+@media(max-width:600px){.authority-lens-dialog{position:fixed;inset:auto 0 0;width:100%;max-width:none;margin:0;border-radius:16px 16px 0 0;max-height:90dvh;padding-bottom:env(safe-area-inset-bottom)}}
+@media(prefers-reduced-motion:reduce){.authority-lens-dialog *{animation:none!important;transition:none!important}}
+
+.authority-lens-status:has(.authority-lens-detail){display:grid;gap:6px}
+.authority-lens-detail{display:flex;flex-wrap:wrap;gap:0 10px}
+.authority-lens-label{color:var(--secondary-text-color)}
+
+.authority-lens-group {margin-block: .5rem;}
+.authority-lens-group strong {font-size: .875rem;}
+.authority-lens-group ul {margin-block: .2rem .55rem; padding-inline-start: 1.3rem; list-style: disc;}
+.authority-lens-group li {line-height: 1.5;}
+
+.authority-lens-status[data-review='changed'] {
+  border-inline-start: 3px solid var(--warning-color, #98601d);
+  border-inline-start-color:var(--warning-color, light-dark(#98601d, #edc27e));
+}
+.authority-lens-notice-title {display:block;line-height:1.4;margin-block-end:.35rem;}
+.authority-lens-scope-change {
+  display: inline-block;
+  padding-inline-start: .5em;
+  border-inline-start: 2px solid var(--warning-color, currentColor);
+}
+.authority-lens-removed {
+  border-block-start: 1px solid var(--border-color);
+  padding-block-start: .5rem;
+}
+.authority-lens-removed ul {
+  margin: .2rem 0 0;
+  padding-inline-start: 1.3rem;
+  list-style: disc;
+}
+.authority-lens-added {
+  display:inline-block;vertical-align:baseline;
+  padding:.02em .45em;margin-inline-start:.2em;border:1px solid currentColor;border-radius:4px;
+  color:var(--primary-text-color);font-size:.8rem;font-weight:650;
+}
