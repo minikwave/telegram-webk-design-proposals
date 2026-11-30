@@ -16,13 +16,13 @@ FILMS = {
     'follow': ('Message follow-ups', 'follow.html?lang=en'),
 }
 STAGE = """<!doctype html><html lang="en"><meta charset="utf-8">
-<style>*{box-sizing:border-box}body{margin:0;background:#112e3a;color:#fff;font:24px/1.3 "Segoe UI",sans-serif}
+<style>*{box-sizing:border-box}body{margin:0;background:#060810;color:#fff;font:24px/1.3 "Segoe UI",sans-serif}
 header{height:72px;padding:0 22px;display:flex;align-items:center;justify-content:space-between}
-header b{font-size:26px}header span{color:#badde3;font-size:18px}
-main{position:relative;width:720px;height:930px;overflow:hidden;background:white}
+header b{font-size:26px}header span{color:#a9c5ff;font-size:18px}
+main{position:relative;width:720px;height:930px;overflow:hidden;background:#0a0e18}
 iframe{width:480px;height:620px;border:0;transform:scale(1.5);transform-origin:top left}
-footer{height:118px;padding:16px 23px 13px;border-top:4px solid #112e3a;display:flex;align-items:center}
-footer:has(strong:not(:empty)){border-top-color:#74c9bf}
+footer{height:118px;padding:16px 23px 13px;border-top:4px solid #060810;display:flex;align-items:center}
+footer:has(strong:not(:empty)){border-top-color:#3871ff}
 footer strong{font-size:30px;font-weight:600;max-width:680px}</style>
 <header><b>TITLE</b><span>Web K · Local sample</span></header>
 <main><iframe src="SOURCE" title="Interactive Web K sample"></iframe></main>
@@ -102,7 +102,7 @@ def record(browser, key, folder):
     pagefile = folder/(key+'.html')
     uri = (ROOT/'demo'/name).as_uri()+'?'+query
     pagefile.write_text(STAGE.replace('TITLE',title).replace('SOURCE',html.escape(uri,quote=True)),encoding='utf-8')
-    ctx=browser.new_context(viewport={'width':720,'height':1120}, color_scheme='light',locale='en-US',
+    ctx=browser.new_context(viewport={'width':720,'height':1120}, color_scheme='dark',locale='en-US',
         record_video_dir=str(folder),record_video_size={'width':720,'height':1120})
     p=ctx.new_page(); errors=[]; external=[]
     p.on('pageerror',lambda e:errors.append(str(e)))
@@ -120,7 +120,7 @@ def record(browser, key, folder):
     # The footer border appears with the first caption. Find it in the recording
     # itself so startup and the encoder's final held frame cannot shift the cut.
     first=next(i//3 for i in range(0,len(strip),3)
-               if strip[i+1]>120 and strip[i+1]-strip[i]>35 and strip[i+2]-strip[i]>30)
+               if strip[i+2]>160 and strip[i+2]-strip[i]>75 and strip[i+2]-strip[i+1]>50)
     out=MEDIA/(key+'.mp4')
     subprocess.run(['ffmpeg','-v','error','-y','-ss',str(first/25),'-i',str(raw),
         '-t',str(elapsed),'-an','-c:v','libx264','-preset','fast','-crf','16','-pix_fmt','yuv420p','-movflags','+faststart',str(out)],check=True)

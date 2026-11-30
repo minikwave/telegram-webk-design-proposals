@@ -1,0 +1,38 @@
+[
+  {
+    "state": "primary text",
+    "foreground": "#f7f9ff",
+    "background": "#05060a",
+    "contrast": 19.24
+  },
+  {
+    "state": "button",
+    "foreground": "#ffffff",
+    "background": "#2558ed",
+    "contrast": 5.68
+  },
+  {
+    "state": "hero",
+    "foreground": "#ffffff",
+    "background": "#1844d8",
+    "contrast": 7.35
+  },
+  {
+    "state": "dark links",
+    "foreground": "#a6c5ff",
+    "background": "#05060a",
+    "contrast": 11.62
+  },
+  {
+    "state": "review warning",
+    "foreground": "#ffcb77",
+    "background": "#3d2b12",
+    "contrast": 9.06
+  },
+  {
+    "state": "dark caption",
+    "foreground": "#d4e3ff",
+    "background": "#05070d",
+    "contrast": 15.57
+  }
+]

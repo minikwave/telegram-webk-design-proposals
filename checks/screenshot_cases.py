@@ -23,7 +23,7 @@ def run(browser,lang):
     ko=lang=='ko'
     choose=lambda en,kr:kr if ko else en
     with browser.new_context(locale='ko-KR' if ko else 'en-US',viewport={'width':520,'height':920},
-                             device_scale_factor=1.5,color_scheme='light') as ctx:
+                             device_scale_factor=1.5,color_scheme='dark') as ctx:
         page=ctx.new_page();page.set_default_timeout(6500)
         errors=[];net=[]
         page.on('pageerror',lambda e:errors.append(str(e)))
@@ -83,6 +83,16 @@ def run(browser,lang):
         refresh=button('Refresh','새로고침');refresh.click()
         expect(scope).to_have_text(choose('Chat selection changed','대상 채팅 변경됨'))
         expect(page.locator('.authority-lens-removed')).to_contain_text(choose('Reply to Messages','메시지 답장'))
+        removed_contrast=page.locator('.authority-lens-removed li').first.evaluate("""node => {
+          const rgb = color => color.match(/[\\d.]+/g).slice(0,3).map(Number);
+          const luminance = color => rgb(color).map(n => n / 255).map(n => n <= .04045 ? n / 12.92 : ((n + .055) / 1.055) ** 2.4)
+            .reduce((sum, n, i) => sum + n * [.2126, .7152, .0722][i], 0);
+          let surface = node;
+          while (surface && getComputedStyle(surface).backgroundColor === 'rgba(0, 0, 0, 0)') surface = surface.parentElement;
+          const values = [luminance(getComputedStyle(node).color), luminance(getComputedStyle(surface).backgroundColor)].sort((a,b) => a-b);
+          return (values[1] + .05) / (values[0] + .05);
+        }""")
+        assert removed_contrast >= 4.5, removed_contrast
         shot('bot-diff',page.locator('.authority-lens-status'))
         refresh.click();expect(scope).to_have_count(0)
         page.evaluate("audit.change('order')");refresh.click();expect(scope).to_have_count(0)
@@ -92,7 +102,8 @@ def run(browser,lang):
         assert not errors and not net,(errors,net)
         return dict(language=lang,kept_search_term=True,invalid_date_retains_title=True,
                     no_due_date_recovered=True,edit_invalid_date_recovered=True,stale_disconnect_writes=0,chat_membership_change_visible=True,
-                    reordered_recipients_ignored=True,recipient_only_change_verified=True)
+                    reordered_recipients_ignored=True,recipient_only_change_verified=True,
+                    removed_permission_contrast_ratio=round(removed_contrast,2))
 
 if __name__=='__main__':
     SHOTS.mkdir(exist_ok=True)

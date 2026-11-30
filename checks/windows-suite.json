@@ -1,0 +1,45 @@
+{
+  "platform": "Windows x64",
+  "command": "vitest run --maxWorkers=4",
+  "timezone": "America/New_York",
+  "live_api_tests_enabled": false,
+  "test_files_reported": 906,
+  "total_tests_reported": 8696,
+  "passed": 8621,
+  "failed": 12,
+  "skipped": 63,
+  "suite_success": false,
+  "solid_virtual_module_failure_files_before": 239,
+  "solid_virtual_module_failure_files_after": 0,
+  "files_failing_before_tests_ran": [],
+  "failing_files": [
+    {
+      "file": "src/tests/importGraphBudget.test.ts",
+      "assertions_failed": 1
+    },
+    {
+      "file": "src/tests/managersBeforeAwaitRule.test.ts",
+      "assertions_failed": 3
+    },
+    {
+      "file": "src/tests/popupSandboxCoverage.test.ts",
+      "assertions_failed": 2
+    },
+    {
+      "file": "src/tests/rowTsxSafeMigrations.test.ts",
+      "assertions_failed": 1
+    },
+    {
+      "file": "src/tests/walletRelease.test.ts",
+      "assertions_failed": 1
+    },
+    {
+      "file": "src/tests/walletTransferMessages.test.ts",
+      "assertions_failed": 1
+    },
+    {
+      "file": "src/tests/widgetSandboxPlugin.test.ts",
+      "assertions_failed": 3
+    }
+  ]
+}

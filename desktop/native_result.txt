@@ -1,4 +1,5 @@
 TEST_STEP: window ready
+TEST_RESULT: PASS: review theme loaded
 TEST_STEP: topic results
 SCREENSHOT: "screenshots/01-topics-files.png"
 TEST_STEP: page two

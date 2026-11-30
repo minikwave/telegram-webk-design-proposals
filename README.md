@@ -1,8 +1,10 @@
 # Three feature proposals for Telegram Web K
 
-Blockwave Labs · November 2026
+Blockwave Labs · December 2026
 
 [한국어 안내](README.ko.md) · [Download the demos and code](https://github.com/minikwave/telegram-webk-design-proposals/archive/refs/heads/main.zip)
+
+[Watch the 49-second bilingual overview](media/three-proposals-ko-en.mp4) · [Open the bilingual deck (PDF)](deck/Telegram-Design-Review-KO-EN.pdf)
 
 ![Cover of the bilingual design review with a restored file-search result](media/deck-cover.png)
 
@@ -66,3 +68,5 @@ The bot’s comparison uses the last verified snapshot of the same bot. Active r
 The file demo searches a bounded sample, including filenames without captions. The review restores focus to the selected message. Message follow-ups are private and use per-tab storage by default. Device storage is opt-in.
 
 Web K is distributed under the [GNU GPL v3](LICENSE). Upstream notices are retained. The fixtures, rebuild script and modified source accompany this package.
+
+On Windows, the [test-runner patch](WebK-Windows-tests.patch) disables Solid development hot reload during Vitest. The full run reported 8,621 passing, 12 failing and 63 skipped tests. 0 test files failed before running assertions. The [repository-wide results](checks/windows-suite.json) list the remaining failures.

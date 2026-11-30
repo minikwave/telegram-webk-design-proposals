@@ -1336,29 +1336,29 @@
   padding-block: 0.7rem;
   box-sizing: border-box;
 }/*$vite$:1*/</style>
-<style>/* Experiment B. Edit these pairs, rebuild B.html, then compare on the same screen. */
+<style>/* Presentation palette for the standalone review hosts. */
 :root {
-  --lab-action: #146C9C;
+  --lab-action: #1749D5;
   --lab-on-action: #FFFFFF;
-  --lab-action-surface: #E6F3FA;
-  --lab-done: #176951;
-  --lab-done-surface: #E5F5EE;
-  --lab-review: #805000;
-  --lab-review-surface: #FFF1D4;
-  --lab-danger: #AA343C;
+  --lab-action-surface: #E9EFFF;
+  --lab-done: #254ABD;
+  --lab-done-surface: #E8EEFF;
+  --lab-review: #744600;
+  --lab-review-surface: #FFF0D0;
+  --lab-danger: #A62340;
   --lab-on-danger: #FFFFFF;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --lab-action: #80CAFF;
-    --lab-on-action: #102433;
-    --lab-action-surface: #19384A;
-    --lab-done: #86D9B7;
-    --lab-done-surface: #16382C;
-    --lab-review: #F6CD83;
-    --lab-review-surface: #403119;
-    --lab-danger: #FFB0AC;
-    --lab-on-danger: #361819;
+    --lab-action: #82AAFF;
+    --lab-on-action: #05102B;
+    --lab-action-surface: #12265B;
+    --lab-done: #A5C6FF;
+    --lab-done-surface: #172A56;
+    --lab-review: #FFCB77;
+    --lab-review-surface: #3D2B12;
+    --lab-danger: #FFA7BC;
+    --lab-on-danger: #350D19;
   }
 }
 /* Let the system's high-contrast palette and the original UI rules take precedence. */
@@ -1402,6 +1402,29 @@
     color: var(--lab-on-danger);
     background-color: var(--lab-danger);
   }
+}
+
+@media (prefers-color-scheme: light) and (forced-colors: none) {
+  :root { --primary-text-color:#101726; --secondary-text-color:#435472; --surface-color:#fff; --background-color:#eef3ff; --border-color:#aebddd; --light-primary-color:#e2ebff; }
+  main:has(> .chat-top) { background:#eef3ff; }
+  .avatar, .day, main #open { background:#1749d5; color:#fff; }
+  .bubble.reply, .preview-tools button { background:#dce7ff; color:#142744; }
+  .name, .who { color:#194bb9; }
+  .bubble[data-focus] { outline-color:#1749d5; }
+}
+@media (prefers-color-scheme: dark) and (forced-colors: none) {
+  :root { color-scheme:dark; --primary-color:#82aaff; --primary-text-color:#f4f6ff; --secondary-text-color:#b4c1de; --surface-color:#111726; --background-color:#080b13; --border-color:#465371; --lens-accent:#82aaff; --lens-surface:#111726; --lens-text:#f4f6ff; --lens-border:#465371; }
+  html, body { background:#080b13; color:#f4f6ff; }
+  main > header, .chat-log, .shell, .chat-head, .chat-top, .preview-tools { background-color:#0d1220; color:#f4f6ff; }
+  main:has(> .chat-top) { background:#0d1220; }
+  .bubble { background:#18243b; }
+  .bubble.reply, .preview-tools button { background:#22396a; color:#f4f6ff; }
+  .avatar, .day { background:#2447a5; color:#fff; }
+  .name, .time, .more, .menu-trigger { color:#b5ceff; }
+  .bubble[data-focus] { outline-color:#9abcff; }
+  .authority-lens-removed { background-color:#18243b; color:#f4f6ff; border-color:#465371; padding:.65rem .8rem; border-radius:.5rem; }
+  .topic-lens-primary, :root .sourcebound-dialog .sourcebound-body > .sourcebound-save, main #open { background:#2558ed; color:white; border-color:#4778ff; }
+  :focus-visible { outline-color:#9abcff; }
 }
 </style></head><body><main class="shell"><header class="chat-head"><span class="avatar" aria-hidden="true">◉</span><div><h1 id="room"></h1><span class="sub" id="subtitle"></span></div></header>
 <div class="search-head"><span class="sub" id="search-label"></span><div id="root"></div></div>

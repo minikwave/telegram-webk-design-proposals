@@ -1,11 +1,23 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Three feature proposals · Blockwave Labs</title><style>
-:root{font:16px/1.55 "Segoe UI",system-ui,sans-serif;color:#152e38;background:#f3f6f7}*{box-sizing:border-box}body{max-width:1000px;margin:auto;padding:34px clamp(15px,4vw,48px) 46px}header{padding:0 0 20px}header small{color:#41636b}h1,h2{line-height:1.15;letter-spacing:-.035em;margin:8px 0 12px}h1{font-size:clamp(28px,5vw,44px)}h2{font-size:clamp(22px,4vw,29px)}p{margin:8px 0 15px;max-width:63ch}a{color:#075982;text-underline-offset:.19em}a:focus-visible{outline:3px solid #9c4c00;outline-offset:3px}section{background:#fff;border:1px solid #cedbdf;border-radius:14px;padding:20px;margin:16px 0;display:grid;grid-template-columns:minmax(180px,236px) minmax(0,1fr);align-items:center;gap:clamp(18px,4vw,38px)}video{display:block;width:100%;height:auto;background:#132d39;border-radius:7px}p.links{display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px}a.try{background:#145b77;color:white;text-decoration:none;padding:8px 15px;border-radius:6px}small{font-size:14px}.note{font-size:14px;color:#455c67}footer{padding:10px 0}footer a{margin-right:14px}@media(max-width:600px){body{padding-top:19px}section{display:flex;flex-direction:column-reverse;align-items:stretch;padding:15px}video{max-width:270px;align-self:center}}
-/* gallery */
-nav{display:flex;gap:14px;justify-content:flex-end}nav a[aria-current]{color:#283f48;font-weight:700}
-summary{cursor:pointer;padding:8px 0;color:#075982}figure{margin:14px 0}figure img{display:block;width:auto;max-width:100%;height:auto;max-height:360px}figcaption{font-size:14px;margin-top:5px;color:#435964}
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Three feature proposals · Blockwave Labs</title><style>:root{color-scheme:dark;font:16px/1.55 "Segoe UI","Malgun Gothic",system-ui,sans-serif;color:#f7f9ff;background:#05060a}
+*{box-sizing:border-box}body{width:min(1120px,100%);margin:auto;padding:22px clamp(16px,5vw,64px) 50px}
+nav{display:flex;justify-content:flex-end;gap:18px;align-items:center;padding:0 0 18px}nav a[aria-current]{color:#fff;text-decoration-thickness:3px}
+header{padding:clamp(26px,5vw,57px);background:#1844d8;border-radius:6px;margin-bottom:28px}
+header small{color:#e3ebff;font-weight:650;letter-spacing:.04em}h1,h2{letter-spacing:-.047em;line-height:1.13}
+h1{font-size:clamp(35px,6vw,70px);margin:10px 0 15px}h2{font-size:clamp(23px,3.5vw,38px);margin:0 0 13px}
+header p{font-size:clamp(16px,2vw,20px);color:#f3f6ff;margin:0;max-width:62ch}
+section{display:grid;grid-template-columns:minmax(180px,240px) minmax(0,1fr);gap:clamp(22px,4vw,50px);align-items:center;padding:clamp(20px,4vw,42px) 0;border-top:1px solid #35415a}
+section p{color:#d9e1f5;max-width:62ch}video{width:100%;height:auto;display:block;background:#101522;border:1px solid #344159;border-radius:6px}
+a,summary{color:#a6c5ff;text-underline-offset:.22em}a:focus-visible,summary:focus-visible{outline:3px solid #a6c5ff;outline-offset:4px}
+.links,footer p{display:flex;align-items:center;gap:12px 18px;flex-wrap:wrap}.try{background:#2558ed;color:white;font-weight:700;border-radius:5px;padding:10px 18px;text-decoration:none}.try:hover{background:#1648d4}
+.note,figcaption{font-size:14px;color:#aebbd7}summary{cursor:pointer;padding:9px 0;width:fit-content}
+figure{margin:14px 0}figure img{display:block;max-width:100%;height:auto;max-height:380px;border:1px solid #35415a;border-radius:4px}figcaption{margin-top:6px}
+footer{border-top:1px solid #35415a;padding:12px 0}
+@media(max-width:630px){body{padding-top:12px}section{display:flex;flex-direction:column-reverse;align-items:stretch}video{max-width:280px;align-self:center}nav{padding-bottom:12px}}
+@media(forced-colors:active){header,.try{border:1px solid CanvasText}}
+header .overview{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:20px}header .overview a{color:#fff;font-size:16px;font-weight:700}
 </style>
 <nav aria-label="Language"><a lang="en" href="index.html" aria-current="page">English</a><a lang="ko" href="index_ko.html">한국어</a></nav>
-<header><small>Blockwave Labs · Telegram Web K</small><h1>Three feature proposals</h1><p>Try the features with local sample data. Each film shows the working Web K components.</p></header><main>
+<header><small>Blockwave Labs · Telegram Web K</small><h1>Three feature proposals</h1><p>Try the features with local sample data. Each film shows the working Web K components.</p><p class="overview"><a href="media/three-proposals-ko-en.mp4">Watch the bilingual overview</a><a href="deck/Telegram-Design-Review-KO-EN.pdf">Open the bilingual deck (PDF)</a></p></header><main>
 <section id="bot"><video controls playsinline preload="metadata" aria-label="Review a bot before disconnecting it" poster="media/bot.jpg" src="media/bot.mp4"></video><div><h2>Review a bot before disconnecting it</h2><p>The bot’s access changes during confirmation. Web K stops the disconnect. Refresh to see the changed chat selection, the new permission to transfer Stars and the lost permission to reply.</p><p class="links">
 <a class="try" href="demo/bot.html?lang=en">Try the feature</a>
 <a href="src/components/authorityLens/AuthorityLensUI.ts">Review UI</a>

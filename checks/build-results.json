@@ -34,7 +34,7 @@
         }
       ],
       "format": {
-        "duration": "13.960000"
+        "duration": "14.640000"
       }
     },
     "topics": {
@@ -49,7 +49,7 @@
         }
       ],
       "format": {
-        "duration": "17.520000"
+        "duration": "17.080000"
       }
     },
     "follow": {
@@ -64,7 +64,7 @@
         }
       ],
       "format": {
-        "duration": "16.840000"
+        "duration": "16.960000"
       }
     }
   },
@@ -85,5 +85,27 @@
     "edge": "browser closed during automated startup before scenarios"
   },
   "feature_postimages_verified": 57,
-  "compatibility_patch_preimages_verified": 3
+  "compatibility_patch_preimages_verified": 3,
+  "verification_date_kst": "2026-12-01",
+  "all_three_patches_verified_files": 61,
+  "windows_full_suite": {
+    "passed": 8621,
+    "failed": 12,
+    "skipped": 63,
+    "solid_virtual_module_failure_files_before": 239,
+    "solid_virtual_module_failure_files_after": 0,
+    "file": "checks/windows-suite.json"
+  },
+  "production_rebuild_verified": true,
+  "black_blue_desktop_theme": {
+    "format": "tdesktop-theme",
+    "applied_in_instrumented_qt_build": true,
+    "native_scenarios": "PASS",
+    "captured_native_screens": 10
+  },
+  "bilingual_overview": {
+    "width": 1920,
+    "height": 1080,
+    "seconds": 48.68
+  }
 }

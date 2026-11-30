@@ -8,7 +8,8 @@
     "stale_disconnect_writes": 0,
     "chat_membership_change_visible": true,
     "reordered_recipients_ignored": true,
-    "recipient_only_change_verified": true
+    "recipient_only_change_verified": true,
+    "removed_permission_contrast_ratio": 14.38
   },
   {
     "language": "en",
@@ -19,6 +20,7 @@
     "stale_disconnect_writes": 0,
     "chat_membership_change_visible": true,
     "reordered_recipients_ignored": true,
-    "recipient_only_change_verified": true
+    "recipient_only_change_verified": true,
+    "removed_permission_contrast_ratio": 14.38
   }
 ]
