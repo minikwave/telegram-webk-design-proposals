@@ -1,0 +1,35 @@
+name: Windows browser review
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'demo/*.html'
+      - 'checks/review_cases.py'
+      - '.github/workflows/windows-browser-review.yml'
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: windows-2022
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [firefox, msedge]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright==1.65.2
+      - if: matrix.browser == 'firefox'
+        run: python -m playwright install firefox
+      - run: python checks/review_cases.py --browser ${{ matrix.browser }} --evidence checks/browser-screens/${{ matrix.browser }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: windows-${{ matrix.browser }}
+          path: |
+            checks/${{ matrix.browser }}-results.json
+            checks/browser-screens/${{ matrix.browser }}/*.png
+          if-no-files-found: warn
