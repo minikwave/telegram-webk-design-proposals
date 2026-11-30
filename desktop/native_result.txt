@@ -1,0 +1,44 @@
+TEST_STEP: window ready
+TEST_STEP: topic results
+SCREENSHOT: "screenshots/01-topics-files.png"
+TEST_STEP: page two
+TEST_RESULT: PASS: page index - 1
+TEST_STEP: no search result
+SCREENSHOT: "screenshots/02-topics-empty.png"
+TEST_STEP: select filtered file
+TEST_STEP: return to selected file
+TEST_RESULT: PASS: selected file and retained search - review-21
+TEST_RESULT: PASS: single-match summary
+SCREENSHOT: "screenshots/03-topics-return.png"
+TEST_STEP: new follow-up
+TEST_RESULT: PASS: invalid calendar date retains editor
+TEST_RESULT: PASS: invalid date explains recovery
+SCREENSHOT: "screenshots/04-followup-invalid-date.png"
+TEST_STEP: store valid follow-up
+TEST_RESULT: PASS: stored title
+TEST_STEP: complete follow-up
+TEST_STEP: completed list
+TEST_RESULT: PASS: completed state
+SCREENSHOT: "screenshots/05-followup-completed.png"
+TEST_STEP: reopen follow-up
+TEST_STEP: reopened list
+TEST_RESULT: PASS: reopened row available
+SCREENSHOT: "screenshots/06-followup-reopened.png"
+TEST_STEP: follow-up links to original message record
+TEST_RESULT: PASS: follow-up source ID
+TEST_STEP: no connected bot
+TEST_RESULT: PASS: remove disabled in empty state
+SCREENSHOT: "screenshots/07-bot-empty.png"
+TEST_STEP: first bot snapshot
+TEST_STEP: rights change while confirmation open
+TEST_STEP: stale confirmation stops
+TEST_RESULT: PASS: no stale write after fresh read - reads=3 writes=0
+SCREENSHOT: "screenshots/08-bot-stale.png"
+TEST_STEP: replaced bot
+TEST_RESULT: PASS: replacement blocks removal
+SCREENSHOT: "screenshots/09-bot-replaced.png"
+TEST_STEP: bot read failure
+TEST_RESULT: PASS: failed read blocks removal
+SCREENSHOT: "screenshots/10-bot-offline.png"
+SCENARIO_RESULT: PASS (failures: 0)
+TEST_COMPLETE

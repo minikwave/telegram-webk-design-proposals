@@ -4,9 +4,11 @@ Blockwave Labs · November 2026
 
 [한국어 안내](README.ko.md) · [Download the demos and code](https://github.com/minikwave/telegram-webk-design-proposals/archive/refs/heads/main.zip)
 
+![Cover of the bilingual design review with a restored file-search result](media/deck-cover.png)
+
 Extract the ZIP and open **index.html** for English or **index_ko.html** for Korean. Choose **Try the feature** to interact with sample data. The GitHub file viewer displays HTML as source. Each proposal includes an English film, screenshots in both languages and its Web K implementation.
 
-| Proposal | Watch | Try | Core implementation |
+| Proposal | Watch | Offline demo file | Core implementation |
 | --- | --- | --- | --- |
 | Business bot access review | [Film](media/bot.mp4) | [Demo](demo/bot.html?lang=en) | [Permission view](src/components/authorityLens/AuthorityLensUI.ts), [disconnect checks](src/components/authorityLens/businessControl.ts), [manager-side check](src/lib/appManagers/appBusinessManager.ts) |
 | Personal topics | [Film](media/topics.mp4) | [Demo](demo/topics.html?lang=en&sample=document) | [Search panel](src/components/chat/topicLens/TopicLensPanel.tsx), [return position](src/components/chat/topicLens/returnPosition.ts) |
@@ -18,6 +20,8 @@ Extract the ZIP and open **index.html** for English or **index_ko.html** for Kor
 
 Change the demo query parameter to `lang=ko` for Korean. The demos use synthetic message, account and bot data. Their UI components compile from the patched Web K source. The full client uses Telegram’s managers. Live account and business-bot integration remain unverified. This repository targets Web K.
 
+The [Windows Desktop appendix](desktop/README.md) contains the separately built Qt port’s source patch, screenshots and scenario log.
+
 ## Apply the code
 
 The [feature patch](WebK-Designers.patch) contains the three proposals across 57 files. The [test compatibility patch](WebK-Typecheck.patch) updates three upstream test files to pass owned byte arrays to browser APIs. The 60 full files under `src/` correspond to these two patches. Run the following from this review folder.
@@ -28,6 +32,7 @@ git -C webk checkout --detach 4cef169d5e1657e26440020c617f413927b50dfa
 git -C webk apply --check ../WebK-Designers.patch
 git -C webk apply --index ../WebK-Designers.patch
 git -C webk apply --index ../WebK-Typecheck.patch
+git -C webk apply --index ../WebK-Windows-tests.patch
 cd webk
 pnpm install --frozen-lockfile
 cd ..

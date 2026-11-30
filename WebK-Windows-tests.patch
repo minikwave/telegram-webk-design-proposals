@@ -1,0 +1,14 @@
+diff --git a/vite.config.ts b/vite.config.ts
+index 497c30e6ce90120a940b821996d05aaafa446f42..3c429f0f83c5d843672af959511c9a3f504f3f7f 100644
+--- a/vite.config.ts
++++ b/vite.config.ts
+@@ -267,7 +267,8 @@ export default defineConfig({
+     process.env.VITEST ? undefined : settingsSearchPlugin(),
+     watchTransformCache(),
+     hotReloadPlugin(),
+-    solidPlugin(),
++    // The Windows test runner cannot import Solid's virtual HMR URL.
++    solidPlugin({hot: process.platform !== 'win32' || !process.env.VITEST}),
+     widgetSandboxPlugin(rootDir),
+     handlebarsPlugin as any,
+     compileHintsPlugin(),

@@ -8,6 +8,6 @@ Personal topics — If a PDF is in another topic, widen the search without retyp
 
 Message follow-ups — Turn a message into a private task. If you enter an incomplete date, finish it or choose No due date without losing the title. Complete or reopen the task and jump back to the message.
 
-The accompanying package includes the three MP4s, the source changes against a pinned Web K commit and a runnable demo for each proposal. Open index.html to try them. Live account and business-bot testing is pending.
+The three MP4s, source patches and runnable demos are at https://github.com/minikwave/telegram-webk-design-proposals. Download the repository ZIP, extract it and open index.html to try each feature. Live account and business-bot testing is pending.
 
 Blockwave Labs

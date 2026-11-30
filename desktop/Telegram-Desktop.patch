@@ -1,0 +1,1274 @@
+diff --git a/Telegram/CMakeLists.txt b/Telegram/CMakeLists.txt
+index dfeae44528abd76a3f7f6f515c4020760c562d2e..e8ec843d6740168f2da97edaa167486633b883d5 100644
+--- a/Telegram/CMakeLists.txt
++++ b/Telegram/CMakeLists.txt
+@@ -1636,6 +1636,15 @@ PRIVATE
+     main/main_app_config_values.h
+     main/main_domain.cpp
+     main/main_domain.h
++    boxes/message_follow_up_box.cpp
++    boxes/business_bot_review_box.cpp
++    boxes/business_bot_review_box.h
++    boxes/personal_topics_box.cpp
++    boxes/personal_topics_box.h
++    data/business/data_bot_review.h
++    data/data_personal_topic_results.h
++    boxes/message_follow_up_box.h
++    main/main_message_follow_ups.h
+     main/main_session.cpp
+     main/main_session.h
+     main/main_session_settings.cpp
+diff --git a/Telegram/Resources/langs/lang.strings b/Telegram/Resources/langs/lang.strings
+index c779f5c7121022ed5e5b421efce7ebfb268b26ad..0fe9aac3ec7545af0adb9d78eb62d4256a822b72 100644
+--- a/Telegram/Resources/langs/lang.strings
++++ b/Telegram/Resources/langs/lang.strings
+@@ -5539,6 +5539,21 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+ 
+ "lng_context_copy_link" = "Copy Link";
+ "lng_context_copy_message_link" = "Copy Message Link";
++"lng_context_follow_up_add" = "Add Follow-up";
++"lng_follow_up_list" = "My Follow-ups";
++"lng_follow_up_edit" = "Edit Follow-up";
++"lng_follow_up_title" = "Task title";
++"lng_follow_up_due" = "Due date (optional, YYYY-MM-DD)";
++"lng_follow_up_session" = "Follow-ups are kept until this account session ends.";
++"lng_follow_up_empty" = "Right-click a message and choose Add Follow-up to start your list.";
++"lng_follow_up_origin" = "Open Original Message";
++"lng_follow_up_unavailable" = "The original message could not be opened.";
++"lng_follow_up_changed" = "This follow-up changed. Reopen it to see the latest version.";
++"lng_follow_up_done" = "Completed";
++"lng_follow_up_remove" = "Remove Follow-up";
++"lng_follow_up_remove_confirm" = "Remove this follow-up from your list?";
++"lng_follow_up_done_title" = "Completed · {title}";
++"lng_follow_up_dated_title" = "{title} · {date}";
+ "lng_context_copy_post_link" = "Copy Post Link";
+ "lng_context_copy_topic_link" = "Copy Topic Link";
+ "lng_context_copy_email" = "Copy Email Address";
+@@ -9476,3 +9491,30 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+ "lng_story_music_add_to_profile" = "Add to Profile";
+ 
+ // Keys finished
++"lng_personal_topics" = "Personal topics";
++"lng_personal_topics_return" = "Return to topic results";
++"lng_personal_topics_about" = "Search up to 500 messages loaded in this chat. Open a result to see the original. Use the chat menu to return here.";
++"lng_personal_topics_query" = "Search filenames and message previews";
++"lng_personal_topics_files" = "Files only";
++"lng_personal_topics_previous" = "Previous page";
++"lng_personal_topics_next" = "Next page";
++"lng_personal_topics_reload" = "Search currently loaded messages again";
++"lng_personal_topics_count" = "Matches: {total} · Page {page}";
++"lng_personal_topics_empty" = "No matching messages in this sample.";
++"lng_bot_review_title" = "Review business bot access";
++"lng_bot_review_refresh" = "Check for changes";
++"lng_bot_review_unknown" = "Additional permission flags (hex) {value}";
++"lng_bot_review_existing" = "Existing chats";
++"lng_bot_review_connected" = "Connected {date}";
++"lng_bot_review_extra_scope" = "Additional chat scope flags (hex) {value}";
++"lng_bot_review_removed" = "Bot removed. No business bot is connected.";
++"lng_bot_review_replaced" = "A different bot is connected. Close this review and open a new one to review that bot.";
++"lng_bot_review_new" = "New chats";
++"lng_bot_review_non_contacts" = "Non-contacts";
++"lng_bot_review_error" = "Could not verify the connection. Check again before removing a bot.";
++"lng_bot_review_empty" = "No business bot is connected.";
++"lng_bot_review_changed" = "The connection changed. Review the latest access.\n\nPreviously\n{previous}\n\nNow\n{current}";
++"lng_bot_review_confirm" = "Remove this bot from your account? Its current access will be checked once more.\n\n{bot}";
++"lng_bot_review_stopped" = "Removal stopped. The connection changed after you opened the confirmation.";
++"lng_follow_up_date_hint" = "Leave the date empty for a task with no due date.";
++"lng_follow_up_date_error" = "Enter a valid date in YYYY-MM-DD format, or clear the date.";
+diff --git a/Telegram/SourceFiles/boxes/business_bot_review_box.cpp b/Telegram/SourceFiles/boxes/business_bot_review_box.cpp
+new file mode 100644
+index 0000000000000000000000000000000000000000..ded320f952fe8d1c5d53ccda29ed069bf3600ca5
+--- /dev/null
++++ b/Telegram/SourceFiles/boxes/business_bot_review_box.cpp
+@@ -0,0 +1,192 @@
++#include "boxes/business_bot_review_box.h"
++
++#include "apiwrap.h"
++#include "boxes/peers/edit_peer_permissions_box.h"
++#include "data/business/data_bot_review.h"
++#include "data/business/data_business_chatbots.h"
++#include "data/business/data_business_info.h"
++#include "data/data_session.h"
++#include "data/data_user.h"
++#include "lang/lang_keys.h"
++#include "main/main_session.h"
++#include "settings/settings_common.h"
++#include "ui/boxes/confirm_box.h"
++#include "ui/widgets/buttons.h"
++#include "ui/widgets/labels.h"
++#include "window/window_session_controller.h"
++#include "styles/style_layers.h"
++#include "styles/style_settings.h"
++
++namespace BusinessBotReview {
++namespace {
++
++using Controller = not_null<Window::SessionController*>;
++using BoxPtr = not_null<Ui::GenericBox*>;
++
++struct Review {
++	Data::BotReviewSnapshot snapshot;
++	QString description;
++};
++
++QString RecipientList(const std::vector<std::uint64_t> &ids, Controller controller) {
++	auto result = QStringList();
++	for (const auto id : ids) {
++		const auto user = controller->session().data().userLoaded(UserId(id));
++		result.push_back(user && !user->name().isEmpty()
++			? user->name() + u" ("_q + QString::number(id) + u")"_q
++			: QString::number(id));
++	}
++	return result.join(u", "_q);
++}
++
++Review Parse(const MTPConnectedBot &entry, Controller controller) {
++	const auto &bot = entry.data();
++	const auto &recipients = bot.vrecipients().data();
++	auto result = Review();
++	auto &key = result.snapshot;
++	key.bot = bot.vbot_id().v;
++	if (const auto date = bot.vdate()) {
++		key.connectedAt = date->v;
++	}
++	key.rights = bot.vrights().data().vflags().v.value();
++	key.scope = recipients.vflags().v.value();
++	if (const auto users = recipients.vusers()) {
++		for (const auto &id : users->v) key.users.push_back(id.v);
++	}
++	if (const auto excluded = recipients.vexclude_users()) {
++		for (const auto &id : excluded->v) key.excluded.push_back(id.v);
++	}
++	key.normalize();
++	const auto peer = controller->session().data().user(UserId(key.bot));
++	const auto permissions = Data::FromMTP(bot.vrights());
++	auto lines = QStringList{ peer->name() + u" ("_q + QString::number(key.bot) + u")"_q };
++	if (key.connectedAt) {
++		lines.push_back(tr::lng_bot_review_connected(tr::now, lt_date,
++			QDateTime::fromSecsSinceEpoch(*key.connectedAt).toString(Qt::ISODate)));
++	}
++	for (const auto &section : Data::ChatbotsPermissionsLabels().labels) {
++		for (const auto &permission : section.nested) {
++			if (permissions & permission.flags) lines.push_back(permission.label);
++		}
++	}
++	if (const auto unknown = key.rights & ~0x3FFFU) {
++		lines.push_back(tr::lng_bot_review_unknown(tr::now, lt_value, QString::number(unknown, 16)));
++	}
++	lines.push_back(recipients.is_exclude_selected()
++		? tr::lng_chatbots_all_except(tr::now) : tr::lng_chatbots_selected(tr::now));
++	if (recipients.is_existing_chats()) lines.push_back(tr::lng_bot_review_existing(tr::now));
++	if (recipients.is_new_chats()) lines.push_back(tr::lng_bot_review_new(tr::now));
++	if (recipients.is_contacts()) lines.push_back(tr::lng_filters_include_contacts(tr::now));
++	if (recipients.is_non_contacts()) lines.push_back(tr::lng_bot_review_non_contacts(tr::now));
++	if (const auto extra = key.scope & ~0x7FU) {
++		lines.push_back(tr::lng_bot_review_extra_scope(tr::now, lt_value, QString::number(extra, 16)));
++	}
++	if (!key.users.empty()) lines.push_back(RecipientList(key.users, controller));
++	if (!key.excluded.empty()) {
++		lines.push_back(tr::lng_chatbots_excluded_title(tr::now));
++		lines.push_back(RecipientList(key.excluded, controller));
++	}
++	result.description = lines.join(u'\n');
++	return result;
++}
++
++void ReviewBox(BoxPtr box, Controller controller) {
++	box->setTitle(tr::lng_bot_review_title());
++	const auto label = box->addRow(object_ptr<Ui::FlatLabel>(box, QString(), st::boxLabel));
++	const auto refresh = Settings::AddButtonWithIcon(box->verticalLayout(),
++		tr::lng_bot_review_refresh(), st::settingsButtonNoIcon);
++	const auto remove = Settings::AddButtonWithIcon(box->verticalLayout(),
++		tr::lng_chatbots_remove_bot(), st::settingsButtonNoIcon);
++	const auto displayed = box->lifetime().make_state<std::optional<Review>>();
++	const auto targetBot = box->lifetime().make_state<std::uint64_t>(0);
++	const auto closing = box->lifetime().make_state<bool>(false);
++	box->boxClosing() | rpl::on_next([=] { *closing = true; }, box->lifetime());
++	const auto ready = [=] {
++		refresh->setDisabled(false);
++		remove->setDisabled(!*displayed || (*displayed)->snapshot.bot != *targetBot);
++	};
++	const auto busy = [=] {
++		refresh->setDisabled(true);
++		remove->setDisabled(true);
++	};
++	const auto failed = crl::guard(box, [=] {
++		displayed->reset();
++		label->setText(tr::lng_bot_review_error(tr::now));
++		ready();
++	});
++	const auto read = [=](Fn<void(std::optional<Review>)> done) {
++		busy();
++		controller->session().api().request(MTPaccount_GetConnectedBots())
++		.done(crl::guard(box, [=](const MTPaccount_ConnectedBots &result) {
++			if (*closing) return;
++			auto &data = controller->session().data();
++			data.processUsers(result.data().vusers());
++			const auto &list = result.data().vconnected_bots().v;
++			if (list.size() > 1) {
++				failed();
++			} else if (list.isEmpty()) {
++				done(std::nullopt);
++			} else {
++				done(Parse(list.front(), controller));
++			}
++		})).fail(failed).send();
++	};
++	const auto present = [=](std::optional<Review> current, bool stopped = false) {
++		const auto previous = *displayed;
++		*displayed = current;
++		if (current && !*targetBot) *targetBot = current->snapshot.bot;
++		const auto now = current ? current->description : tr::lng_bot_review_empty(tr::now);
++		const auto changed = previous && (!current || previous->snapshot != current->snapshot);
++		auto text = changed ? tr::lng_bot_review_changed(tr::now,
++			lt_previous, previous->description, lt_current, now) : now;
++		if (stopped) {
++			text = tr::lng_bot_review_stopped(tr::now) + u"\n\n"_q + text;
++		}
++		if (current && current->snapshot.bot != *targetBot) {
++			text += u"\n\n"_q + tr::lng_bot_review_replaced(tr::now);
++		}
++		label->setText(text);
++		ready();
++	};
++	refresh->setClickedCallback([=] { read(present); });
++	remove->setClickedCallback([=] {
++		if (!*displayed || (*displayed)->snapshot.bot != *targetBot) return;
++		const auto expected = **displayed;
++		controller->show(Ui::MakeConfirmBox({
++			.text = tr::lng_bot_review_confirm(tr::now, lt_bot, expected.description),
++			.confirmed = crl::guard(box, [=](Fn<void()> close) {
++				close();
++				read([=](std::optional<Review> current) {
++					if (!Data::CanDisconnectReviewedBot(expected.snapshot,
++							current ? std::optional(current->snapshot) : std::nullopt)) {
++						present(std::move(current), true);
++						return;
++					}
++					controller->session().data().chatbots().disconnectReviewed(
++						UserId(expected.snapshot.bot), crl::guard(box, [=](bool ok) {
++							if (ok) {
++								read([=](std::optional<Review> after) {
++									present(after);
++									if (!after) label->setText(tr::lng_bot_review_removed(tr::now));
++								});
++							} else {
++								failed();
++							}
++						}));
++				});
++			}),
++			.confirmText = tr::lng_chatbots_remove_bot(tr::now),
++		}), Ui::LayerOption::KeepOther);
++	});
++	box->addButton(tr::lng_close(), [=] { box->closeBox(); });
++	label->setText(tr::lng_contacts_loading(tr::now));
++	read(present);
++}
++
++} // namespace
++
++void Show(Controller controller) {
++	controller->show(Box(ReviewBox, controller));
++}
++
++} // namespace BusinessBotReview
+diff --git a/Telegram/SourceFiles/boxes/business_bot_review_box.h b/Telegram/SourceFiles/boxes/business_bot_review_box.h
+new file mode 100644
+index 0000000000000000000000000000000000000000..7dc3fe5c91b3ca306701ce390441aa8c30b04557
+--- /dev/null
++++ b/Telegram/SourceFiles/boxes/business_bot_review_box.h
+@@ -0,0 +1,8 @@
++#pragma once
++
++namespace Window { class SessionController; }
++namespace BusinessBotReview {
++
++void Show(not_null<Window::SessionController*> controller);
++
++} // namespace BusinessBotReview
+diff --git a/Telegram/SourceFiles/boxes/message_follow_up_box.cpp b/Telegram/SourceFiles/boxes/message_follow_up_box.cpp
+new file mode 100644
+index 0000000000000000000000000000000000000000..24b48fa91af00ab87a78092dc8358988d45aff86
+--- /dev/null
++++ b/Telegram/SourceFiles/boxes/message_follow_up_box.cpp
+@@ -0,0 +1,241 @@
++/*
++This file is part of Telegram Desktop,
++the official desktop application for the Telegram messaging service.
++
++For license and copyright information please follow this link:
++https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
++*/
++#include "boxes/message_follow_up_box.h"
++
++#include "apiwrap.h"
++#include "data/data_channel.h"
++#include "data/data_session.h"
++#include "data/data_types.h"
++#include "history/history_item.h"
++#include "history/history_item_helpers.h"
++#include "lang/lang_keys.h"
++#include "main/main_session.h"
++#include "settings/settings_common.h"
++#include "ui/boxes/confirm_box.h"
++#include "ui/widgets/buttons.h"
++#include "ui/widgets/checkbox.h"
++#include "ui/widgets/fields/input_field.h"
++#include "ui/widgets/labels.h"
++#include "window/window_session_controller.h"
++
++#include "styles/style_layers.h"
++#include "styles/style_settings.h"
++#include "styles/style_widgets.h"
++
++#include <QtCore/QDate>
++
++namespace FollowUps {
++namespace {
++
++using Controller = not_null<Window::SessionController*>;
++using BoxPtr = not_null<Ui::GenericBox*>;
++
++bool Eligible(HistoryItem *item) {
++	return item && item->isRegular() && !item->isService()
++		&& !item->isEphemeral() && !IsAnchoredEphemeral(item);
++}
++
++QString FormatDue(const Main::MessageFollowUp &task) {
++	if (!task.due) {
++		return {};
++	}
++	const auto date = *task.due;
++	return QDate(int(date.year()), unsigned(date.month()), unsigned(date.day()))
++		.toString(Qt::ISODate);
++}
++
++} // namespace
++
++void OpenSource(BoxPtr box, Controller controller, FullMsgId id,
++		not_null<Ui::SettingsButton*> button, Fn<bool(HistoryItem*)> beforeOpen) {
++	auto &session = controller->session();
++	const auto peer = session.data().peerLoaded(id.peer);
++	if (!peer) {
++		controller->showToast(tr::lng_follow_up_unavailable(tr::now));
++		return;
++	}
++	button->setDisabled(true);
++	const auto closing = box->lifetime().make_state<bool>(false);
++	box->boxClosing() | rpl::on_next([=] { *closing = true; }, box->lifetime());
++	const auto fail = crl::guard(button, [=] {
++		if (*closing) return;
++		button->setDisabled(false);
++		controller->showToast(tr::lng_follow_up_unavailable(tr::now));
++	});
++	const auto channel = peer->asChannel();
++	const auto done = crl::guard(button, [=](const MTPmessages_Messages &result) {
++		if (*closing) return;
++		const auto found = result.match([&](const auto &data) {
++			if constexpr (requires { data.vmessages(); }) {
++				for (const auto &msg : data.vmessages().v) {
++					if (msg.type() == mtpc_message
++						&& PeerFromMessage(msg) == id.peer
++						&& IdFromMessage(msg) == id.msg) {
++						const auto &original = msg.c_message();
++						if (!beforeOpen) return true;
++						const auto media = original.vmedia();
++						const auto temporary = media && media->match([](const auto &value) {
++							if constexpr (requires { value.vttl_seconds(); }) {
++								return bool(value.vttl_seconds());
++							}
++							return false;
++						});
++						return !temporary && !original.is_noforwards() && !original.vttl_period();
++					}
++				}
++			}
++			return false;
++		});
++		if (!found) {
++			fail();
++			return;
++		}
++		auto &data = controller->session().data();
++		data.processExistingMessages(channel, result);
++		const auto item = data.message(id);
++		if (!Eligible(item) || (beforeOpen && !beforeOpen(item))) {
++			fail();
++			return;
++		}
++		button->setDisabled(false);
++		box->closeBox();
++		controller->showMessage(item);
++	});
++	const auto ids = MTP_vector<MTPInputMessage>(
++		1, MTP_inputMessageID(MTP_int(id.msg.bare)));
++	if (channel) {
++		session.api().request(MTPchannels_GetMessages(
++			channel->inputChannel(), ids)).done(done).fail(fail).send();
++	} else {
++		session.api().request(MTPmessages_GetMessages(ids))
++			.done(done).fail(fail).send();
++	}
++}
++
++namespace {
++
++void EditorBox(BoxPtr box, Controller controller, FullMsgId id,
++		Main::MessageFollowUp initial) {
++	box->setTitle(initial.revision ? tr::lng_follow_up_edit() : tr::lng_context_follow_up_add());
++	box->addRow(object_ptr<Ui::FlatLabel>(box, tr::lng_follow_up_session(), st::boxLabel));
++	const auto title = box->addRow(object_ptr<Ui::InputField>(box, st::defaultInputField,
++		tr::lng_follow_up_title(), QString::fromStdU16String(initial.title)));
++	title->setMaxLength(128);
++	const auto due = box->addRow(object_ptr<Ui::InputField>(box, st::defaultInputField,
++		tr::lng_follow_up_due(), FormatDue(initial)));
++	const auto dateHint = box->addRow(object_ptr<Ui::FlatLabel>(
++		box, tr::lng_follow_up_date_hint(), st::boxLabel));
++	due->changes() | rpl::on_next([=] {
++		dateHint->setText(tr::lng_follow_up_date_hint(tr::now));
++	}, box->lifetime());
++	const auto completed = box->addRow(object_ptr<Ui::Checkbox>(
++		box, tr::lng_follow_up_done(), initial.done));
++	box->setFocusCallback([=] { title->setFocusFast(); });
++	if (initial.revision) {
++		const auto open = Settings::AddButtonWithIcon(box->verticalLayout(),
++			tr::lng_follow_up_origin(), st::settingsButtonNoIcon);
++		open->setClickedCallback([=] { OpenSource(box, controller, id, open); });
++		const auto remove = Settings::AddButtonWithIcon(box->verticalLayout(),
++			tr::lng_follow_up_remove(), st::settingsButtonNoIcon);
++		remove->setClickedCallback([=] {
++			controller->show(Ui::MakeConfirmBox({
++				.text = tr::lng_follow_up_remove_confirm(tr::now),
++				.confirmed = crl::guard(box, [=](Fn<void()> close) {
++					close();
++					if (!controller->session().removeMessageFollowUp(id, initial.revision)) {
++						controller->showToast(tr::lng_follow_up_changed(tr::now));
++					}
++					box->closeBox();
++				}),
++				.confirmText = tr::lng_box_delete(tr::now),
++			}));
++		});
++	}
++	const auto save = [=] {
++		auto task = initial;
++		task.title = title->getLastText().trimmed().toStdU16String();
++		if (task.title.empty()) {
++			title->showError();
++			return;
++		}
++		task.done = completed->checked();
++		task.due.reset();
++		const auto text = due->getLastText().trimmed();
++		if (!text.isEmpty()) {
++			const auto date = QDate::fromString(text, Qt::ISODate);
++			if (!date.isValid() || date.toString(Qt::ISODate) != text) {
++				dateHint->setText(tr::lng_follow_up_date_error(tr::now));
++				due->setFocusFast();
++				due->showError();
++				return;
++			}
++			task.due = std::chrono::year(date.year()) / date.month() / date.day();
++		}
++		auto &session = controller->session();
++		if (!initial.revision && !Eligible(session.data().message(id))) {
++			controller->showToast(tr::lng_follow_up_unavailable(tr::now));
++			return;
++		}
++		if (!session.saveMessageFollowUp(id, std::move(task))) {
++			controller->showToast(tr::lng_follow_up_changed(tr::now));
++			return;
++		}
++		box->closeBox();
++	};
++	box->addButton(tr::lng_settings_save(), save);
++	box->addButton(tr::lng_cancel(), [=] { box->closeBox(); });
++}
++
++void ListBox(BoxPtr box, Controller controller) {
++	box->setTitle(tr::lng_follow_up_list());
++	const auto refresh = [=] {
++		const auto rows = box->verticalLayout();
++		rows->clear();
++		const auto &entries = controller->session().messageFollowUps().entries();
++		if (entries.empty()) {
++			box->addRow(object_ptr<Ui::FlatLabel>(box, tr::lng_follow_up_empty(), st::boxLabel));
++		}
++		for (const auto &[id, task] : entries) {
++			auto text = QString::fromStdU16String(task.title);
++			if (task.due) {
++				text = tr::lng_follow_up_dated_title(tr::now,
++					lt_title, text, lt_date, FormatDue(task));
++			}
++			if (task.done) {
++				text = tr::lng_follow_up_done_title(tr::now, lt_title, text);
++			}
++			const auto button = Settings::AddButtonWithIcon(rows,
++				rpl::single(std::move(text)), st::settingsButtonNoIcon);
++			button->setClickedCallback([controller, source = id] {
++				ShowEditor(controller, source);
++			});
++		}
++	};
++	refresh();
++	controller->session().messageFollowUpChanges() | rpl::on_next(refresh, box->lifetime());
++	box->addButton(tr::lng_close(), [=] { box->closeBox(); });
++}
++
++} // namespace
++
++void ShowEditor(Controller controller, FullMsgId id) {
++	const auto &session = controller->session();
++	const auto existing = session.messageFollowUps().find(id);
++	if (!existing && !Eligible(session.data().message(id))) {
++		controller->showToast(tr::lng_follow_up_unavailable(tr::now));
++		return;
++	}
++	controller->show(Box(EditorBox, controller, id,
++		existing ? *existing : Main::MessageFollowUp()));
++}
++
++void ShowList(Controller controller) {
++	controller->show(Box(ListBox, controller));
++}
++
++} // namespace FollowUps
+diff --git a/Telegram/SourceFiles/boxes/message_follow_up_box.h b/Telegram/SourceFiles/boxes/message_follow_up_box.h
+new file mode 100644
+index 0000000000000000000000000000000000000000..024a63ef3e5524b295a3b4867ec8582bb944c3ca
+--- /dev/null
++++ b/Telegram/SourceFiles/boxes/message_follow_up_box.h
+@@ -0,0 +1,23 @@
++/*
++This file is part of Telegram Desktop,
++the official desktop application for the Telegram messaging service.
++
++For license and copyright information please follow this link:
++https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
++*/
++#pragma once
++
++struct FullMsgId;
++class HistoryItem;
++namespace Ui { class GenericBox; class SettingsButton; }
++namespace Window { class SessionController; }
++
++namespace FollowUps {
++
++void OpenSource(not_null<Ui::GenericBox*> box,
++	not_null<Window::SessionController*> controller, FullMsgId id,
++	not_null<Ui::SettingsButton*> button, Fn<bool(HistoryItem*)> beforeOpen = nullptr);
++void ShowEditor(not_null<Window::SessionController*> controller, FullMsgId id);
++void ShowList(not_null<Window::SessionController*> controller);
++
++} // namespace FollowUps
+diff --git a/Telegram/SourceFiles/boxes/personal_topics_box.cpp b/Telegram/SourceFiles/boxes/personal_topics_box.cpp
+new file mode 100644
+index 0000000000000000000000000000000000000000..a78996dab1d47e895a1db24633e1cd559a0b4286
+--- /dev/null
++++ b/Telegram/SourceFiles/boxes/personal_topics_box.cpp
+@@ -0,0 +1,207 @@
++#include "boxes/personal_topics_box.h"
++
++#include "boxes/message_follow_up_box.h"
++#include "data/data_document.h"
++#include "data/data_personal_topic_results.h"
++#include "data/data_channel.h"
++#include "data/data_chat.h"
++#include "data/data_changes.h"
++#include "data/data_media_types.h"
++#include "data/data_peer.h"
++#include "data/data_session.h"
++#include "history/history.h"
++#include "history/history_item.h"
++#include "history/history_item_helpers.h"
++#include "history/view/history_view_element.h"
++#include "lang/lang_keys.h"
++#include "main/main_session.h"
++#include "settings/settings_common.h"
++#include "ui/layers/generic_box.h"
++#include "ui/widgets/buttons.h"
++#include "ui/widgets/checkbox.h"
++#include "ui/widgets/fields/input_field.h"
++#include "ui/widgets/labels.h"
++#include "window/window_session_controller.h"
++#include "styles/style_layers.h"
++#include "styles/style_settings.h"
++#include "styles/style_widgets.h"
++
++namespace PersonalTopics {
++namespace {
++
++bool Available(HistoryItem *item) {
++	if (!item || !item->isRegular() || item->ttlDestroyAt()
++			|| (item->media() && item->media()->ttlSeconds())
++			|| item->isEphemeral() || IsAnchoredEphemeral(item) || !item->allowsForward()) {
++		return false;
++	}
++	const auto peer = item->history()->peer;
++	if (const auto chat = peer->asChat()) return chat->amIn();
++	const auto channel = peer->asChannel();
++	return channel && !channel->isForbidden() && (channel->amIn() || channel->isPublic());
++}
++
++void Collect(not_null<History*> history, Search &search) {
++	search.sample.clear();
++	for (auto b = history->blocks.rbegin(); b != history->blocks.rend(); ++b) {
++		const auto &messages = (*b)->messages;
++		for (auto i = messages.rbegin(); i != messages.rend(); ++i) {
++			const auto item = (*i)->data();
++			if (Available(item)) {
++				search.sample.push_back(item->id);
++				if (search.sample.size() == kSampleLimit) {
++					return;
++				}
++			}
++		}
++	}
++}
++
++void ResultsBox(not_null<Ui::GenericBox*> box,
++		not_null<Window::SessionController*> controller, not_null<History*> history,
++		std::shared_ptr<Search> search) {
++	box->setTitle(tr::lng_personal_topics());
++	box->addRow(object_ptr<Ui::FlatLabel>(box, tr::lng_personal_topics_about(), st::boxLabel));
++	const auto query = box->addRow(object_ptr<Ui::InputField>(box, st::defaultInputField,
++		tr::lng_personal_topics_query(), search->query));
++	query->setMaxLength(80);
++	const auto files = box->addRow(object_ptr<Ui::Checkbox>(box,
++		tr::lng_personal_topics_files(), search->filesOnly));
++	const auto summary = box->addRow(object_ptr<Ui::FlatLabel>(box, QString(), st::boxLabel));
++	const auto rows = box->addRow(object_ptr<Ui::VerticalLayout>(box), style::margins());
++	const auto previous = Settings::AddButtonWithIcon(box->verticalLayout(),
++		tr::lng_personal_topics_previous(), st::settingsButtonNoIcon);
++	const auto next = Settings::AddButtonWithIcon(box->verticalLayout(),
++		tr::lng_personal_topics_next(), st::settingsButtonNoIcon);
++	const auto reload = Settings::AddButtonWithIcon(box->verticalLayout(),
++		tr::lng_personal_topics_reload(), st::settingsButtonNoIcon);
++	const auto focusRow = box->lifetime().make_state<QPointer<Ui::SettingsButton>>();
++	const auto paint = [=] {
++		rows->clear();
++		struct Row { FullMsgId id; QString label; };
++		auto matches = std::vector<Row>();
++		const auto fold = [](const QString &value) {
++			return value.normalized(QString::NormalizationForm_C).toCaseFolded();
++		};
++		const auto term = fold(search->query.trimmed()).toStdU16String();
++		auto selectedIndex = -1;
++		for (const auto msg : search->sample) {
++			const auto id = FullMsgId(search->peer, msg);
++			const auto item = controller->session().data().message(id);
++			if (!Available(item)) {
++				continue;
++			}
++			const auto doc = item->media() ? item->media()->document() : nullptr;
++			const auto name = doc ? doc->filename() : QString();
++			const auto caption = item->originalText().text.left(200).simplified();
++			auto label = name;
++			if (!caption.isEmpty()) {
++				label += (label.isEmpty() ? QString() : u" · "_q) + caption;
++			}
++			if (label.isEmpty() && doc) {
++				label = tr::lng_media_type_files(tr::now);
++			}
++			if (Matches(search->filesOnly, doc != nullptr, fold(label).toStdU16String(), term)) {
++				if (id.msg == search->selected) selectedIndex = int(matches.size());
++				matches.push_back({ id, std::move(label) });
++			}
++		}
++		const auto count = int(matches.size());
++		const auto page = LocatePage(count, search->page, selectedIndex);
++		search->page = page.page;
++		previous->setDisabled(search->page == 0);
++		next->setDisabled(search->page == page.last);
++		summary->setText(count ? tr::lng_personal_topics_count(tr::now,
++			lt_total, QString::number(count), lt_page, QString::number(search->page + 1))
++			: tr::lng_personal_topics_empty(tr::now));
++		for (auto i = page.firstRow; i < page.endRow; ++i) {
++			const auto id = matches[i].id;
++			const auto selected = (id.msg == search->selected);
++			auto label = (selected ? u"› "_q : QString()) + matches[i].label;
++			const auto row = Settings::AddButtonWithIcon(rows, rpl::single(std::move(label)),
++				st::settingsButtonNoIcon);
++			row->setFocusPolicy(Qt::StrongFocus);
++			if (selected) {
++				*focusRow = row.get();
++			}
++			row->setClickedCallback([=] {
++				FollowUps::OpenSource(box, controller, id, row, [=](HistoryItem *item) {
++					if (!Available(item)) return false;
++					search->selected = id.msg;
++					return true;
++				});
++			});
++		}
++	};
++	query->changes() | rpl::on_next([=] {
++		search->query = query->getLastText();
++		search->page = 0;
++		search->selected = {};
++		paint();
++	}, box->lifetime());
++	files->checkedChanges() | rpl::on_next([=](bool checked) {
++		search->filesOnly = checked;
++		search->page = 0;
++		search->selected = {};
++		paint();
++	}, box->lifetime());
++	const auto movePage = [=](int delta) {
++		search->page += delta;
++		search->selected = {};
++		paint();
++	};
++	previous->setClickedCallback([=] { movePage(-1); });
++	next->setClickedCallback([=] { movePage(1); });
++	reload->setClickedCallback([=] {
++		Collect(history, *search);
++		search->page = 0;
++		search->selected = {};
++		paint();
++	});
++	const auto queued = box->lifetime().make_state<bool>(false);
++	const auto schedule = [=] {
++		if (*queued) return;
++		*queued = true;
++		crl::on_main(box, [=] { *queued = false; paint(); });
++	};
++	auto &session = controller->session();
++	session.data().itemRemoved() | rpl::on_next([=](not_null<const HistoryItem*> item) {
++		if (item->history() == history && std::erase(search->sample, item->id)) {
++			schedule();
++		}
++	}, box->lifetime());
++	session.changes().messageUpdates(Data::MessageUpdate::Flag::Edited)
++		| rpl::on_next([=](const Data::MessageUpdate &update) {
++			if (update.item->history() == history) schedule();
++		}, box->lifetime());
++	using Flag = Data::PeerUpdate::Flag;
++	session.changes().peerUpdates(history->peer, Flag::Rights | Flag::ChannelAmIn | Flag::FullInfo)
++		| rpl::on_next(schedule, box->lifetime());
++	paint();
++	box->setInitScrollCallback([=] {
++		if (*focusRow) box->scrollToWidget(focusRow->data());
++	});
++	box->setFocusCallback([=] {
++		if (*focusRow) {
++			(*focusRow)->setFocus(Qt::OtherFocusReason);
++			box->scrollToWidget(focusRow->data());
++		} else {
++			query->setFocusFast();
++		}
++	});
++	box->addButton(tr::lng_close(), [=] { box->closeBox(); });
++}
++
++} // namespace
++
++void Show(not_null<Window::SessionController*> controller, not_null<History*> history) {
++	auto &current = controller->personalTopicSearch();
++	if (!current || current->peer != history->peer->id) {
++		current = std::make_shared<Search>();
++		current->peer = history->peer->id;
++		Collect(history, *current);
++	}
++	controller->show(Box(ResultsBox, controller, history, current));
++}
++
++} // namespace PersonalTopics
+diff --git a/Telegram/SourceFiles/boxes/personal_topics_box.h b/Telegram/SourceFiles/boxes/personal_topics_box.h
+new file mode 100644
+index 0000000000000000000000000000000000000000..15bdb0af097e34c7352a9bb6a90a54bf40c50d65
+--- /dev/null
++++ b/Telegram/SourceFiles/boxes/personal_topics_box.h
+@@ -0,0 +1,21 @@
++#pragma once
++
++#include "data/data_msg_id.h"
++
++class History;
++namespace Window { class SessionController; }
++
++namespace PersonalTopics {
++
++struct Search {
++	PeerId peer;
++	QString query;
++	bool filesOnly = true;
++	int page = 0;
++	MsgId selected;
++	std::vector<MsgId> sample;
++};
++
++void Show(not_null<Window::SessionController*> controller, not_null<History*> history);
++
++} // namespace PersonalTopics
+diff --git a/Telegram/SourceFiles/data/business/data_bot_review.h b/Telegram/SourceFiles/data/business/data_bot_review.h
+new file mode 100644
+index 0000000000000000000000000000000000000000..6824b92e82d25a5e8bc8c574a98905d60eecb16f
+--- /dev/null
++++ b/Telegram/SourceFiles/data/business/data_bot_review.h
+@@ -0,0 +1,36 @@
++#pragma once
++
++#include <algorithm>
++#include <cstdint>
++#include <optional>
++#include <vector>
++
++namespace Data {
++
++struct BotReviewSnapshot {
++	std::uint64_t bot = 0;
++	std::optional<std::int32_t> connectedAt;
++	std::uint32_t rights = 0;
++	std::uint32_t scope = 0;
++	std::vector<std::uint64_t> users;
++	std::vector<std::uint64_t> excluded;
++
++	void normalize() {
++		const auto normalizeIds = [](auto &ids) {
++			std::sort(ids.begin(), ids.end());
++			ids.erase(std::unique(ids.begin(), ids.end()), ids.end());
++		};
++		normalizeIds(users);
++		normalizeIds(excluded);
++	}
++
++	friend bool operator==(const BotReviewSnapshot &, const BotReviewSnapshot &) = default;
++};
++
++inline bool CanDisconnectReviewedBot(
++		const BotReviewSnapshot &displayed,
++		const std::optional<BotReviewSnapshot> &fresh) {
++	return displayed.bot && fresh && *fresh == displayed;
++}
++
++} // namespace Data
+diff --git a/Telegram/SourceFiles/data/business/data_business_chatbots.cpp b/Telegram/SourceFiles/data/business/data_business_chatbots.cpp
+index 9ea8a4510e3e863fa188cd61245a291a20bd6885..30a874af8b716c54c2fc798d22516a986a1f1b37 100644
+--- a/Telegram/SourceFiles/data/business/data_business_chatbots.cpp
++++ b/Telegram/SourceFiles/data/business/data_business_chatbots.cpp
+@@ -129,6 +129,32 @@ void Chatbots::save(
+ 	_settings = settings;
+ }
+ 
++void Chatbots::disconnectReviewed(UserId bot, Fn<void(bool)> done) {
++	const auto user = _owner->userLoaded(bot);
++	if (_saving || !_pendingSaves.empty() || !user || !user->accessHash()) {
++		done(false);
++		return;
++	}
++	const auto api = &_owner->session().api();
++	api->request(base::take(_requestId)).cancel();
++	_saving = true;
++	using Flag = MTPaccount_UpdateConnectedBot::Flag;
++	api->request(MTPaccount_UpdateConnectedBot(
++		MTP_flags(Flag::f_deleted), MTPBusinessBotRights(),
++		user->inputUser(), ForBotsToMTP({})
++	)).done([=](const MTPUpdates &updates) {
++		api->applyUpdates(updates);
++		_saving = false;
++		_settings = ChatbotsSettings();
++		saveNext();
++		done(true);
++	}).fail([=](const MTP::Error &) {
++		_saving = false;
++		saveNext();
++		done(false);
++	}).send();
++}
++
+ void Chatbots::saveNext() {
+ 	if (_saving) {
+ 		return;
+diff --git a/Telegram/SourceFiles/data/business/data_business_chatbots.h b/Telegram/SourceFiles/data/business/data_business_chatbots.h
+index 145a3d94f2e7fdea73095bacf751c96df832231f..e4ea903d18942149f3cc311310bd7341ee7a7579 100644
+--- a/Telegram/SourceFiles/data/business/data_business_chatbots.h
++++ b/Telegram/SourceFiles/data/business/data_business_chatbots.h
+@@ -8,6 +8,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+ #pragma once
+ 
+ #include "data/business/data_business_common.h"
++#include "data/data_peer_id.h"
+ 
+ class UserData;
+ 
+@@ -47,6 +48,7 @@ public:
+ 		Fn<void(QString)> fail);
+ 
+ 	void togglePaused(not_null<PeerData*> peer, bool paused);
++	void disconnectReviewed(UserId bot, Fn<void(bool)> done);
+ 	void removeFrom(not_null<PeerData*> peer);
+ 
+ private:
+diff --git a/Telegram/SourceFiles/data/data_personal_topic_results.h b/Telegram/SourceFiles/data/data_personal_topic_results.h
+new file mode 100644
+index 0000000000000000000000000000000000000000..defe40560638fb65d8edc7f5f53c3af1a73a3d03
+--- /dev/null
++++ b/Telegram/SourceFiles/data/data_personal_topic_results.h
+@@ -0,0 +1,32 @@
++#pragma once
++
++#include <algorithm>
++#include <string_view>
++
++namespace PersonalTopics {
++
++constexpr int kSampleLimit = 500;
++constexpr int kPageSize = 20;
++
++inline bool Matches(bool filesOnly, bool document,
++		std::u16string_view foldedLabel, std::u16string_view foldedQuery) {
++	return (!filesOnly || document) && !foldedLabel.empty()
++		&& foldedLabel.find(foldedQuery) != std::u16string_view::npos;
++}
++
++struct ResultPage {
++	int page = 0;
++	int last = 0;
++	int firstRow = 0;
++	int endRow = 0;
++};
++
++inline ResultPage LocatePage(int count, int request, int selectedIndex) {
++	const auto last = std::max(0, count - 1) / kPageSize;
++	const auto page = (selectedIndex >= 0 && selectedIndex < count)
++		? selectedIndex / kPageSize : std::clamp(request, 0, last);
++	const auto start = page * kPageSize;
++	return { page, last, start, std::min(count, start + kPageSize) };
++}
++
++} // namespace PersonalTopics
+diff --git a/Telegram/SourceFiles/history/view/history_view_context_menu.cpp b/Telegram/SourceFiles/history/view/history_view_context_menu.cpp
+index 3c7291379cf7a625502f8013a0a5aac48f75c8ef..ede9a757fa60c41a871030da0c49a66c3e3a6435 100644
+--- a/Telegram/SourceFiles/history/view/history_view_context_menu.cpp
++++ b/Telegram/SourceFiles/history/view/history_view_context_menu.cpp
+@@ -73,6 +73,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+ #include "lang/lang_keys.h"
+ #include "main/main_app_config.h"
+ #include "main/main_session.h"
++#include "boxes/message_follow_up_box.h"
+ #include "main/main_session_settings.h"
+ #include "media/audio/media_audio.h"
+ #include "media/player/media_player_instance.h"
+@@ -869,6 +870,33 @@ bool AddReplyToMessageAction(
+ 	return true;
+ }
+ 
++void AddMessageFollowUpAction(
++		not_null<Ui::PopupMenu*> menu,
++		const ContextMenuRequest &request,
++		not_null<ListWidget*> list) {
++	const auto item = request.item;
++	const auto context = list->elementContext();
++	if (!item
++		|| !item->isRegular()
++		|| item->isService()
++		|| item->isEphemeral()
++		|| IsAnchoredEphemeral(item)
++		|| request.overSelection
++		|| !request.selectedItems.empty()
++		|| (context != Context::History && context != Context::Replies)) {
++		return;
++	}
++	const auto id = item->fullId();
++	const auto controller = list->controller();
++	const auto existing = controller->session().messageFollowUps().find(id);
++	const auto label = existing
++		? tr::lng_follow_up_edit(tr::now)
++		: tr::lng_context_follow_up_add(tr::now);
++	menu->addAction(label, crl::guard(controller, [=] {
++		FollowUps::ShowEditor(controller, id);
++	}), &st::menuIconEdit);
++}
++
+ bool AddTodoListAction(
+ 		not_null<Ui::PopupMenu*> menu,
+ 		const ContextMenuRequest &request,
+@@ -1822,6 +1850,7 @@ void FillContextMenuItems(
+ 		}
+ 	}
+ 	AddTodoListAction(result, request, list);
++	AddMessageFollowUpAction(result, request, list);
+ 
+ 	if ((request.overSelection || (item && list->hasWidgetSelection(item)))
+ 		&& !list->hasCopyRestrictionForSelected()
+diff --git a/Telegram/SourceFiles/main/main_message_follow_ups.h b/Telegram/SourceFiles/main/main_message_follow_ups.h
+new file mode 100644
+index 0000000000000000000000000000000000000000..dbff2e15d710e94a23dbca09115e6f78338f39ea
+--- /dev/null
++++ b/Telegram/SourceFiles/main/main_message_follow_ups.h
+@@ -0,0 +1,65 @@
++/*
++This file is part of Telegram Desktop,
++the official desktop application for the Telegram messaging service.
++
++For license and copyright information please follow this link:
++https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
++*/
++#pragma once
++
++#include <chrono>
++#include <cstdint>
++#include <map>
++#include <optional>
++#include <string>
++#include <utility>
++
++namespace Main {
++
++struct MessageFollowUp {
++	std::u16string title;
++	std::optional<std::chrono::year_month_day> due;
++	bool done = false;
++	std::uint64_t revision = 0;
++};
++
++template <typename MessageId>
++class MessageFollowUps final {
++public:
++	[[nodiscard]] const auto &entries() const { return _items; }
++
++	[[nodiscard]] const MessageFollowUp *find(MessageId id) const {
++		const auto i = _items.find(id);
++		return (i == _items.end()) ? nullptr : &i->second;
++	}
++
++	// The editor retains the revision it opened. This also guards a record
++	// that another window removed and recreated for the same message.
++	bool save(MessageId id, MessageFollowUp item) {
++		const auto current = find(id);
++		if (!id || item.title.empty() || item.title.size() > 128
++			|| item.title.find_first_not_of(u" \t\r\n") == std::u16string::npos
++			|| (item.due && !item.due->ok())
++			|| item.revision != (current ? current->revision : 0)) {
++			return false;
++		}
++		item.revision = ++_revision;
++		_items.insert_or_assign(id, std::move(item));
++		return true;
++	}
++
++	bool remove(MessageId id, std::uint64_t revision) {
++		const auto entry = find(id);
++		if (!entry || entry->revision != revision) {
++			return false;
++		}
++		_items.erase(id);
++		return true;
++	}
++
++private:
++	std::map<MessageId, MessageFollowUp> _items;
++	std::uint64_t _revision = 0;
++};
++
++} // namespace Main
+diff --git a/Telegram/SourceFiles/main/main_session.cpp b/Telegram/SourceFiles/main/main_session.cpp
+index 4b30af42adc14462126968858adf4acfc244574c..edba6751f07d0cdcf7ca8b52adabe49ec8a2ba67 100644
+--- a/Telegram/SourceFiles/main/main_session.cpp
++++ b/Telegram/SourceFiles/main/main_session.cpp
+@@ -657,4 +657,20 @@ auto Session::colorIndicesValue()
+ 	return api().peerColors().indicesValue();
+ }
+ 
++bool Session::saveMessageFollowUp(FullMsgId id, MessageFollowUp item) {
++	if (!_messageFollowUps.save(id, std::move(item))) {
++		return false;
++	}
++	_messageFollowUpChanges.fire({});
++	return true;
++}
++
++bool Session::removeMessageFollowUp(FullMsgId id, std::uint64_t revision) {
++	if (!_messageFollowUps.remove(id, revision)) {
++		return false;
++	}
++	_messageFollowUpChanges.fire({});
++	return true;
++}
++
+ } // namespace Main
+diff --git a/Telegram/SourceFiles/main/main_session.h b/Telegram/SourceFiles/main/main_session.h
+index 3d045ca6b5d95658c34c4a7f9070ab3ee9f79a34..a439138e4c590ba8f4e3702c65a32b0dedbfa594 100644
+--- a/Telegram/SourceFiles/main/main_session.h
++++ b/Telegram/SourceFiles/main/main_session.h
+@@ -10,6 +10,8 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+ #include <rpl/filter.h>
+ #include <rpl/variable.h>
+ #include "base/timer.h"
++#include "data/data_msg_id.h"
++#include "main/main_message_follow_ups.h"
+ 
+ class ApiWrap;
+ 
+@@ -224,6 +226,16 @@ public:
+ 	[[nodiscard]] Data::Session &data() const {
+ 		return *_data;
+ 	}
++	[[nodiscard]] const MessageFollowUps<FullMsgId> &messageFollowUps() const {
++		return _messageFollowUps;
++	}
++
++	bool saveMessageFollowUp(FullMsgId id, MessageFollowUp item);
++	bool removeMessageFollowUp(FullMsgId id, std::uint64_t revision);
++	[[nodiscard]] rpl::producer<> messageFollowUpChanges() const {
++		return _messageFollowUpChanges.events();
++	}
++
+ 	[[nodiscard]] SessionSettings &settings() const {
+ 		return *_settings;
+ 	}
+@@ -321,6 +333,8 @@ private:
+ 	const UserId _userId;
+ 	const not_null<Account*> _account;
+ 
++	MessageFollowUps<FullMsgId> _messageFollowUps;
++	rpl::event_stream<> _messageFollowUpChanges;
+ 	const std::unique_ptr<SessionSettings> _settings;
+ 	const std::unique_ptr<Data::Changes> _changes;
+ 	const std::unique_ptr<ApiWrap> _api;
+diff --git a/Telegram/SourceFiles/settings/sections/settings_active_sessions.cpp b/Telegram/SourceFiles/settings/sections/settings_active_sessions.cpp
+index 91b99e5f13f4400f6dced176a3f75e5be94d96a2..052b966097dd69ff21871dd0fd0bcc067b7a2ff4 100644
+--- a/Telegram/SourceFiles/settings/sections/settings_active_sessions.cpp
++++ b/Telegram/SourceFiles/settings/sections/settings_active_sessions.cpp
+@@ -14,6 +14,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+ #include "base/timer.h"
+ #include "base/unixtime.h"
+ #include "boxes/peer_lists_box.h"
++#include "boxes/business_bot_review_box.h"
+ #include "boxes/self_destruction_box.h"
+ #include "core/application.h"
+ #include "core/core_settings.h"
+@@ -948,6 +949,9 @@ void SessionsContent::Inner::setupContent() {
+ 		content,
+ 		session,
+ 		style::margins{ 0, 0, 0, st::sessionCurrentSkip });
++	const auto reviewBot = AddButtonWithIcon(content, tr::lng_bot_review_title(),
++		st::settingsButtonNoIcon);
++	reviewBot->setClickedCallback([=] { BusinessBotReview::Show(_controller); });
+ 	const auto terminateWrap = content->add(
+ 		object_ptr<Ui::SlideWrap<Ui::VerticalLayout>>(
+ 			content,
+diff --git a/Telegram/SourceFiles/settings/sections/settings_main.cpp b/Telegram/SourceFiles/settings/sections/settings_main.cpp
+index 06196a4b16c1c5486d8669e549b487c506a3674c..0dbceb4377f2b2f8807909b3ec1d83bdac4f5f81 100644
+--- a/Telegram/SourceFiles/settings/sections/settings_main.cpp
++++ b/Telegram/SourceFiles/settings/sections/settings_main.cpp
+@@ -42,6 +42,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+ #include "main/main_app_config.h"
+ #include "main/main_domain.h"
+ #include "main/main_session.h"
++#include "boxes/message_follow_up_box.h"
+ #include "main/main_session_settings.h"
+ #include "menu/menu_checked_action.h"
+ #include "settings/cloud_password/settings_cloud_password_input.h"
+@@ -398,6 +399,14 @@ void BuildSectionButtons(SectionBuilder &builder) {
+ 		.keywords = { u"themes"_q, u"appearance"_q, u"stickers"_q },
+ 	});
+ 
++	builder.addButton({
++		.id = u"main/follow-ups"_q,
++		.title = tr::lng_follow_up_list(),
++		.icon = { &st::menuIconEdit },
++		.onClick = [=] { FollowUps::ShowList(controller); },
++		.keywords = { u"tasks"_q, u"follow-up"_q },
++	});
++
+ 	{ // Folders
+ 		const auto preload = [=] {
+ 			session->data().chatsFilters().requestSuggested();
+diff --git a/Telegram/SourceFiles/window/window_peer_menu.cpp b/Telegram/SourceFiles/window/window_peer_menu.cpp
+index 4f7aa77c8c77141c6db3397d692baef44ab55b17..d71e5de4fe2bc1e64f94bc45b55cf1b503344a57 100644
+--- a/Telegram/SourceFiles/window/window_peer_menu.cpp
++++ b/Telegram/SourceFiles/window/window_peer_menu.cpp
+@@ -6,6 +6,7 @@ For license and copyright information please follow this link:
+ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+ */
+ #include "window/window_peer_menu.h"
++#include "boxes/personal_topics_box.h"
+ 
+ #include "api/api_blocked_peers.h"
+ #include "api/api_chat_filters.h"
+@@ -1966,6 +1967,14 @@ void Filler::fillContextMenuActions() {
+ 
+ void Filler::fillHistoryActions() {
+ 	addToggleMuteSubmenu(true);
++	if (_peer && (_peer->isChat() || _peer->isChannel()) && _peer->allowsForwarding()) {
++		const auto history = _peer->owner().history(_peer);
++		const auto controller = _controller;
++		const auto &search = controller->personalTopicSearch();
++		const auto resume = search && search->peer == _peer->id && search->selected;
++		_addAction(resume ? tr::lng_personal_topics_return(tr::now) : tr::lng_personal_topics(tr::now),
++			[=] { PersonalTopics::Show(controller, history); }, &st::menuIconSearch);
++	}
+ 	addCreateTopic();
+ 	addInfo();
+ 	addViewAsTopics();
+diff --git a/Telegram/SourceFiles/window/window_session_controller.h b/Telegram/SourceFiles/window/window_session_controller.h
+index f3d3e82e3a7997708d4a00520222e3d835f41ca5..fdb6056b6b1f76fd4a6b3325adc00ff6dbdb0f2c 100644
+--- a/Telegram/SourceFiles/window/window_session_controller.h
++++ b/Telegram/SourceFiles/window/window_session_controller.h
+@@ -20,6 +20,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+ class PhotoData;
+ class MainWidget;
+ class MainWindow;
++namespace PersonalTopics { struct Search; }
+ 
+ namespace Adaptive {
+ enum class WindowLayout;
+@@ -430,6 +431,10 @@ public:
+ 		not_null<Controller*> window);
+ 	~SessionController();
+ 
++	[[nodiscard]] std::shared_ptr<PersonalTopics::Search> &personalTopicSearch() {
++		return _personalTopicSearch;
++	}
++
+ 	[[nodiscard]] Controller &window() const {
+ 		return *_window;
+ 	}
+@@ -843,6 +848,7 @@ private:
+ 		Api::SendOptions options);
+ 
+ 	const not_null<Controller*> _window;
++	std::shared_ptr<PersonalTopics::Search> _personalTopicSearch;
+ 	const std::unique_ptr<ChatHelpers::EmojiInteractions> _emojiInteractions;
+ 	const std::unique_ptr<ChatPreviewManager> _chatPreviewManager;
+ 	const bool _isPrimary = false;
+diff --git a/Telegram/build/prepare/prepare.py b/Telegram/build/prepare/prepare.py
+index d71ecbf2b94c9a70d3cb115c9410fc16d0421b7c..d2f9298960fd0269e7313b6689e28f58af8fea77 100644
+--- a/Telegram/build/prepare/prepare.py
++++ b/Telegram/build/prepare/prepare.py
+@@ -576,7 +576,7 @@ win:
+ stage('jom', """
+ win:
+     powershell -Command "iwr -OutFile ./jom.zip https://master.qt.io/official_releases/jom/jom_1_1_3.zip"
+-    powershell -Command "Expand-Archive ./jom.zip"
++    python -m zipfile -e jom.zip jom
+     del jom.zip
+ """, 'ThirdParty')
+ 
+@@ -1499,6 +1499,13 @@ release:
+     cmake --install out --config Release
+ """
+ 
++breakpadGenerator = '    gyp --no-circular-check breakpad_client.gyp --format=ninja'
++reviewGyp = os.environ.get('TDESKTOP_REVIEW_BREAKPAD_GYP')
++if win64 and 'skip-release' in options and reviewGyp:
++    breakpadGenerator = (
++        'version:' + computeFileHash(reviewGyp) + '\n'
++        '    python "%TDESKTOP_REVIEW_BREAKPAD_GYP%"')
++
+ stage('breakpad', """
+     git clone https://chromium.googlesource.com/breakpad/breakpad
+     cd breakpad
+@@ -1519,7 +1526,7 @@ win:
+ depends:python/Scripts/activate.bat
+     %THIRDPARTY_DIR%\\python\\Scripts\\activate.bat
+     cd src\\client\\windows
+-    gyp --no-circular-check breakpad_client.gyp --format=ninja
++""" + breakpadGenerator + """
+     cd ..\\..
+     ninja -C out/Debug%FolderPostfix% common crash_generation_client exception_handler
+ release:
