@@ -80,7 +80,28 @@ def capture(engine, binary, out, timeout):
                     if process.poll() is None:
                         try:process.wait(timeout=8)
                         except subprocess.TimeoutExpired:process.terminate();process.wait(timeout=10)
-    except (OSError, RuntimeError, TimeoutError) as exc:
+        # Publish the receipt only after the feature data and native pixels agree.
+        expected_agent = "Firefox/" if engine == "firefox" else "Edg/"
+        if report.get("passed") is not True:
+            raise RuntimeError("Feature check failed at "+str(report.get("step","unknown"))+": "+str(report.get("error","unknown")))
+        if set(report.get("features", {})) != set(IDS) or expected_agent not in report.get("ua", ""):
+            raise RuntimeError("Incomplete feature data or unexpected browser")
+        if not 300 <= report["viewport"][0] <= 520:
+            raise RuntimeError("Unexpected narrow viewport")
+        if report["features"]["topics"]["pdf_sha256"] != hashlib.sha256((HERE/"weekend-route-map.pdf").read_bytes()).hexdigest():
+            raise RuntimeError("Rendered PDF does not match the reference file")
+        png = sheet.read_bytes()
+        if not png.startswith(PNG_HEADER) or not png.endswith(PNG_END):
+            raise RuntimeError("Incomplete browser PNG")
+        for name in IDS:
+            report["features"][name]["fixture_sha256"] = hashlib.sha256(html[f"demo/{name}.html"]).hexdigest()
+        report["sheet_sha256"] = hashlib.sha256(png).hexdigest()
+        report["sheet_pixels"] = struct.unpack(">II", png[16:24])
+        report["harness_sha256"] = hashlib.sha256(html["screen"]).hexdigest()
+        pending = out/"interaction.json.tmp"
+        pending.write_text(json.dumps(report, indent=2, ensure_ascii=False)+"\n", "utf-8")
+        pending.replace(out/"interaction.json")
+    except (OSError, RuntimeError, TimeoutError, KeyError, ValueError) as exc:
         failure = {"passed": False, "browser": engine, "stage": "capture" if report else "browser startup or first page",
                    "receipt_received": bool(report), "screenshot_created": sheet.is_file(), "error_type": type(exc).__name__}
         if isinstance(exc, RuntimeError):
@@ -91,19 +112,6 @@ def capture(engine, binary, out, timeout):
         received.set()
         server.shutdown()
         server.server_close()
-    (out/"interaction.json").write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n","utf-8")
-    assert report.get("passed") and set(report["features"])==set(IDS), report
-    assert ("Firefox/" if engine=="firefox" else "Edg/") in report["ua"]
-    assert report["features"]["topics"]["pdf_sha256"]==hashlib.sha256((HERE/"weekend-route-map.pdf").read_bytes()).hexdigest()
-    assert 300<=report["viewport"][0]<=520
-    png=sheet.read_bytes()
-    assert png.startswith(PNG_HEADER) and png.endswith(PNG_END)
-    for name in IDS:
-        report["features"][name]["fixture_sha256"]=hashlib.sha256(html[f"demo/{name}.html"]).hexdigest()
-    report["sheet_sha256"]=hashlib.sha256(png).hexdigest()
-    report["sheet_pixels"]=struct.unpack(">II",png[16:24])
-    report["harness_sha256"]=hashlib.sha256(html["screen"]).hexdigest()
-    (out/"interaction.json").write_text(json.dumps(report,indent=2,ensure_ascii=False)+"\n","utf-8")
     print("Verified",engine,report["platform"],report["viewport"],"and the three English product states.",flush=True)
 
 if __name__=="__main__":

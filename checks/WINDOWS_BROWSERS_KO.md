@@ -32,8 +32,8 @@ Firefox의 두 브라우저 언어 설정에서 촬영한 화면과 실행 기�
 
 ## 500 × 874 영문 화면과 Windows Firefox 시작 진단
 
-Firefox 160을 이 PC의 Alpine Linux 환경에서 실행해 영문 PDF 검색 복귀, 작업 완료 상태 유지와 다시 열기, 봇 권한 변경에 따른 해제 중단을 검증했습니다. Windows용 Edge 158에서도 세 동작을 검증했습니다. 봇이 그대로인 대조 사례에서 해제 요청은 1회, 권한이 바뀐 경우는 0회였습니다. [영문 화면과 동작 기록](firefox-screens/index_ko.html)
+일반 Windows 바탕화면에서 실행한 Firefox 161과 Windows용 Edge 158에서 세 기능을 검증했습니다. 기본 갤러리에는 Firefox 161이 예시 대화에서 촬영한 영문 500 × 874 화면 세 장과 동작 기록이 있습니다. Linux용 Firefox 160의 비교 화면도 갤러리에서 열 수 있습니다. 봇이 그대로인 대조 사례에서 해제 요청은 1회, 권한이 바뀐 경우는 0회였습니다. [영문 화면과 동작 기록](firefox-screens/index_ko.html)
 
-Windows의 자동 실행 환경에서 Mozilla 정식판 161.0(64비트)과 ESR 153.8.0(32비트)을 각각 새 프로필로 열었습니다. 한 줄짜리 로컬 HTML에서도 두 브라우저 모두 설정 파일을 만든 뒤 종료 코드 1로 끝났습니다. 두 크래시 덤프의 예외 코드는 0xC0000005였습니다. 정식판은 보호된 자식 프로세스를 시작하는 SpawnTarget에서, ESR은 대체 데스크톱의 무결성 수준을 처리하는 UpdateDesktopIntegrity에서 멈췄습니다. 실행 프로세스의 AppContainer 토큰과 Windows 작업 개체 소속을 확인했습니다. 일반 사용자 바탕화면에서의 재현 여부와 실패를 일으킨 정확한 Windows 호출은 미확인입니다. [진단 기록](firefox-edge-status.json)
+Windows의 자동 실행 환경에서 Mozilla 정식판 161.0(64비트)과 ESR 153.8.0(32비트)을 각각 새 프로필로 열었습니다. 한 줄짜리 로컬 HTML에서도 두 브라우저 모두 설정 파일을 만든 뒤 종료 코드 1로 끝났습니다. 두 크래시 덤프의 예외 코드는 0xC0000005였습니다. 정식판은 보호된 자식 프로세스를 시작하는 SpawnTarget에서, ESR은 대체 데스크톱의 무결성 수준을 처리하는 UpdateDesktopIntegrity에서 멈췄습니다. 실행 프로세스의 AppContainer 토큰과 Windows 작업 개체 소속을 확인했습니다. 일반 Windows 사용자 세션에서는 정식판 161이 시작됐고 세 기능이 모두 통과했습니다. 관리 환경에서 실패를 일으킨 정확한 Windows 호출은 미확인입니다. [진단 기록](firefox-edge-status.json)
 
-일반 Windows 데스크톱에서 1번 ZIP을 푼 후 `WebK/checks/RUN_FIREFOX_SCREENS.cmd`를 실행하면 임시 프로필로 같은 영문 검사를 수행합니다. Python 3.10 이상이 필요합니다. 설치된 Firefox를 먼저 찾고, 없으면 1번 ZIP에 들어 있는 브라우저를 엽니다. 결과는 `Browser-Results/Firefox-Screens-…`의 `interaction.json`과 `english-sheet.png`에 남습니다. 시작 실패는 `failure.json`과 `launch.log`에서 확인할 수 있습니다.
+일반 Windows 데스크톱에서 1번 ZIP을 푼 후 `WebK/checks/RUN_FIREFOX_SCREENS.cmd`를 실행하면 임시 프로필로 같은 영문 검사를 수행합니다. Python 3.10 이상이 필요합니다. 실행기는 `py -3`가 실제로 동작하는지 확인한 뒤, 실패하면 PATH의 `python`을 검사해 사용합니다. 설치된 Firefox를 먼저 찾고, 없으면 1번 ZIP에 들어 있는 브라우저를 엽니다. 결과는 `Browser-Results/Firefox-Screens-…`의 `interaction.json`과 `english-sheet.png`에 남습니다. 시작 실패는 `failure.json`과 `launch.log`에서 확인할 수 있습니다.

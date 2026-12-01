@@ -1,22 +1,43 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Firefox 화면 검증 · Telegram Web K</title><style>
-*{box-sizing:border-box}body{margin:0;background:#080b11;color:#f5f7fd;font:16px/1.65 system-ui,sans-serif}main{max-width:1080px;margin:auto;padding:clamp(16px,4vw,48px)}h1{font-size:clamp(30px,6vw,60px);line-height:1.1;margin:12px 0}h2{margin-top:36px}p{color:#d1d9ea}header{border-left:5px solid #5689ff;padding-left:20px}a{color:#a6c9ff;text-underline-offset:.2em}a:focus-visible{outline:3px solid #88b7ff}figure{margin:0}img{display:block;width:100%;height:auto}figcaption{margin-top:8px}.pair{display:grid;grid-template-columns:2fr 1fr;gap:16px;align-items:start}@media(max-width:650px){.pair{grid-template-columns:1fr}}footer{border-top:1px solid #3b4963;margin-top:32px;padding-top:16px}</style><main>
-<header><h1>Firefox 화면 검증</h1><p>영문 제품 화면 세 장을 500 × 874픽셀로 다시 촬영했습니다. 각 화면에서 작업을 끝낸 시점과 원본 이미지를 기록했습니다.</p></header>
-<p>이 Windows PC의 네트워크가 차단된 Alpine Linux 환경에서 Firefox 160을 실행했습니다. 왼쪽은 종전 한국어 검사 화면이고, 오른쪽은 각 제품을 영어로 열어 다시 조작한 결과입니다. 이미지를 선택하면 원본 크기로 볼 수 있습니다.</p>
-<p>Windows용 Firefox 161과 ESR 153.8은 정적 페이지에서도 화면 생성 전에 종료됐습니다. Windows용 Edge 158은 같은 영문 시나리오를 통과했습니다. <a href="../WINDOWS_BROWSERS_KO.md">Windows 시작 진단 및 재검사 방법</a></p>
-<section><h2>개인 주제 보기</h2><p>PDF 이름과 원문 내용, 검색어, 결과 메시지와 포커스 복귀</p><div class='pair'>
-<figure><a href="ko-topics.png"><img src="ko-topics.png" loading="lazy" alt="개인 주제 보기 검사 화면, 최종 검사기 · 한국어 설정 · 1240 × 1074"></a><figcaption>최종 검사기 · 한국어 설정 · 1240 × 1074</figcaption></figure>
-<figure><a href="en-topics.png"><img src="en-topics.png" loading="lazy" alt="개인 주제 보기 검사 화면, 영문 제품 화면 · 500 × 874"></a><figcaption>영문 제품 화면 · 500 × 874</figcaption></figure>
-</div></section>
-<section><h2>메시지 후속 작업</h2><p>생성, 화면 재진입 후 완료 상태 유지, 다시 열기와 원문 포커스 복귀</p><div class='pair'>
-<figure><a href="ko-follow.png"><img src="ko-follow.png" loading="lazy" alt="메시지 후속 작업 검사 화면, 최종 검사기 · 한국어 설정 · 1240 × 1074"></a><figcaption>최종 검사기 · 한국어 설정 · 1240 × 1074</figcaption></figure>
-<figure><a href="en-follow.png"><img src="en-follow.png" loading="lazy" alt="메시지 후속 작업 검사 화면, 영문 제품 화면 · 500 × 874"></a><figcaption>영문 제품 화면 · 500 × 874</figcaption></figure>
-</div></section>
-<section><h2>봇 권한 검토</h2><p>오래된 해제 요청 0회, 변경 없는 대조 사례 1회, 추가·회수 권한 비교</p><div class='pair'>
-<figure><a href="ko-bot.png"><img src="ko-bot.png" loading="lazy" alt="봇 권한 검토 검사 화면, 최종 검사기 · 한국어 설정 · 1240 × 1074"></a><figcaption>최종 검사기 · 한국어 설정 · 1240 × 1074</figcaption></figure>
-<figure><a href="en-bot.png"><img src="en-bot.png" loading="lazy" alt="봇 권한 검토 검사 화면, 영문 제품 화면 · 500 × 874"></a><figcaption>영문 제품 화면 · 500 × 874</figcaption></figure>
-</div></section>
-<footer><h2>촬영 및 실행 기록</h2>
-<p><a href="en-product.json">영문 세 기능 동작 결과</a> · <a href="en-sheet.png">분할 전 원본</a> · <a href="en-captures.json">잘라낸 위치와 파일 해시</a></p>
-<p>종전 검사기 실행 기록 · <a href="ko-1.json">한국어 1회차</a> · <a href="ko-2.json">한국어 2회차</a> · <a href="en-1.json">영어 1회차</a>. en-baseline 파일은 이전 촬영본입니다.</p>
-<p>Windows Edge 영문 화면 · <a href="../edge-screens/en-topics.png">개인 주제 보기</a> · <a href="../edge-screens/en-follow.png">후속 작업</a> · <a href="../edge-screens/en-bot.png">봇 권한</a> · <a href="../edge-screens/en-product.json">동작 결과</a></p>
-<p><a href="../CHECK_BROWSERS.html">이 브라우저에서 검사</a> · <a href="../firefox-edge-status.json">전체 브라우저 결과</a></p></footer></main></html>
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Windows Firefox에서 확인한 세 기능 · Telegram Web K</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;background:#080b11;color:#f5f7fd;font:16px/1.6 "Segoe UI","Malgun Gothic",sans-serif}
+    main{max-width:1240px;margin:auto;padding:clamp(16px,4vw,52px)}header{border-left:5px solid #5689ff;padding-left:18px}
+    h1{font-size:clamp(30px,4.5vw,58px);line-height:1.15;letter-spacing:-.04em;margin:.15em 0}h2{font-size:1.2rem}
+    .screens{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,28px);margin:32px 0}
+    p{color:#d1d9ea}figure{margin:0}img{display:block;width:100%;height:auto;border-radius:6px}figcaption{margin:12px 0}
+    a{color:#aacbff;text-underline-offset:.18em}a:focus-visible,summary:focus-visible{outline:3px solid #88b7ff;outline-offset:3px}
+    details{margin-top:24px;border-top:1px solid #354461;padding:16px 0}summary{cursor:pointer}
+    @media(max-width:740px){.screens{grid-template-columns:1fr}figure{max-width:500px}}
+  </style>
+</head>
+<body><main>
+  <header><h1>Windows Firefox에서 확인한 세 기능</h1>
+    <p>2026년 12월 1일 13:04 KST · Windows 64비트 · Firefox 161.0 · 영문 500 × 874픽셀</p>
+  </header>
+  <p>일반 Windows 바탕화면에서 실행한 검수 도구가 Firefox의 임시 프로필로 Web K 예시 대화를 열었습니다. 세 동작을 마친 시점에 Firefox가 저장한 화면입니다. 사진을 선택하면 원본 크기로 볼 수 있습니다.</p>
+  <div class="screens">
+    <figure><h2>개인 주제 보기</h2>
+      <a href="../firefox-windows/en-topics.png"><img src="../firefox-windows/en-topics.png" width="500" height="874" alt="weekend-route 검색 결과에서 weekend-route-map.pdf가 마지막으로 연 파일로 표시된 화면"></a>
+      <figcaption>원문 PDF를 열고 돌아오자 검색어가 유지되고 메시지 74의 결과에 키보드 포커스가 복구됐습니다.</figcaption></figure>
+    <figure><h2>메시지 후속 작업</h2>
+      <a href="../firefox-windows/en-follow.png"><img src="../firefox-windows/en-follow.png" width="500" height="874" alt="다시 연 Confirm North Gate 작업에 Mark done과 Open original 버튼이 보이는 화면"></a>
+      <figcaption>새로고침 후에도 완료 상태가 유지됐습니다. 작업을 다시 열고 원문에 포커스를 돌린 뒤 열린 작업 목록을 촬영했습니다.</figcaption></figure>
+    <figure><h2>비즈니스 봇 권한 검토</h2>
+      <a href="../firefox-windows/en-bot.png"><img src="../firefox-windows/en-bot.png" width="500" height="874" alt="Transfer Stars가 추가되고 Reply to Messages가 회수된 권한 비교 화면"></a>
+      <figcaption>권한이 바뀐 뒤에는 예시 봇 해제 요청이 0회였습니다. 권한이 그대로인 대조 시나리오에서는 1회였습니다.</figcaption></figure>
+  </div>
+  <p><a href="../firefox-windows/en-product.json">Windows Firefox 동작 기록</a> ·
+    <a href="../firefox-windows/en-sheet.png">분할 전 원본 PNG</a> ·
+    <a href="../firefox-windows/en-captures.json">이미지 좌표와 SHA-256</a></p>
+  <details><summary>다른 브라우저와 한국어 화면</summary>
+    <p>Windows Edge 158 영문 · <a href="../edge-screens/en-topics.png">개인 주제 보기</a> · <a href="../edge-screens/en-follow.png">후속 작업</a> · <a href="../edge-screens/en-bot.png">봇 권한</a> · <a href="../edge-screens/en-product.json">실행 기록</a></p>
+    <p>Linux Firefox 160 영문 · <a href="en-topics.png">개인 주제 보기</a> · <a href="en-follow.png">후속 작업</a> · <a href="en-bot.png">봇 권한</a> · <a href="en-product.json">실행 기록</a></p>
+    <p>Linux Firefox 160 한국어 · <a href="ko-topics.png">개인 주제 보기</a> · <a href="ko-follow.png">후속 작업</a> · <a href="ko-bot.png">봇 권한</a> · <a href="ko-2.json">실행 기록</a></p>
+  </details>
+  <p><a href="../CHECK_BROWSERS.html">이 브라우저에서 검사</a> · <a href="../WINDOWS_BROWSERS_KO.md">Windows 재검사 안내</a> · <a href="../firefox-edge-status.json">전체 검사 환경</a></p>
+</main></body></html>

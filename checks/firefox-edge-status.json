@@ -1,41 +1,67 @@
 {
   "firefox": {
-    "passed": false,
-    "verified": false,
-    "status": "This Windows automation session stopped before feature assertions. The release crash is in Firefox's protected child-process startup.",
-    "nightly": {
-      "version": "159.0",
-      "exit_code": "0xC0000005"
+    "passed": true,
+    "verified": true,
+    "version": "161.0",
+    "platform": "Windows x64, native Mozilla Firefox release",
+    "mode": "RUN_FIREFOX_SCREENS.cmd started by the user on the ordinary Windows desktop. Firefox ran headless with a fresh temporary profile.",
+    "features_passed": 3,
+    "finished_utc": "2026-12-01T04:04:46.454Z",
+    "fixture": "Local synthetic Web K screens and bot state",
+    "narrow_screenshots": {
+      "pixels_per_screen": [
+        500,
+        874
+      ],
+      "language": "en",
+      "files": [
+        "firefox-windows/en-topics.png",
+        "firefox-windows/en-follow.png",
+        "firefox-windows/en-bot.png"
+      ],
+      "receipt": "firefox-windows/en-product.json",
+      "sheet": "firefox-windows/en-sheet.png",
+      "index": "firefox-windows/en-captures.json"
     },
-    "release": {
-      "version": "161.0",
-      "exit_code": 1,
-      "signed_by": "Mozilla Corporation",
-      "system_install_performed": false
-    },
-    "platform": "Windows x64, native Firefox in this automation session",
-    "minimal_page_control": {
-      "environment": "Windows Codex automation process: AppContainer token and job membership",
-      "page": "Static local HTML, fresh profile for each browser, no Telegram code",
-      "release_x64": {
+    "graphics_log": "The launch log reported a RenderCompositorSWGL framebuffer mapping warning. The completed PNG and all three product states were visually checked.",
+    "managed_startup_probe": {
+      "passed": false,
+      "verified": false,
+      "status": "This Windows automation session stopped before feature assertions. The release crash is in Firefox's protected child-process startup.",
+      "nightly": {
+        "version": "159.0",
+        "exit_code": "0xC0000005"
+      },
+      "release": {
         "version": "161.0",
-        "build_id": "20261118180411",
-        "exit": 1,
-        "prefs_created": true,
-        "png_created": false,
-        "exception": "0xC0000005",
-        "fault_symbol": "sandbox::BrokerServicesBase::SpawnTarget"
+        "exit_code": 1,
+        "signed_by": "Mozilla Corporation",
+        "system_install_performed": false
       },
-      "esr_x86": {
-        "version": "153.8.0",
-        "build_id": "20261117185949",
-        "exit": 1,
-        "prefs_created": true,
-        "png_created": false,
-        "exception": "0xC0000005",
-        "fault_symbol": "sandbox::AlternateDesktop::UpdateDesktopIntegrity"
-      },
-      "interpretation": "Both crashes occurred during protected process/desktop setup. The traces do not identify which OS operation failed or establish the behavior of an ordinary desktop session."
+      "platform": "Windows x64, native Firefox in this automation session",
+      "minimal_page_control": {
+        "environment": "Windows Codex automation process: AppContainer token and job membership",
+        "page": "Static local HTML, fresh profile for each browser, no Telegram code",
+        "release_x64": {
+          "version": "161.0",
+          "build_id": "20261118180411",
+          "exit": 1,
+          "prefs_created": true,
+          "png_created": false,
+          "exception": "0xC0000005",
+          "fault_symbol": "sandbox::BrokerServicesBase::SpawnTarget"
+        },
+        "esr_x86": {
+          "version": "153.8.0",
+          "build_id": "20261117185949",
+          "exit": 1,
+          "prefs_created": true,
+          "png_created": false,
+          "exception": "0xC0000005",
+          "fault_symbol": "sandbox::AlternateDesktop::UpdateDesktopIntegrity"
+        },
+        "interpretation": "Both crashes occurred during protected process/desktop setup. The traces do not identify which OS operation failed or establish the behavior of an ordinary desktop session."
+      }
     }
   },
   "msedge": {

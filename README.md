@@ -60,7 +60,7 @@ python checks/record.py
 
 [Browser regression results](checks/regression-results.json) cover English and Korean, light and dark themes, and three viewport widths. [Recording assertions](checks/recorded-results.json) capture a restored message ID, a reopened task’s source and zero stale disconnect writes.
 
-Windows Edge 158 and Linux Firefox 160 on this PC completed all three synthetic feature flows. The narrow English captures show the final product controls at 500 × 874 pixels. Native Windows Firefox 161 and ESR 153.8 both exited while setting up protected browser processes on a plain local page. [English screenshots and interaction records](checks/firefox-screens/index_ko.html). [Windows browser results](checks/firefox-edge-status.json)
+Native Windows Firefox 161 completed all three Web K flows in an isolated headless profile launched from the ordinary Windows desktop. The gallery shows the final English product controls at 500 × 874 pixels. Windows Edge 158 and Linux Firefox 160 also passed the same synthetic flows. [English screenshots and interaction records](checks/firefox-screens/index_ko.html). [Windows browser results](checks/firefox-edge-status.json)
 
 The production client bundled on Windows and reached its QR/phone sign-in screen. The bundle checker passed all 680 chunks. The 152 feature tests passed, including both daylight-saving transitions. The full TypeScript check now passes. The audio and widget test suites affected by the compatibility patch passed 47 tests. The live bot-photo suite requires an authenticated test account. [Build results](checks/build-results.json)
 

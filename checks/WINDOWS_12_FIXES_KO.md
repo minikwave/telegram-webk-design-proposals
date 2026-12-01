@@ -13,4 +13,4 @@ Windows 전체 테스트 8,696개 중 8,633개 통과, 0개 실패, 63개 건너
 
 세 소스 패치를 적용한 뒤 변경 파일 67개를 전달 소스와 바이트 단위로 대조했습니다. 프로젝트 전체 타입 검사도 통과했습니다. 전체 실행은 워커 3개, 훅 제한 180초, 테스트 제한 30초로 실행했습니다. [실패했던 개별 검사와 최종 집계](windows-suite.json)
 
-이 PC의 Firefox와 Edge 자동 검사는 시작 단계에서 중단되어 세 기능의 화면 통과 결과가 없습니다. [Firefox·Edge 실행 상태](firefox-edge-status.json) · [오프라인 검수 안내](WINDOWS_BROWSERS_KO.md)
+일반 Windows 바탕화면에서 실행한 Firefox 161과 Windows용 Edge 158에서 세 기능을 검증했습니다. 기본 갤러리에는 Firefox 161이 예시 대화에서 촬영한 영문 500 × 874 화면 세 장과 동작 기록이 있습니다. [Firefox·Edge 실행 상태](firefox-edge-status.json) · [오프라인 검수 안내](WINDOWS_BROWSERS_KO.md)
