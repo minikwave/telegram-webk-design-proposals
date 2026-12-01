@@ -5,7 +5,7 @@ from pathlib import Path
 import subprocess
 import cv2
 import numpy as np
-from film_edit import ROOT, MEDIA, ORDER, SCRIPT, FPS, plate, background, sha, timestamp
+from film_edit import ROOT, MEDIA, ORDER, SCRIPT, FPS, plate, background, camera, sha, timestamp
 
 def duration_info(path):
     raw=subprocess.check_output(["ffprobe","-v","error","-show_entries",
@@ -27,6 +27,7 @@ def verify(folder):
     for key in ORDER:
         feature=report["features"][key];plan=SCRIPT[key];info=duration_info(MEDIA/(key+".mp4"))
         stream=info["streams"][0]
+        assert len(info["streams"])==2 and info["streams"][1]["codec_name"]=="aac"
         assert stream["codec_name"]=="h264" and stream["pix_fmt"]=="yuv420p" and (stream["width"],stream["height"])==(900,1600)
         assert stream["r_frame_rate"]=="25/1" and int(stream["nb_frames"])==feature["frames"]
         assert feature["offset"]==global_frame
@@ -41,7 +42,7 @@ def verify(folder):
         check_at={}
         for row,entry in zip(feature["states"],plan):
             a,b=row["source_frames"];mid=(row["asserted_source_frame"]+b)//2
-            check_at[row["output_start"]+mid-a]=(mid,entry[3])
+            check_at[row["output_start"]+mid-a]=(mid,entry[3],entry[0])
         worst=1.;errors=[];native_count=0
         for n in range(feature["frames"]):
             ok,f=clip.read();ok2,m=decoded.read()
@@ -50,9 +51,9 @@ def verify(folder):
             label=q["state"] if q else "none";score=glyph_match(f,expected[label]);worst=min(worst,score)
             assert score>.94,(key,n,"caption",label,score)
             if n in check_at:
-                idx,top=check_at[n];raw.set(cv2.CAP_PROP_POS_FRAMES,idx);ok,r=raw.read();assert ok
+                idx,top,state=check_at[n];raw.set(cv2.CAP_PROP_POS_FRAMES,idx);ok,r=raw.read();assert ok
                 top=min(round(top*1.5),351)
-                original=cv2.resize(r[top:top+960,:750],(804,1030),interpolation=cv2.INTER_CUBIC)
+                original=camera(r[top:top+960,:750],state,state,1)
                 error=cv2.absdiff(f[230:1236,60:840],original[12:-12,12:-12]).mean()
                 errors.append(round(float(error),3));assert error<4,(key,n,error)
             if label=="firefox":

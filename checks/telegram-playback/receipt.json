@@ -1,0 +1,483 @@
+{
+  "client": "Telegram Desktop 7.4.7 x64 on Windows",
+  "surface": "Saved Messages, individual inline videos",
+  "display_px": [
+    242,
+    430
+  ],
+  "method": "Match captured product and caption pixels in the live inline player against decoded H.264 frames sampled every four frames. Similar static frames share a nearest match.",
+  "files": {
+    "topics": {
+      "source_sha256": "26ae95657798c43ce8ff03ca08709bb5e0fa60070600038b62db578ad8ef6b84",
+      "samples": 8,
+      "matches": [
+        {
+          "cue": "one-file",
+          "sample_ms": 233,
+          "nearest_reference_frame": 160,
+          "mean_error": 5.59,
+          "caption_correlation": 0.82
+        },
+        {
+          "cue": "source",
+          "sample_ms": 4774,
+          "nearest_reference_frame": 196,
+          "mean_error": 5.47,
+          "caption_correlation": 0.818
+        },
+        {
+          "cue": "firefox",
+          "sample_ms": 15102,
+          "nearest_reference_frame": 300,
+          "mean_error": 4.32,
+          "caption_correlation": 0.811
+        },
+        {
+          "cue": "source",
+          "sample_ms": 26288,
+          "nearest_reference_frame": 196,
+          "mean_error": 5.45,
+          "caption_correlation": 0.818
+        },
+        {
+          "cue": "firefox",
+          "sample_ms": 32448,
+          "nearest_reference_frame": 300,
+          "mean_error": 4.32,
+          "caption_correlation": 0.811
+        },
+        {
+          "cue": "search-ready",
+          "sample_ms": 37424,
+          "nearest_reference_frame": 56,
+          "mean_error": 5.35,
+          "caption_correlation": 0.824
+        }
+      ],
+      "cue_count": 4,
+      "cues_seen": 4
+    },
+    "follow": {
+      "source_sha256": "369e9a528f27cb4733aadd551546293d1fa4cc02d89e7ad5e33920327b30f0dc",
+      "samples": 40,
+      "matches": [
+        {
+          "cue": "original",
+          "sample_ms": 202,
+          "nearest_reference_frame": 368,
+          "mean_error": 5.92,
+          "caption_correlation": 0.838
+        },
+        {
+          "cue": "original",
+          "sample_ms": 853,
+          "nearest_reference_frame": 392,
+          "mean_error": 5.9,
+          "caption_correlation": 0.838
+        },
+        {
+          "cue": "original",
+          "sample_ms": 1489,
+          "nearest_reference_frame": 392,
+          "mean_error": 5.91,
+          "caption_correlation": 0.838
+        },
+        {
+          "cue": "firefox",
+          "sample_ms": 2095,
+          "nearest_reference_frame": 408,
+          "mean_error": 4.78,
+          "caption_correlation": 0.823
+        },
+        {
+          "cue": "firefox",
+          "sample_ms": 2766,
+          "nearest_reference_frame": 408,
+          "mean_error": 4.78,
+          "caption_correlation": 0.823
+        },
+        {
+          "cue": "firefox",
+          "sample_ms": 3378,
+          "nearest_reference_frame": 408,
+          "mean_error": 4.78,
+          "caption_correlation": 0.823
+        },
+        {
+          "cue": "firefox",
+          "sample_ms": 4050,
+          "nearest_reference_frame": 408,
+          "mean_error": 4.79,
+          "caption_correlation": 0.824
+        },
+        {
+          "cue": "firefox",
+          "sample_ms": 4681,
+          "nearest_reference_frame": 408,
+          "mean_error": 4.79,
+          "caption_correlation": 0.824
+        },
+        {
+          "cue": "firefox",
+          "sample_ms": 5398,
+          "nearest_reference_frame": 408,
+          "mean_error": 4.79,
+          "caption_correlation": 0.824
+        },
+        {
+          "cue": "message-menu",
+          "sample_ms": 6066,
+          "nearest_reference_frame": 8,
+          "mean_error": 5.29,
+          "caption_correlation": 0.829
+        },
+        {
+          "cue": "message-menu",
+          "sample_ms": 6735,
+          "nearest_reference_frame": 8,
+          "mean_error": 5.3,
+          "caption_correlation": 0.829
+        },
+        {
+          "cue": "message-menu",
+          "sample_ms": 7444,
+          "nearest_reference_frame": 8,
+          "mean_error": 5.31,
+          "caption_correlation": 0.829
+        },
+        {
+          "cue": "message-menu",
+          "sample_ms": 8055,
+          "nearest_reference_frame": 8,
+          "mean_error": 5.3,
+          "caption_correlation": 0.829
+        },
+        {
+          "cue": "message-menu",
+          "sample_ms": 8661,
+          "nearest_reference_frame": 8,
+          "mean_error": 5.3,
+          "caption_correlation": 0.829
+        },
+        {
+          "cue": "created",
+          "sample_ms": 11135,
+          "nearest_reference_frame": 108,
+          "mean_error": 6.6,
+          "caption_correlation": 0.825
+        },
+        {
+          "cue": "created",
+          "sample_ms": 11761,
+          "nearest_reference_frame": 108,
+          "mean_error": 6.67,
+          "caption_correlation": 0.826
+        },
+        {
+          "cue": "created",
+          "sample_ms": 12440,
+          "nearest_reference_frame": 108,
+          "mean_error": 6.68,
+          "caption_correlation": 0.826
+        },
+        {
+          "cue": "created",
+          "sample_ms": 13045,
+          "nearest_reference_frame": 108,
+          "mean_error": 6.67,
+          "caption_correlation": 0.825
+        },
+        {
+          "cue": "created",
+          "sample_ms": 13630,
+          "nearest_reference_frame": 108,
+          "mean_error": 6.67,
+          "caption_correlation": 0.825
+        },
+        {
+          "cue": "done",
+          "sample_ms": 14224,
+          "nearest_reference_frame": 236,
+          "mean_error": 6.09,
+          "caption_correlation": 0.826
+        },
+        {
+          "cue": "done",
+          "sample_ms": 14962,
+          "nearest_reference_frame": 236,
+          "mean_error": 6.11,
+          "caption_correlation": 0.826
+        },
+        {
+          "cue": "done",
+          "sample_ms": 15596,
+          "nearest_reference_frame": 236,
+          "mean_error": 6.12,
+          "caption_correlation": 0.825
+        },
+        {
+          "cue": "done",
+          "sample_ms": 16244,
+          "nearest_reference_frame": 224,
+          "mean_error": 6.12,
+          "caption_correlation": 0.825
+        },
+        {
+          "cue": "done",
+          "sample_ms": 16831,
+          "nearest_reference_frame": 236,
+          "mean_error": 6.12,
+          "caption_correlation": 0.825
+        },
+        {
+          "cue": "done",
+          "sample_ms": 17462,
+          "nearest_reference_frame": 236,
+          "mean_error": 6.11,
+          "caption_correlation": 0.825
+        },
+        {
+          "cue": "reopened",
+          "sample_ms": 19243,
+          "nearest_reference_frame": 288,
+          "mean_error": 6.32,
+          "caption_correlation": 0.836
+        },
+        {
+          "cue": "reopened",
+          "sample_ms": 19924,
+          "nearest_reference_frame": 288,
+          "mean_error": 6.35,
+          "caption_correlation": 0.837
+        },
+        {
+          "cue": "reopened",
+          "sample_ms": 20506,
+          "nearest_reference_frame": 304,
+          "mean_error": 6.35,
+          "caption_correlation": 0.836
+        },
+        {
+          "cue": "reopened",
+          "sample_ms": 21122,
+          "nearest_reference_frame": 312,
+          "mean_error": 6.36,
+          "caption_correlation": 0.836
+        },
+        {
+          "cue": "reopened",
+          "sample_ms": 21728,
+          "nearest_reference_frame": 308,
+          "mean_error": 6.38,
+          "caption_correlation": 0.836
+        },
+        {
+          "cue": "reopened",
+          "sample_ms": 22421,
+          "nearest_reference_frame": 308,
+          "mean_error": 6.38,
+          "caption_correlation": 0.836
+        },
+        {
+          "cue": "original",
+          "sample_ms": 23040,
+          "nearest_reference_frame": 348,
+          "mean_error": 6.71,
+          "caption_correlation": 0.838
+        },
+        {
+          "cue": "original",
+          "sample_ms": 23671,
+          "nearest_reference_frame": 348,
+          "mean_error": 6.71,
+          "caption_correlation": 0.838
+        },
+        {
+          "cue": "original",
+          "sample_ms": 24333,
+          "nearest_reference_frame": 348,
+          "mean_error": 6.71,
+          "caption_correlation": 0.838
+        },
+        {
+          "cue": "original",
+          "sample_ms": 25000,
+          "nearest_reference_frame": 368,
+          "mean_error": 5.91,
+          "caption_correlation": 0.838
+        }
+      ],
+      "cue_count": 6,
+      "cues_seen": 6
+    },
+    "bot": {
+      "source_sha256": "5d5b7ca40f3bbdd45c75526619c684bd0f8b56b53c0cb02593fd98668c59e463",
+      "samples": 25,
+      "matches": [
+        {
+          "cue": "stopped",
+          "sample_ms": 210,
+          "nearest_reference_frame": 168,
+          "mean_error": 3.03,
+          "caption_correlation": 0.924
+        },
+        {
+          "cue": "stopped",
+          "sample_ms": 812,
+          "nearest_reference_frame": 188,
+          "mean_error": 3.03,
+          "caption_correlation": 0.924
+        },
+        {
+          "cue": "stopped",
+          "sample_ms": 1384,
+          "nearest_reference_frame": 204,
+          "mean_error": 3.04,
+          "caption_correlation": 0.924
+        },
+        {
+          "cue": "stopped",
+          "sample_ms": 1997,
+          "nearest_reference_frame": 184,
+          "mean_error": 3.05,
+          "caption_correlation": 0.924
+        },
+        {
+          "cue": "firefox",
+          "sample_ms": 3801,
+          "nearest_reference_frame": 228,
+          "mean_error": 2.65,
+          "caption_correlation": 0.924
+        },
+        {
+          "cue": "firefox",
+          "sample_ms": 4429,
+          "nearest_reference_frame": 228,
+          "mean_error": 2.65,
+          "caption_correlation": 0.924
+        },
+        {
+          "cue": "firefox",
+          "sample_ms": 5153,
+          "nearest_reference_frame": 228,
+          "mean_error": 2.65,
+          "caption_correlation": 0.924
+        },
+        {
+          "cue": "firefox",
+          "sample_ms": 5774,
+          "nearest_reference_frame": 228,
+          "mean_error": 2.65,
+          "caption_correlation": 0.924
+        },
+        {
+          "cue": "firefox",
+          "sample_ms": 6402,
+          "nearest_reference_frame": 228,
+          "mean_error": 2.65,
+          "caption_correlation": 0.924
+        },
+        {
+          "cue": "firefox",
+          "sample_ms": 7000,
+          "nearest_reference_frame": 228,
+          "mean_error": 2.65,
+          "caption_correlation": 0.924
+        },
+        {
+          "cue": "access",
+          "sample_ms": 7660,
+          "nearest_reference_frame": 4,
+          "mean_error": 3.61,
+          "caption_correlation": 0.927
+        },
+        {
+          "cue": "access",
+          "sample_ms": 8270,
+          "nearest_reference_frame": 56,
+          "mean_error": 3.63,
+          "caption_correlation": 0.927
+        },
+        {
+          "cue": "access",
+          "sample_ms": 8974,
+          "nearest_reference_frame": 56,
+          "mean_error": 3.62,
+          "caption_correlation": 0.927
+        },
+        {
+          "cue": "access",
+          "sample_ms": 9575,
+          "nearest_reference_frame": 56,
+          "mean_error": 3.63,
+          "caption_correlation": 0.927
+        },
+        {
+          "cue": "access",
+          "sample_ms": 10221,
+          "nearest_reference_frame": 56,
+          "mean_error": 3.62,
+          "caption_correlation": 0.926
+        },
+        {
+          "cue": "access",
+          "sample_ms": 10822,
+          "nearest_reference_frame": 56,
+          "mean_error": 3.63,
+          "caption_correlation": 0.926
+        },
+        {
+          "cue": "confirm",
+          "sample_ms": 11429,
+          "nearest_reference_frame": 124,
+          "mean_error": 3.78,
+          "caption_correlation": 0.929
+        },
+        {
+          "cue": "confirm",
+          "sample_ms": 12005,
+          "nearest_reference_frame": 124,
+          "mean_error": 3.8,
+          "caption_correlation": 0.93
+        },
+        {
+          "cue": "confirm",
+          "sample_ms": 12634,
+          "nearest_reference_frame": 124,
+          "mean_error": 3.78,
+          "caption_correlation": 0.929
+        },
+        {
+          "cue": "confirm",
+          "sample_ms": 13202,
+          "nearest_reference_frame": 124,
+          "mean_error": 3.77,
+          "caption_correlation": 0.929
+        },
+        {
+          "cue": "confirm",
+          "sample_ms": 13815,
+          "nearest_reference_frame": 124,
+          "mean_error": 3.8,
+          "caption_correlation": 0.93
+        },
+        {
+          "cue": "confirm",
+          "sample_ms": 14386,
+          "nearest_reference_frame": 124,
+          "mean_error": 3.8,
+          "caption_correlation": 0.93
+        },
+        {
+          "cue": "confirm",
+          "sample_ms": 15047,
+          "nearest_reference_frame": 124,
+          "mean_error": 3.8,
+          "caption_correlation": 0.93
+        }
+      ],
+      "cue_count": 4,
+      "cues_seen": 4
+    }
+  }
+}

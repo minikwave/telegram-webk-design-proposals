@@ -33,6 +33,11 @@
           "pix_fmt": "yuv420p",
           "r_frame_rate": "25/1",
           "nb_frames": "354"
+        },
+        {
+          "codec_name": "aac",
+          "r_frame_rate": "0/0",
+          "nb_frames": "665"
         }
       ],
       "format": {
@@ -50,6 +55,11 @@
           "pix_fmt": "yuv420p",
           "r_frame_rate": "25/1",
           "nb_frames": "491"
+        },
+        {
+          "codec_name": "aac",
+          "r_frame_rate": "0/0",
+          "nb_frames": "922"
         }
       ],
       "format": {
@@ -67,6 +77,11 @@
           "pix_fmt": "yuv420p",
           "r_frame_rate": "25/1",
           "nb_frames": "321"
+        },
+        {
+          "codec_name": "aac",
+          "r_frame_rate": "0/0",
+          "nb_frames": "603"
         }
       ],
       "format": {

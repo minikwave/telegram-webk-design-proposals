@@ -1,13 +1,9 @@
 Hi Telegram Designers,
 
-We built three proposals for Telegram Web K. The 47-second film follows a file, a task and a bot permission change. Each chapter shows the working interface with local sample data and closes on a verified Windows Firefox capture.
+We built three features for Telegram Web K. The first helps you find a shared file and return to the same search result. The second lets you follow up on a message and jump back to its source. The third catches a change in a business bot’s permissions before you disconnect it.
 
-Personal topics lets you find a PDF by filename, open its original message and return to the same search result with keyboard focus restored.
+The three short videos below show the working interfaces with local sample data. Each includes English and Korean captions. You can try all three demos offline by downloading the source and opening index.html.
 
-Message follow-ups turns a message into a private task. Its completed state survives a reload. Reopen it to jump back to the message about meeting at the North Gate.
-
-Business bot access review stops a disconnect when the bot’s permissions have changed during confirmation. Refreshing the review shows exactly which permissions it gained and lost.
-
-The three MP4s, source patches and runnable demos are at https://github.com/minikwave/telegram-webk-design-proposals. Download the repository ZIP, extract it and open index.html to try each feature. Live account and business-bot testing is pending.
+Code and runnable demos: https://github.com/minikwave/telegram-webk-design-proposals
 
 Blockwave Labs

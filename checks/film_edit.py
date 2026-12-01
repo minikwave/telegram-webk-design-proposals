@@ -7,6 +7,7 @@ import argparse
 import hashlib
 import json
 import os
+import shutil
 from pathlib import Path
 import subprocess
 
@@ -25,24 +26,38 @@ KO={"topics":"개인 주제 보기","follow":"메시지 후속 작업","bot":"�
 # Each live cue starts only after its DOM assertion. The last cue uses the signed-off PNG.
 SCRIPT={
  "topics":[
-    ("search-ready","Search this group by filename.","그룹에서 파일명으로 검색합니다.",222),
-    ("one-file","One PDF matches “weekend-route”.","검색 결과에 경로 지도 PDF 한 개가 남습니다.",232),
-    ("source","Open the PDF’s original message.","PDF가 올라온 원문을 엽니다.",0),
+    ("search-ready","Search by filename.","파일명으로 검색합니다.",222),
+    ("one-file","One PDF matches.","경로 지도 PDF 한 건입니다.",232),
+    ("source","Open its original message.","파일을 보낸 원문을 엽니다.",0),
     ("returned","","",227),
-    ("firefox","Return to the same search result.","검색어가 유지되고 메시지 74로 초점이 돌아옵니다.",0)],
+    ("firefox","Back to the same result.","같은 검색 결과로 돌아옵니다.",0)],
  "follow":[
-    ("message-menu","Add a follow-up to this message.","메시지에서 후속 작업을 추가합니다.",43),
-    ("created","Save “Confirm North Gate”.","북문 약속을 확인할 작업을 저장합니다.",234),
-    ("done","Mark the task done.","작업을 완료로 표시합니다.",234),
-    ("reopened","Reopen it after a reload.","새로고침 후에도 완료된 작업을 다시 열 수 있습니다.",234),
-    ("original","Jump back to Noah’s message.","노아가 북문 약속을 적은 원문으로 돌아갑니다.",0),
-    ("firefox","The reopened task keeps its source.","다시 연 작업에도 원문 링크가 남습니다.",0)],
+    ("message-menu","Add a follow-up.","후속 작업을 추가합니다.",43),
+    ("created","Save “Confirm North Gate”.","북문 약속을 저장합니다.",234),
+    ("done","Mark it done.","완료로 표시합니다.",234),
+    ("reopened","Reload, then reopen it.","새로고침 후 다시 엽니다.",234),
+    ("original","Jump to Noah’s message.","노아의 원문을 엽니다.",0),
+    ("firefox","The source stays linked.","원문 링크가 남아 있습니다.",0)],
  "bot":[
-    ("access","Review the bot’s chat access.","봇이 접근할 수 있는 채팅과 권한을 확인합니다.",232),
-    ("confirm","Confirm the disconnect?","이 봇의 연결을 해제할까요?",234),
-    ("stopped","Access changed. Disconnect stopped.","권한이 바뀌어 연결 해제를 멈췄습니다.",234),
+    ("access","Check bot permissions.","봇 권한을 확인합니다.",232),
+    ("confirm","Disconnect this bot?","봇 연결을 해제할까요?",234),
+    ("stopped","Access changed. Stop here.","권한 변경으로 해제 중단",234),
     ("refreshed","","",230),
-    ("firefox","Stars transfers added. Replies removed.","Stars 전송이 추가되고 답장 권한이 회수됐습니다.",0)]}
+    ("firefox","Stars added. Replies lost.","Stars 전송 추가 · 답장 회수",0)]}
+
+# Anchor the camera on the live control, in the uncropped 750 x 960 recording.
+# Offsets use the remaining space after a 72% crop, from left/top to right/bottom.
+ANCHORS={"search-ready":(.13,.65),"one-file":(.08,.91),"source":(.08,.18),"returned":(.10,.88),
+         "message-menu":(1,.43),"created":(.03,1),"done":(.02,1),"reopened":(.02,1),"original":(.04,.39),
+         "access":(.05,.98),"confirm":(.26,1),"stopped":(.03,1),"refreshed":(.05,1)}
+
+def camera(region,label,previous,t):
+    t=max(0,min(1,t));t=t*t*(3-2*t)
+    a,b=ANCHORS[previous],ANCHORS[label]
+    w,h=540,692
+    x=round((a[0]+(b[0]-a[0])*t)*(750-w))
+    y=round((a[1]+(b[1]-a[1])*t)*(960-h))
+    return cv2.resize(region[y:y+h,x:x+w],(804,1030),interpolation=cv2.INTER_CUBIC)
 
 def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -51,7 +66,7 @@ def ff(*args):
     return subprocess.run(["ffmpeg","-hide_banner","-loglevel","error","-y",*map(str,args)],check=True)
 
 def font(name,size): return ImageFont.truetype(str(FONTDIR/name),size)
-EN=font("segoeuib.ttf",47); KR=font("malgun.ttf",31)
+EN=font("segoeuib.ttf",60); KR=font("malgunbd.ttf",59)
 TITLE=font("segoeuib.ttf",58); KICK=font("segoeuib.ttf",21); SMALL=font("segoeui.ttf",22)
 KTITLE=font("malgunbd.ttf",23)
 
@@ -80,9 +95,9 @@ def plate(base,key,en,ko,native):
         if len(lines)>2:raise ValueError(en)
         for i,line in enumerate(lines):
             if d.textlength(line,font=EN)>802:raise ValueError(line)
-            d.text((48,1320+57*i),line,font=EN,fill="#ffffff",anchor="lt")
+            d.text((48,1310+58*i),line,font=EN,fill="#ffffff",anchor="lt")
         if d.textlength(ko,font=KR)>802:raise ValueError(ko)
-        d.text((49,1325+57*len(lines)),ko,font=KR,fill="#bfd4ff",anchor="lt")
+        d.text((49,1325+58*len(lines)),ko,font=KR,fill="#d6e6ff",anchor="lt")
     d.text((49,1531),"WINDOWS FIREFOX 161" if native else "WEB K  /  LOCAL DEMO",font=KICK,fill="#9cb8eb",anchor="lt")
     d.text((850,1530),"Blockwave Labs",font=SMALL,fill="#c0c8d8",anchor="rt")
     return cv2.cvtColor(np.array(im),cv2.COLOR_RGB2BGR)
@@ -155,7 +170,7 @@ def cut(key,folder,base,checks):
                 top=round((prev+(focus-prev)*ease)*1.5)
                 # Centre-preserving 500 x 640 CSS-pixel view, always inside the true product frame.
                 top=min(top,1311-960);region=raw[top:top+960,:750]
-                view=cv2.resize(region,(804,1030),interpolation=cv2.INTER_CUBIC)
+                view=camera(region,label,plan[max(0,j-1)][0],t)
                 put(frame,view,48,218,mask);write(frame)
             if en:cues.append({"state":label,"start":caption_start,"end":count,"en":en,"ko":ko,"source":"browser motion"})
         start=count
@@ -187,6 +202,20 @@ def build(folder):
     inputs.write_text("".join("file '"+(MEDIA/(k+".mp4")).resolve().as_posix().replace("'","'\\''")+"'\n" for k in ORDER),"utf-8")
     master=MEDIA/"three-proposals-ko-en.mp4"
     ff("-f","concat","-safe","0","-i",inputs,"-c","copy","-movflags","+faststart",master)
+    # Telegram interprets an MP4 without an audio stream as an animation.
+    # Keep the demo silent while preserving standard video playback controls.
+    for key,frames in [(k,report["features"][k]["frames"]) for k in ORDER]+[(master.stem,offset)]:
+        original=MEDIA/(key+".mp4");muxed=folder/(key+"-video.mp4")
+        ff("-i",original,"-f","lavfi","-i","anullsrc=r=48000:cl=mono",
+           "-map","0:v:0","-map","1:a:0","-c:v","copy","-c:a","aac","-b:a","32k",
+           "-t",f"{frames/FPS:.2f}","-movflags","+faststart",muxed)
+        try:
+            os.replace(muxed,original)
+        except PermissionError:
+            # Windows can share an opened media file for writing but deny rename.
+            shutil.copyfile(muxed,original)
+            if sha(original)!=sha(muxed):raise OSError("Incomplete MP4 copy")
+            muxed.unlink()
     for lang in ("en","ko"):
         body="\n".join(f"{i}\n{timestamp(row['start'])} --> {timestamp(row['end'])}\n{row[lang]}\n" for i,row in enumerate(merged,1))
         (MEDIA/("three-proposals."+lang+".srt")).write_text(body,"utf-8")
