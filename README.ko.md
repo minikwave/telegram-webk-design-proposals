@@ -6,7 +6,7 @@
 
 ![같은 파일이 선택된 화면을 담은 한영 소개 덱 표지](media/deck-cover.png)
 
-ZIP을 풀고 `index_ko.html`을 여세요. 각 기능에서 **직접 체험**을 누르면 한국어 화면이 열립니다. 같은 페이지에서 영어 영상과 언어별 스크린샷도 볼 수 있습니다.
+ZIP을 풀고 `index_ko.html`을 여세요. 각 기능에서 **직접 체험**을 누르면 한국어 화면이 열립니다. 세로 영상에서는 실제 Web K 조작이 한영 자막으로 이어지고, 각 편의 마지막에 Windows Firefox 161 검증 화면이 나옵니다. [한국어 자막](media/three-proposals.ko.srt) · [영어 자막](media/three-proposals.en.srt) · [영상 검수 기록](checks/film-verification.json)
 
 | 제안 | 체험할 동작 |
 | --- | --- |

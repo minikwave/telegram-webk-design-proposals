@@ -1,0 +1,55 @@
+1
+00:00:00,000 --> 00:00:02,360
+Search this group by filename.
+
+2
+00:00:03,600 --> 00:00:06,520
+One PDF matches “weekend-route”.
+
+3
+00:00:06,760 --> 00:00:09,560
+Open the PDF’s original message.
+
+4
+00:00:10,440 --> 00:00:14,160
+Return to the same search result.
+
+5
+00:00:14,160 --> 00:00:16,560
+Add a follow-up to this message.
+
+6
+00:00:18,160 --> 00:00:20,960
+Save “Confirm North Gate”.
+
+7
+00:00:21,120 --> 00:00:23,920
+Mark the task done.
+
+8
+00:00:24,560 --> 00:00:26,920
+Reopen it after a reload.
+
+9
+00:00:27,120 --> 00:00:30,080
+Jump back to Noah’s message.
+
+10
+00:00:30,080 --> 00:00:33,800
+The reopened task keeps its source.
+
+11
+00:00:33,800 --> 00:00:36,480
+Review the bot’s chat access.
+
+12
+00:00:36,600 --> 00:00:39,040
+Confirm the disconnect?
+
+13
+00:00:39,320 --> 00:00:42,240
+Access changed. Disconnect stopped.
+
+14
+00:00:42,920 --> 00:00:46,640
+Stars transfers added. Replies removed.

@@ -22,34 +22,21 @@
   },
   "sample_rebuilds": 3,
   "video_metadata": {
-    "bot": {
-      "programs": [],
-      "stream_groups": [],
-      "streams": [
-        {
-          "codec_name": "h264",
-          "width": 720,
-          "height": 1120,
-          "r_frame_rate": "25/1"
-        }
-      ],
-      "format": {
-        "duration": "14.640000"
-      }
-    },
     "topics": {
       "programs": [],
       "stream_groups": [],
       "streams": [
         {
           "codec_name": "h264",
-          "width": 720,
-          "height": 1120,
-          "r_frame_rate": "25/1"
+          "width": 900,
+          "height": 1600,
+          "pix_fmt": "yuv420p",
+          "r_frame_rate": "25/1",
+          "nb_frames": "354"
         }
       ],
       "format": {
-        "duration": "17.080000"
+        "duration": "14.160000"
       }
     },
     "follow": {
@@ -58,13 +45,32 @@
       "streams": [
         {
           "codec_name": "h264",
-          "width": 720,
-          "height": 1120,
-          "r_frame_rate": "25/1"
+          "width": 900,
+          "height": 1600,
+          "pix_fmt": "yuv420p",
+          "r_frame_rate": "25/1",
+          "nb_frames": "491"
         }
       ],
       "format": {
-        "duration": "16.960000"
+        "duration": "19.640000"
+      }
+    },
+    "bot": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 900,
+          "height": 1600,
+          "pix_fmt": "yuv420p",
+          "r_frame_rate": "25/1",
+          "nb_frames": "321"
+        }
+      ],
+      "format": {
+        "duration": "12.840000"
       }
     }
   },
@@ -116,8 +122,9 @@
     "captured_native_screens": 10
   },
   "bilingual_overview": {
-    "width": 1920,
-    "height": 1080,
-    "seconds": 48.68
+    "width": 900,
+    "height": 1600,
+    "seconds": 46.64,
+    "verification": "film-verification.json"
   }
 }

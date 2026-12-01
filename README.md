@@ -4,11 +4,11 @@ Blockwave Labs · December 2026
 
 [한국어 안내](README.ko.md) · [Download the demos and code](https://github.com/minikwave/telegram-webk-design-proposals/archive/refs/heads/main.zip)
 
-[Watch the 49-second bilingual overview](media/three-proposals-ko-en.mp4) · [Open the bilingual deck (PDF)](deck/Telegram-Design-Review-KO-EN.pdf)
+[Watch the 47-second bilingual film](media/three-proposals-ko-en.mp4) · [Open the bilingual deck (PDF)](deck/Telegram-Design-Review-KO-EN.pdf)
 
 ![Cover of the bilingual design review with a restored file-search result](media/deck-cover.png)
 
-Extract the ZIP and open **index.html** for English or **index_ko.html** for Korean. Choose **Try the feature** to interact with sample data. The GitHub file viewer displays HTML as source. Each proposal includes an English film, screenshots in both languages and its Web K implementation.
+Extract the ZIP and open **index.html** for English or **index_ko.html** for Korean. Choose **Try the feature** to interact with sample data. The GitHub file viewer displays HTML as source. Each proposal includes a bilingual film, screenshots in both languages and its Web K implementation.
 
 | Proposal | Watch | Offline demo file | Core implementation |
 | --- | --- | --- | --- |
@@ -55,10 +55,14 @@ python -m playwright install firefox
 python checks/review_cases.py --browser firefox --evidence checks/browser-screens/firefox
 python checks/review_cases.py --browser msedge --evidence checks/browser-screens/msedge
 python checks/screenshot_cases.py
-python checks/record.py
+python checks/film_capture.py film-work
+python checks/film_edit.py film-work
+python checks/film_verify.py film-work
 ```
 
-[Browser regression results](checks/regression-results.json) cover English and Korean, light and dark themes, and three viewport widths. [Recording assertions](checks/recorded-results.json) capture a restored message ID, a reopened task’s source and zero stale disconnect writes.
+To rebuild the films on Windows, use Chrome, FFmpeg/ffprobe, Playwright, Pillow, OpenCV and NumPy. Each chapter combines a recording of the working Web K demo with its verified Windows Firefox 161 closing image. The master carries both English and Korean captions. [English SRT](media/three-proposals.en.srt) · [Korean SRT](media/three-proposals.ko.srt) · [Frame and caption verification](checks/film-verification.json)
+
+[Browser regression results](checks/regression-results.json) cover English and Korean, light and dark themes, and three viewport widths.
 
 Native Windows Firefox 161 completed all three Web K flows in an isolated headless profile launched from the ordinary Windows desktop. The gallery shows the final English product controls at 500 × 874 pixels. Windows Edge 158 and Linux Firefox 160 also passed the same synthetic flows. [English screenshots and interaction records](checks/firefox-screens/index_ko.html). [Windows browser results](checks/firefox-edge-status.json)
 

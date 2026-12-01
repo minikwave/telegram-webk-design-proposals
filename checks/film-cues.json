@@ -1,0 +1,290 @@
+{
+  "mode": "Real browser motion with local sample data; each chapter closes on its verified Windows Firefox 161 capture.",
+  "fps": 25,
+  "size": [
+    900,
+    1600
+  ],
+  "features": {
+    "topics": {
+      "frames": 354,
+      "fps": 25,
+      "motion_browser": "157.0.8103.80",
+      "fixture_sha256": "fe85943057325467f126f46f3e0c7b6549242938901f8bd273e62b4e57c112ea",
+      "firefox_png_sha256": "9f25250d8c2a915748f8e5c2d1d2c27a7e2ceea7638f2853ff4944fe0ae68713",
+      "states": [
+        {
+          "state": "search-ready",
+          "source_frames": [
+            38,
+            97
+          ],
+          "asserted_source_frame": 38,
+          "output_start": 0,
+          "visible": "Search field"
+        },
+        {
+          "state": "one-file",
+          "source_frames": [
+            97,
+            201
+          ],
+          "asserted_source_frame": 128,
+          "output_start": 59,
+          "visible": "weekend-route-map.pdf\nMessage #74 · Jump to message"
+        },
+        {
+          "state": "source",
+          "source_frames": [
+            201,
+            277
+          ],
+          "asserted_source_frame": 207,
+          "output_start": 163,
+          "visible": "Download PDF · weekend-route-map.pdf"
+        },
+        {
+          "state": "returned",
+          "source_frames": [
+            277,
+            299
+          ],
+          "asserted_source_frame": 287,
+          "output_start": 239,
+          "visible": "weekend-route-map.pdf\nLast opened · Message #74 · Jump to message"
+        }
+      ],
+      "cues": [
+        {
+          "state": "search-ready",
+          "start": 0,
+          "end": 59,
+          "en": "Search this group by filename.",
+          "ko": "그룹에서 파일명으로 검색합니다.",
+          "source": "browser motion"
+        },
+        {
+          "state": "one-file",
+          "start": 90,
+          "end": 163,
+          "en": "One PDF matches “weekend-route”.",
+          "ko": "검색 결과에 경로 지도 PDF 한 개가 남습니다.",
+          "source": "browser motion"
+        },
+        {
+          "state": "source",
+          "start": 169,
+          "end": 239,
+          "en": "Open the PDF’s original message.",
+          "ko": "PDF가 올라온 원문을 엽니다.",
+          "source": "browser motion"
+        },
+        {
+          "state": "firefox",
+          "start": 261,
+          "end": 354,
+          "en": "Return to the same search result.",
+          "ko": "검색어가 유지되고 메시지 74로 초점이 돌아옵니다.",
+          "source": "Windows Firefox 161 PNG"
+        }
+      ],
+      "offset": 0
+    },
+    "follow": {
+      "frames": 491,
+      "fps": 25,
+      "motion_browser": "157.0.8103.80",
+      "fixture_sha256": "7932b6c5198085b5d59bde2056686fe3af513352f5fe386cc84e0fbfbdbcf8cd",
+      "firefox_png_sha256": "8cb633f2177db36b74fbfa3d6140c9714560cc8e0f571bea68bdcc664832bdfb",
+      "states": [
+        {
+          "state": "message-menu",
+          "source_frames": [
+            9,
+            69
+          ],
+          "asserted_source_frame": 9,
+          "output_start": 0,
+          "visible": "Add follow-up"
+        },
+        {
+          "state": "created",
+          "source_frames": [
+            75,
+            185
+          ],
+          "asserted_source_frame": 115,
+          "output_start": 60,
+          "visible": "Confirm North Gate\nOpen\nThis tab only\nMark done\nOpen original\nTask options"
+        },
+        {
+          "state": "done",
+          "source_frames": [
+            185,
+            259
+          ],
+          "asserted_source_frame": 189,
+          "output_start": 170,
+          "visible": "Confirm North Gate\nDone\nThis tab only\nReopen\nOpen original\nTask options"
+        },
+        {
+          "state": "reopened",
+          "source_frames": [
+            259,
+            334
+          ],
+          "asserted_source_frame": 275,
+          "output_start": 244,
+          "visible": "Confirm North Gate\nOpen\nThis tab only\nMark done\nOpen original\nTask options"
+        },
+        {
+          "state": "original",
+          "source_frames": [
+            334,
+            413
+          ],
+          "asserted_source_frame": 339,
+          "output_start": 319,
+          "visible": "Noah\n\nCould you confirm the meeting point by Friday? North Gate at 9:00?\n\n⋮\n09:42"
+        }
+      ],
+      "cues": [
+        {
+          "state": "message-menu",
+          "start": 0,
+          "end": 60,
+          "en": "Add a follow-up to this message.",
+          "ko": "메시지에서 후속 작업을 추가합니다.",
+          "source": "browser motion"
+        },
+        {
+          "state": "created",
+          "start": 100,
+          "end": 170,
+          "en": "Save “Confirm North Gate”.",
+          "ko": "북문 약속을 확인할 작업을 저장합니다.",
+          "source": "browser motion"
+        },
+        {
+          "state": "done",
+          "start": 174,
+          "end": 244,
+          "en": "Mark the task done.",
+          "ko": "작업을 완료로 표시합니다.",
+          "source": "browser motion"
+        },
+        {
+          "state": "reopened",
+          "start": 260,
+          "end": 319,
+          "en": "Reopen it after a reload.",
+          "ko": "새로고침 후에도 완료된 작업을 다시 열 수 있습니다.",
+          "source": "browser motion"
+        },
+        {
+          "state": "original",
+          "start": 324,
+          "end": 398,
+          "en": "Jump back to Noah’s message.",
+          "ko": "노아가 북문 약속을 적은 원문으로 돌아갑니다.",
+          "source": "browser motion"
+        },
+        {
+          "state": "firefox",
+          "start": 398,
+          "end": 491,
+          "en": "The reopened task keeps its source.",
+          "ko": "다시 연 작업에도 원문 링크가 남습니다.",
+          "source": "Windows Firefox 161 PNG"
+        }
+      ],
+      "offset": 354
+    },
+    "bot": {
+      "frames": 321,
+      "fps": 25,
+      "motion_browser": "157.0.8103.80",
+      "fixture_sha256": "48ee64506e86ee92c2829c85fbacadf38900a5e64e7f80f8a2fb3722c7c9452f",
+      "firefox_png_sha256": "005bfadc839e9587cc7cba84226ed73eabc0e28f88be2d2c2d37b25be160e82b",
+      "states": [
+        {
+          "state": "access",
+          "source_frames": [
+            6,
+            73
+          ],
+          "asserted_source_frame": 6,
+          "output_start": 0,
+          "visible": "Connected Telegram bot #31001\nChat access\nSelected private chats\nPermissions\nManage Messages\nRead Messages\nReply to Messages\nChecked now"
+        },
+        {
+          "state": "confirm",
+          "source_frames": [
+            73,
+            137
+          ],
+          "asserted_source_frame": 76,
+          "output_start": 67,
+          "visible": "Confirm disconnect"
+        },
+        {
+          "state": "stopped",
+          "source_frames": [
+            137,
+            217
+          ],
+          "asserted_source_frame": 144,
+          "output_start": 131,
+          "visible": "Disconnect stopped"
+        },
+        {
+          "state": "refreshed",
+          "source_frames": [
+            217,
+            234
+          ],
+          "asserted_source_frame": 222,
+          "output_start": 211,
+          "visible": "Transfer Stars Added / Removed since last review\nReply to Messages"
+        }
+      ],
+      "cues": [
+        {
+          "state": "access",
+          "start": 0,
+          "end": 67,
+          "en": "Review the bot’s chat access.",
+          "ko": "봇이 접근할 수 있는 채팅과 권한을 확인합니다.",
+          "source": "browser motion"
+        },
+        {
+          "state": "confirm",
+          "start": 70,
+          "end": 131,
+          "en": "Confirm the disconnect?",
+          "ko": "이 봇의 연결을 해제할까요?",
+          "source": "browser motion"
+        },
+        {
+          "state": "stopped",
+          "start": 138,
+          "end": 211,
+          "en": "Access changed. Disconnect stopped.",
+          "ko": "권한이 바뀌어 연결 해제를 멈췄습니다.",
+          "source": "browser motion"
+        },
+        {
+          "state": "firefox",
+          "start": 228,
+          "end": 321,
+          "en": "Stars transfers added. Replies removed.",
+          "ko": "Stars 전송이 추가되고 답장 권한이 회수됐습니다.",
+          "source": "Windows Firefox 161 PNG"
+        }
+      ],
+      "offset": 845
+    }
+  },
+  "frames": 1166,
+  "seconds": 46.64
+}

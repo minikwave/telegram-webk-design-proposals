@@ -1,0 +1,49 @@
+{
+  "master_sha256": "5251f8bb96e470449f7afb5bc381710de5bc6a4b54aadad323c259fda99b10f2",
+  "total_frames": 1166,
+  "seconds": 46.64,
+  "bilingual_cues": 14,
+  "status": "passed",
+  "features": {
+    "topics": {
+      "motion_states_checked": 4,
+      "motion_mean_pixel_errors": [
+        3.111,
+        3.156,
+        2.802,
+        3.293
+      ],
+      "captioned_or_blank_frames_checked": 354,
+      "min_caption_glyph_iou": 0.9896,
+      "native_png_frames_checked": 93,
+      "file_sha256": "867693f50ac24029f5cfc5396db8bd13c5edafba4cba9c629eee5e268873c310"
+    },
+    "follow": {
+      "motion_states_checked": 5,
+      "motion_mean_pixel_errors": [
+        1.974,
+        3.197,
+        3.089,
+        3.196,
+        2.233
+      ],
+      "captioned_or_blank_frames_checked": 491,
+      "min_caption_glyph_iou": 0.991,
+      "native_png_frames_checked": 93,
+      "file_sha256": "285942896ed5d97a15475157d2373ebb860157bb0008e99e4b5322f58b38986c"
+    },
+    "bot": {
+      "motion_states_checked": 4,
+      "motion_mean_pixel_errors": [
+        2.475,
+        2.549,
+        2.62,
+        2.214
+      ],
+      "captioned_or_blank_frames_checked": 321,
+      "min_caption_glyph_iou": 0.9915,
+      "native_png_frames_checked": 93,
+      "file_sha256": "baac90f80876716c073bafa8606ac72d509897473e13986779a5a90bf377faed"
+    }
+  }
+}
