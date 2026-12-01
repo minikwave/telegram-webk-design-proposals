@@ -2,13 +2,26 @@
   "firefox": {
     "passed": false,
     "verified": false,
-    "status": "Local automation stopped before feature assertions. No completed screen test result."
+    "status": "Neither local Firefox build produced a feature receipt or screenshot.",
+    "nightly": {"version": "159.0", "exit_code": "0xC0000005"},
+    "release": {"version": "161.0", "exit_code": 1, "signed_by": "Mozilla Corporation", "system_install_performed": false}
   },
   "msedge": {
-    "passed": false,
-    "verified": false,
-    "status": "Local automation stopped before feature assertions. No completed screen test result."
+    "passed": true,
+    "verified": true,
+    "version": "158.0.4370.45",
+    "test": "Native headless Edge on Windows, Korean synthetic Web K screens, real-time rendering with an isolated loopback capture harness.",
+    "features_passed": 3,
+    "screenshots": ["edge-screens/topics.png", "edge-screens/follow.png", "edge-screens/bot.png"],
+    "receipts": ["edge-screens/topics.json", "edge-screens/follow.json", "edge-screens/bot.json"],
+    "status": "File lookup and return focus, task completion/reopen and original focus, and stale-disconnect prevention with permission differences all passed."
   },
+  "local_file_probe": {
+    "firefox": {"exit_code": "0xC0000005", "screenshot_created": false},
+    "msedge": {"exit_code": 0, "screenshot_created": true, "page": "index_ko.html"},
+    "completed_feature_cases": 0
+  },
+  "offline_interactive_check": "CHECK_BROWSERS.html",
   "hosted_attempt": {
     "run": "https://github.com/minikwave/telegram-webk-design-proposals/actions/runs/46460957160",
     "runner_assigned": false,

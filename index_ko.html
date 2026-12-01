@@ -18,6 +18,7 @@ header .overview{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:20px}heade
 </style>
 <nav aria-label="Language"><a lang="en" href="index.html">English</a><a lang="ko" href="index_ko.html" aria-current="page">한국어</a></nav>
 <header><small>Blockwave Labs · Telegram Web K</small><h1>Telegram Web K 기능 제안</h1><p>로컬 예시 데이터로 세 기능을 직접 조작할 수 있습니다. 영상과 스크린샷은 같은 Web K 컴포넌트에서 촬영했습니다.</p><p class="overview"><a href="media/three-proposals-ko-en.mp4">한국어·영어 종합 영상 보기</a><a href="deck/Telegram-Design-Review-KO-EN.pdf">한영 소개 덱 열기 (PDF)</a></p></header><main>
+<p class="links"><a class="try" href="checks/CHECK_BROWSERS.html">이 브라우저에서 세 기능 자동 검사</a></p>
 <section id="bot"><video controls playsinline preload="metadata" aria-label="봇 연결을 끊기 전 권한 검토" poster="media/bot.jpg" src="media/bot.mp4"></video><div><h2>봇 연결을 끊기 전 권한 검토</h2><p>해제를 확인하는 동안 접근 권한이 바뀌면 요청을 중단합니다. 새로고침하면 달라진 대상 채팅, 새로 허용된 Stars 전송, 회수된 답장 권한을 볼 수 있습니다.</p><p class="links">
 <a class="try" href="demo/bot.html?lang=ko">직접 체험</a>
 <a href="src/components/authorityLens/AuthorityLensUI.ts">권한 검토 화면</a>

@@ -1,0 +1,184 @@
+{
+  "engine": "chrome",
+  "version": "157.0.8103.80",
+  "external_requests": [],
+  "page_errors": [],
+  "runs": [
+    {
+      "schema": 1,
+      "started": "2026-12-01T02:11:13.501Z",
+      "browser": "Chromium 계열",
+      "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+      "language": "ko",
+      "viewport": [
+        980,
+        820
+      ],
+      "features": {
+        "topics": {
+          "result": "passed",
+          "checks": [
+            "파일명으로 결과 1개 찾음",
+            "원문 PDF 이름·내용 일치",
+            "동일 검색어·메시지·포커스 복귀"
+          ],
+          "fixture_sha256": "fe85943057325467f126f46f3e0c7b6549242938901f8bd273e62b4e57c112ea",
+          "message_id": "74"
+        },
+        "follow": {
+          "result": "passed",
+          "checks": [
+            "작업 생성",
+            "완료 상태 확인",
+            "진행 중 상태로 복원",
+            "원문 메시지 포커스 복귀"
+          ],
+          "fixture_sha256": "7932b6c5198085b5d59bde2056686fe3af513352f5fe386cc84e0fbfbdbcf8cd"
+        },
+        "bot": {
+          "result": "passed",
+          "checks": [
+            "기존 연결 유지·해제 요청 0회",
+            "Stars 전송 추가·메시지 답장 회수 확인"
+          ],
+          "fixture_sha256": "48ee64506e86ee92c2829c85fbacadf38900a5e64e7f80f8a2fb3722c7c9452f",
+          "disconnect_writes": 0
+        }
+      },
+      "passed": true,
+      "finished": "2026-12-01T02:11:14.262Z"
+    },
+    {
+      "schema": 1,
+      "started": "2026-12-01T02:11:14.953Z",
+      "browser": "Chromium 계열",
+      "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+      "language": "ko",
+      "viewport": [
+        980,
+        820
+      ],
+      "features": {
+        "topics": {
+          "result": "passed",
+          "checks": [
+            "파일명으로 결과 1개 찾음",
+            "원문 PDF 이름·내용 일치",
+            "동일 검색어·메시지·포커스 복귀"
+          ],
+          "fixture_sha256": "fe85943057325467f126f46f3e0c7b6549242938901f8bd273e62b4e57c112ea",
+          "message_id": "74"
+        },
+        "follow": {
+          "result": "passed",
+          "checks": [
+            "작업 생성",
+            "완료 상태 확인",
+            "진행 중 상태로 복원",
+            "원문 메시지 포커스 복귀"
+          ],
+          "fixture_sha256": "7932b6c5198085b5d59bde2056686fe3af513352f5fe386cc84e0fbfbdbcf8cd"
+        },
+        "bot": {
+          "result": "passed",
+          "checks": [
+            "기존 연결 유지·해제 요청 0회",
+            "Stars 전송 추가·메시지 답장 회수 확인"
+          ],
+          "fixture_sha256": "48ee64506e86ee92c2829c85fbacadf38900a5e64e7f80f8a2fb3722c7c9452f",
+          "disconnect_writes": 0
+        }
+      },
+      "passed": true,
+      "finished": "2026-12-01T02:11:15.536Z"
+    },
+    {
+      "schema": 1,
+      "started": "2026-12-01T02:11:16.912Z",
+      "browser": "Chromium 계열",
+      "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+      "language": "en",
+      "viewport": [
+        375,
+        820
+      ],
+      "features": {
+        "topics": {
+          "result": "passed",
+          "checks": [
+            "파일명으로 결과 1개 찾음",
+            "원문 PDF 이름·내용 일치",
+            "동일 검색어·메시지·포커스 복귀"
+          ],
+          "fixture_sha256": "fe85943057325467f126f46f3e0c7b6549242938901f8bd273e62b4e57c112ea",
+          "message_id": "74"
+        },
+        "follow": {
+          "result": "passed",
+          "checks": [
+            "작업 생성",
+            "완료 상태 확인",
+            "진행 중 상태로 복원",
+            "원문 메시지 포커스 복귀"
+          ],
+          "fixture_sha256": "7932b6c5198085b5d59bde2056686fe3af513352f5fe386cc84e0fbfbdbcf8cd"
+        },
+        "bot": {
+          "result": "passed",
+          "checks": [
+            "기존 연결 유지·해제 요청 0회",
+            "Stars 전송 추가·메시지 답장 회수 확인"
+          ],
+          "fixture_sha256": "48ee64506e86ee92c2829c85fbacadf38900a5e64e7f80f8a2fb3722c7c9452f",
+          "disconnect_writes": 0
+        }
+      },
+      "passed": true,
+      "finished": "2026-12-01T02:11:17.637Z"
+    },
+    {
+      "schema": 1,
+      "started": "2026-12-01T02:11:18.169Z",
+      "browser": "Chromium 계열",
+      "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+      "language": "en",
+      "viewport": [
+        375,
+        820
+      ],
+      "features": {
+        "topics": {
+          "result": "passed",
+          "checks": [
+            "파일명으로 결과 1개 찾음",
+            "원문 PDF 이름·내용 일치",
+            "동일 검색어·메시지·포커스 복귀"
+          ],
+          "fixture_sha256": "fe85943057325467f126f46f3e0c7b6549242938901f8bd273e62b4e57c112ea",
+          "message_id": "74"
+        },
+        "follow": {
+          "result": "passed",
+          "checks": [
+            "작업 생성",
+            "완료 상태 확인",
+            "진행 중 상태로 복원",
+            "원문 메시지 포커스 복귀"
+          ],
+          "fixture_sha256": "7932b6c5198085b5d59bde2056686fe3af513352f5fe386cc84e0fbfbdbcf8cd"
+        },
+        "bot": {
+          "result": "passed",
+          "checks": [
+            "기존 연결 유지·해제 요청 0회",
+            "Stars 전송 추가·메시지 답장 회수 확인"
+          ],
+          "fixture_sha256": "48ee64506e86ee92c2829c85fbacadf38900a5e64e7f80f8a2fb3722c7c9452f",
+          "disconnect_writes": 0
+        }
+      },
+      "passed": true,
+      "finished": "2026-12-01T02:11:18.744Z"
+    }
+  ]
+}

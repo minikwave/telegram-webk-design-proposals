@@ -1,12 +1,16 @@
 # Firefox·Edge에서 세 기능 열기
 
-1번 ZIP을 모두 풀고 `WebK/index_ko.html`을 여세요. 브라우저에 이미 타임아웃 화면이 떠 있다면 주소창에서 **Ctrl+O**를 눌러 이 파일을 선택하세요. 세 기능의 **직접 체험** 버튼은 로컬 HTML을 엽니다. 로그인, 인터넷 연결, 임시 웹 서버가 필요하지 않습니다.
+1번 ZIP을 풀고 Firefox 또는 Edge에서 **Ctrl+O**를 누른 뒤 `WebK/checks/CHECK_BROWSERS.html`을 선택하세요. 파일을 여는 즉시 현재 브라우저에서 예시 대화와 봇을 사용해 세 기능을 검사합니다. 타임아웃이 떴던 창에서도 같은 방법으로 열 수 있습니다. 이 경로는 로컬 서버, 인터넷, 로그인, Python 설치 없이 동작합니다.
 
-브라우저를 지정해 열려면 `Windows-Browser-QA/Open_Firefox_Offline.cmd` 또는 `Open_Edge_Offline.cmd`를 더블클릭하세요. Firefox 실행기는 같은 ZIP에 들어 있는 브라우저와 전용 검토 프로필을 사용합니다. 두 실행기 모두 디스크에 있는 한국어 시작 페이지를 엽니다.
+화면에 **3/3 통과** 또는 실패한 기능·단계가 표시됩니다. **결과 저장 (.json)**을 누르면 브라우저 정보와 단계별 결과를 받을 수 있습니다. 기능 이름을 누르면 마지막 화면을 살펴볼 수 있습니다. 다운로드한 결과는 해당 브라우저에서 수행한 예시 데이터 검사 기록입니다. 영상, 소개 덱, 한영 수동 체험은 `WebK/index_ko.html`에서 엽니다.
+
+브라우저를 지정해 열려면 `Windows-Browser-QA/Open_Firefox_Offline.cmd` 또는 `Open_Edge_Offline.cmd`를 더블클릭하세요. Firefox 실행기는 같은 ZIP에 들어 있는 브라우저와 전용 검토 프로필을 사용합니다. 두 실행기 모두 위 검사 파일을 엽니다.
 
 포함된 Firefox는 Playwright 1.65.2에 대응하는 검수용 Firefox Nightly 159.0입니다. 기본 브라우저 설치나 기본 앱 연결을 변경하지 않습니다. 검수용 브라우저 빌드의 변경점은 [Playwright Firefox 패치](https://github.com/microsoft/playwright/tree/v1.65.2/browser_patches/firefox)에서, 브라우저 라이선스는 해당 Firefox에서 `about:license`를 열어 확인할 수 있습니다.
 
 ## 실제 브라우저 자동 검사
+
+이 PC의 설치형 Edge 158.0.4370.45에서 한국어 예시 대화의 세 동작을 통과했습니다. 브라우저의 실제 시간으로 단계별 결과를 받은 뒤 촬영했습니다. [개인 주제 보기](edge-screens/topics.png) · [메시지 후속 작업](edge-screens/follow.png) · [봇 권한 검토](edge-screens/bot.png) · [검사 환경과 결과](firefox-edge-status.json)
 
 64비트 Python 3.13이 있는 Windows에서 `WebK/RUN_BROWSER_CHECK.cmd`를 실행하세요. 설치된 Microsoft Edge와 1번 ZIP 안의 Playwright 전용 Firefox를 각각 새 임시 프로필로 실행합니다. Firefox를 기본 브라우저로 설치할 필요가 없습니다. 브라우저는 화면을 표시하지 않는 모드에서 실제 페이지를 렌더링합니다. 프로그램과 Firefox 파일은 `Windows-Browser-QA/runtime`에 있습니다.
 
