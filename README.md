@@ -2,7 +2,9 @@
 
 Blockwave Labs · December 2026
 
-[한국어 안내](README.ko.md) · [Download the demos and code](https://github.com/minikwave/telegram-webk-design-proposals/archive/refs/heads/main.zip)
+[Expanded 12-slide bilingual review (HTML, printable)](deck/Telegram-Design-Review-Expanded-KO-EN.html) · [Review guide and evidence reconciliation](review/REVIEW_START_KO_EN.md) · [Product/design contract](review/PRODUCT_DESIGN_CONTRACT_KO_EN.md)
+
+[한국어 안내](README.ko.md) · [Download the demos and code](https://github.com/minikwave/telegram-webk-design-proposals/archive/refs/heads/review/design-lab-20261201.zip)
 
 [Watch the 49-second bilingual overview](media/three-proposals-ko-en.mp4) · [Open the bilingual deck (PDF)](deck/Telegram-Design-Review-KO-EN.pdf)
 
@@ -60,7 +62,7 @@ python checks/record.py
 
 [Browser regression results](checks/regression-results.json) cover English and Korean, light and dark themes, and three viewport widths. [Recording assertions](checks/recorded-results.json) capture a restored message ID, a reopened task’s source and zero stale disconnect writes.
 
-The automated Firefox and Edge launches on this PC ended before feature assertions. The hosted Windows jobs were not assigned a runner. [Windows browser results](checks/firefox-edge-status.json)
+Earlier Firefox and Edge automation stopped before feature assertions. The newer Windows Edge loopback check verified all three Korean synthetic feature flows; Firefox remains unverified and the hosted jobs were not assigned a runner. [Current Windows browser results](checks/firefox-edge-status.json). The earlier build JSON is retained as historical evidence.
 
 The production client bundled on Windows and reached its QR/phone sign-in screen. The bundle checker passed all 680 chunks. The 152 feature tests passed, including both daylight-saving transitions. The full TypeScript check now passes. The audio and widget test suites affected by the compatibility patch passed 47 tests. The live bot-photo suite requires an authenticated test account. [Build results](checks/build-results.json)
 
