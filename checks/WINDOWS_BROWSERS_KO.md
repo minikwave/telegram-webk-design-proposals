@@ -4,11 +4,13 @@
 
 화면에 **3/3 통과** 또는 실패한 기능·단계가 표시됩니다. **결과 저장 (.json)**을 누르면 브라우저 정보와 단계별 결과를 받을 수 있습니다. 기능 이름을 누르면 마지막 화면을 살펴볼 수 있습니다. 다운로드한 결과는 해당 브라우저에서 수행한 예시 데이터 검사 기록입니다. 영상, 소개 덱, 한영 수동 체험은 `WebK/index_ko.html`에서 엽니다.
 
-브라우저를 지정해 열려면 `Windows-Browser-QA/Open_Firefox_Offline.cmd` 또는 `Open_Edge_Offline.cmd`를 더블클릭하세요. Firefox 실행기는 같은 ZIP에 들어 있는 브라우저와 전용 검토 프로필을 사용합니다. 두 실행기 모두 위 검사 파일을 엽니다.
+브라우저를 지정해 열려면 `Windows-Browser-QA/Open_Firefox_Offline.cmd` 또는 `Open_Edge_Offline.cmd`를 더블클릭하세요. Firefox 실행기는 기본 설치 경로에서 Firefox를 찾고, 발견되지 않으면 ZIP에 포함된 Firefox를 엽니다. 새 검토 프로필을 만들어 사용합니다. 두 실행기 모두 위 검사 파일을 엽니다.
 
 포함된 Firefox는 Playwright 1.65.2에 대응하는 검수용 Firefox Nightly 159.0입니다. 기본 브라우저 설치나 기본 앱 연결을 변경하지 않습니다. 검수용 브라우저 빌드의 변경점은 [Playwright Firefox 패치](https://github.com/microsoft/playwright/tree/v1.65.2/browser_patches/firefox)에서, 브라우저 라이선스는 해당 Firefox에서 `about:license`를 열어 확인할 수 있습니다.
 
 ## 실제 브라우저 자동 검사
+
+Firefox의 두 브라우저 언어 설정에서 촬영한 화면과 실행 기록은 별도 페이지에 모았습니다. 각 기록에 실행 운영체제, 화면 크기, 검색 복귀, 작업 완료 유지 및 봇 해제 요청 횟수가 표시됩니다. [Firefox 검사 화면과 기록](firefox-screens/index_ko.html)
 
 이 PC의 설치형 Edge 158.0.4370.45에서 한국어 예시 대화의 세 동작을 통과했습니다. 브라우저의 실제 시간으로 단계별 결과를 받은 뒤 촬영했습니다. [개인 주제 보기](edge-screens/topics.png) · [메시지 후속 작업](edge-screens/follow.png) · [봇 권한 검토](edge-screens/bot.png) · [검사 환경과 결과](firefox-edge-status.json)
 
@@ -23,5 +25,7 @@
 | 비즈니스 봇 권한 검토 | 오래된 확인의 쓰기 0회, 변경이 없는 대조 사례의 쓰기 1회, 추가·회수된 권한이 표시되는지 확인합니다. |
 
 결과는 `WebK` 옆 `Browser-Results/실행시각`에 저장됩니다. 브라우저별 PNG 9장, 버전과 동작을 담은 JSON, 실행 로그가 남습니다. `summary.json`의 `passed`가 두 브라우저 모두 `true`면 통과입니다. 창이나 프로필을 열지 못한 경우에도 다른 브라우저의 검사를 계속합니다.
+
+실패하면 `last_step`을 확인하세요. `browser launch`는 브라우저 시작, `browser context`는 검사 탭 준비 단계입니다. 기능 이름이 있으면 해당 언어·너비·테마에서 마지막으로 열린 기능을 가리킵니다.
 
 공개 GitHub 검토본에는 검사 스크립트가 있습니다. Python용 Playwright 1.65.2와 해당 Firefox 런타임을 별도로 준비한 환경에서는 README의 브라우저별 명령을 사용할 수 있습니다. [Playwright 브라우저 안내](https://playwright.dev/python/docs/browsers)

@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "started": "2026-12-01T03:11:37.094Z",
+  "browser": "Firefox",
+  "user_agent": "Mozilla/5.0 (X11; Linux x86_64; rv:160.0) Gecko/20100101 Firefox/160.0",
+  "language": "en",
+  "viewport": [
+    500,
+    874
+  ],
+  "features": {
+    "topics": {
+      "result": "passed",
+      "checks": [
+        "파일명으로 결과 1개 찾음",
+        "원문 PDF 이름·내용 일치",
+        "동일 검색어·메시지·포커스 복귀"
+      ],
+      "fixture_sha256": "fe85943057325467f126f46f3e0c7b6549242938901f8bd273e62b4e57c112ea",
+      "message_id": "74"
+    },
+    "follow": {
+      "result": "passed",
+      "checks": [
+        "작업 생성",
+        "완료 상태 확인",
+        "화면을 다시 연 뒤 완료 상태 유지",
+        "진행 중 상태로 복원",
+        "원문 메시지 포커스 복귀"
+      ],
+      "fixture_sha256": "7932b6c5198085b5d59bde2056686fe3af513352f5fe386cc84e0fbfbdbcf8cd"
+    },
+    "bot": {
+      "result": "passed",
+      "checks": [
+        "기존 연결 유지·해제 요청 0회",
+        "Stars 전송 추가·메시지 답장 회수 확인",
+        "권한이 그대로인 예시 연결은 정확히 1회 해제"
+      ],
+      "fixture_sha256": "48ee64506e86ee92c2829c85fbacadf38900a5e64e7f80f8a2fb3722c7c9452f",
+      "disconnect_writes": 0,
+      "ordinary_disconnect_writes": 1
+    }
+  },
+  "passed": true,
+  "finished": "2026-12-01T03:11:59.741Z",
+  "platform": "Linux x86_64",
+  "scheme": "file:",
+  "checker_sha256": "5ff8c9a9af7fa0753e330d13e3e6f068f635e9b73d0bfd48c3f378614080249d"
+}

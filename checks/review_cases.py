@@ -15,6 +15,7 @@ def cases(browser, ko, width, theme, evidence=None):
         page.on('pageerror',lambda exc:errors.append(str(exc)))
         page.on('request',lambda req:network.append(req.url) if req.url.startswith(('http:','https:')) else None)
         def open_sample(name,extra=''):
+            print(f'STEP {name} · {lang} · {width}px · {theme}',flush=True)
             page.goto((ROOT/'demo'/(name+'.html')).as_uri()+'?lang='+lang+extra)
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
         def button(en,kr):
@@ -85,14 +86,20 @@ if __name__=='__main__':
     args=parser.parse_args()
     engine=args.browser
     with sync_playwright() as pw:
+        print('STEP browser launch',flush=True)
         if engine == 'firefox':
             browser = pw.firefox.launch()
         elif engine in ('chrome', 'msedge'):
             browser = pw.chromium.launch(channel=engine)
         else:
             browser = pw.chromium.launch(executable_path=os.getenv('REVIEW_CHROME'))
-        results=[cases(browser,*case,args.evidence) for case in [(False,480,'light'),(True,320,'dark'),(False,1280,'dark')]]
-        browser.close()
+        results=[]
+        try:
+            for case in [(False,480,'light'),(True,320,'dark'),(False,1280,'dark')]:
+                print('STEP browser context',flush=True)
+                results.append(cases(browser,*case,args.evidence))
+        finally:
+            browser.close()
     filename = 'regression-results.json' if engine == 'chromium' else engine+'-results.json'
     (args.results or ROOT/'checks'/filename).write_text(json.dumps(results,indent=2)+'\n',encoding='utf-8')
     print(engine,len(results),'configurations passed')

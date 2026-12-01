@@ -8,6 +8,8 @@ button{background:#1b46dd;color:white;border:1px solid #779cff;border-radius:6px
 button:focus-visible{outline:3px solid white;outline-offset:2px}button:disabled{background:#252c3b;color:#aeb6c8;border-color:#48526b;cursor:default}
 ol{padding:0;list-style:none}li{display:flex;flex-wrap:wrap;align-items:baseline;gap:5px 16px;border-bottom:1px solid #354057;padding:6px 0}
 li button{min-width:150px;text-align:left}li span{overflow-wrap:anywhere}iframe{width:100%;height:clamp(370px,65vh,780px);border:1px solid #586888;background:white}
+li button[aria-pressed="false"]:enabled{background:#151d30;color:#dae5ff;border-color:#52617c}
+li button[aria-pressed="true"]:enabled{box-shadow:inset 4px 0 #c1d8ff}
 [hidden]{display:none!important}#summary{font-weight:650;color:#e8efff}#save{margin-left:6px}
 </style></head><body><main>
 <h1>Web K 오프라인 기능 검사</h1>
@@ -30,7 +32,10 @@ for(const [id,name] of Object.entries(features)){
   row.append(button,status); byId('rows').append(row); rows[id]=status; showButtons[id]=button;
 }
 function show(id){
-  for(const [key,frame] of Object.entries(frames)) frame.hidden=key!==id;
+  for(const [key,frame] of Object.entries(frames)){
+    frame.hidden=key!==id;
+    showButtons[key].setAttribute('aria-pressed',String(key===id));
+  }
 }
 function expect(value,message){if(!value) throw new Error(message);return value}
 async function verify(id){
@@ -48,13 +53,21 @@ async function verify(id){
     const end=performance.now()+8000;
     for(;;){const result=read();if(result)return result;if(performance.now()>=end)throw new Error('8초 동안 예상한 화면 상태가 나타나지 않았습니다.');await new Promise(ok=>setTimeout(ok,40))}
   }
-  async function click(read){const el=await wait(read);el.focus();el.click()}
+  async function click(read){
+    const el=await wait(read);el.focus();el.click();
+    // Give the embedded document a turn to render and finish its event handlers.
+    await new Promise(resolve=>setTimeout(resolve,0));
+  }
   const sel=s=>click(()=>display(q(s)));
   const press=(en,ko,scope=doc)=>click(()=>getButton([en,ko],scope()));
   function fill(input,value){input.focus();input.value=value;input.dispatchEvent(new frame.contentWindow.Event('input',{bubbles:true}))}
-  function mount(){frame.srcdoc=new TextDecoder().decode(Uint8Array.from(atob(samples[id].html),c=>c.charCodeAt(0)))}
+  async function mount(){
+    const previous=doc();
+    frame.srcdoc=new TextDecoder().decode(Uint8Array.from(atob(samples[id].html),c=>c.charCodeAt(0)));
+    await wait(()=>doc()&&doc()!==previous&&doc().readyState==='complete'&&doc().querySelector('meta[http-equiv="Content-Security-Policy"]'));
+  }
   try{
-    mount();
+    await mount();
     if(id==='topics'){
       progress('파일명 검색'); await sel('.topic-lens-launch');await sel('.topic-lens-primary');
       fill(await wait(()=>display(q('input[type=search]'))),'weekend-route');
@@ -72,6 +85,9 @@ async function verify(id){
       fill(await wait(()=>display(q('.sourcebound-body input:not([type=date])'))),title);
       await press('Save follow-up','후속 작업 저장');await wait(card);done('작업 생성');
       progress('완료 표시');await press('Mark done','완료 표시',card);await wait(()=>card()?.dataset.status==='done');done('완료 상태 확인');
+      progress('같은 탭에서 완료 상태 다시 읽기');await mount();
+      await sel('#chat-actions');await press('Follow-ups in this chat','이 대화의 후속 작업');
+      await wait(()=>card()?.dataset.status==='done');done('화면을 다시 연 뒤 완료 상태 유지');
       progress('다시 열기');await press('Reopen','다시 열기',card);await wait(()=>card()?.dataset.status==='open');done('진행 중 상태로 복원');
       progress('원문 확인');await press('Open original','원문 열기',card);await wait(()=>q('#source')&&doc().activeElement===q('#source'));done('원문 메시지 포커스 복귀');
     }else{
@@ -82,6 +98,17 @@ async function verify(id){
       progress('권한 비교');await press('Refresh','새로고침');
       await wait(()=>/Reply to Messages|메시지 답장/.test(q('.authority-lens-removed')?.textContent||''));
       expect(/Transfer Stars|Stars 전송/.test(q('.authority-lens-added')?.parentElement.textContent||''),'추가된 Stars 전송 권한이 보이지 않습니다.');done('Stars 전송 추가·메시지 답장 회수 확인');
+      progress('변경 없는 연결 해제 확인');const comparison=frame;
+      frame=document.createElement('iframe');frame.title='봇 연결 해제 대조 검사';comparison.hidden=true;byId('screens').append(frame);
+      try{
+        await mount();await sel('summary');const mode=await wait(()=>display(q('#mode')));
+        mode.value='ordinary';mode.dispatchEvent(new frame.contentWindow.Event('change',{bubbles:true}));
+        await sel('#open');await press('Disconnect Telegram bot','Telegram 봇 연결 해제');await press('Confirm disconnect','연결 해제 확인');
+        await wait(()=>/disconnected and verified|해제를 재확인했습니다/.test(q('.authority-lens-status')?.textContent||''));
+        const control=frame.contentWindow.audit;
+        expect(control.counts.writes===1&&!control.connected(),'변경 없는 연결의 해제 횟수 또는 상태가 다릅니다.');
+        record.ordinary_disconnect_writes=control.counts.writes;done('권한이 그대로인 예시 연결은 정확히 1회 해제');
+      }finally{frame.remove();frame=comparison;frame.hidden=false}
     }
     record.result='passed';rows[id].textContent='통과 · '+record.checks.at(-1);
   }catch(error){
@@ -91,11 +118,12 @@ async function verify(id){
 }
 async function run(){
   if(running)return;running=true;byId('run').disabled=true;byId('save').disabled=true;
+  byId('receipt').textContent='';
   const ua=navigator.userAgent;
   const family=/Edg\//.test(ua)?'Edge':/Firefox\//.test(ua)?'Firefox':/Chrome\//.test(ua)?'Chromium 계열':'기타 브라우저';
   report={schema:1,started:new Date().toISOString(),browser:family,user_agent:ua,language:navigator.language,viewport:[innerWidth,innerHeight],features:{}};
   byId('screens').replaceChildren();
-  for(const id of Object.keys(features)){delete frames[id];rows[id].textContent='대기';showButtons[id].disabled=true}
+  for(const id of Object.keys(features)){delete frames[id];rows[id].textContent='대기';showButtons[id].disabled=true;showButtons[id].setAttribute('aria-pressed','false')}
   byId('summary').textContent=family+' · 검사 중';
   try{for(const id of Object.keys(features))await verify(id)}
   finally{
@@ -107,6 +135,7 @@ async function run(){
     show(Object.keys(features).find(id=>report.features[id]?.result!=='passed')||(Object.hasOwn(features,selected)?selected:'topics'));
     byId('receipt').textContent=JSON.stringify(report);
     byId('save').disabled=false;byId('run').disabled=false;
+    window.scrollTo(0,0);
   }
 }
 byId('run').onclick=run;

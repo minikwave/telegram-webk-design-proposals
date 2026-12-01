@@ -1,0 +1,18 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Firefox 화면 검증 · Telegram Web K</title><style>
+*{box-sizing:border-box}body{margin:0;background:#080b11;color:#f5f7fd;font:16px/1.65 system-ui,sans-serif}main{max-width:1080px;margin:auto;padding:clamp(16px,4vw,48px)}h1{font-size:clamp(30px,6vw,60px);line-height:1.1;margin:12px 0}h2{margin-top:36px}p{color:#d1d9ea}header{border-left:5px solid #5689ff;padding-left:20px}a{color:#a6c9ff;text-underline-offset:.2em}a:focus-visible{outline:3px solid #88b7ff}figure{margin:0}img{display:block;width:100%;height:auto}figcaption{margin-top:8px}.pair{display:grid;grid-template-columns:2fr 1fr;gap:16px;align-items:start}@media(max-width:650px){.pair{grid-template-columns:1fr}}footer{border-top:1px solid #3b4963;margin-top:32px;padding-top:16px}</style><main>
+<header><h1>Firefox 화면 검증</h1><p>최종 파일은 한국어 설정에서 두 번, 영어 설정에서 한 번 실행했습니다. 세 번 모두 세 기능을 통과했습니다.</p></header>
+<p>이 Windows PC에서 Alpine Linux용 Firefox 160.0을 헤드리스 모드로 실행했습니다. 외부 네트워크 없이 실제 Web K 컴포넌트와 예시 데이터로 검사하고 WebDriver로 화면을 촬영했습니다. 한국어와 영어는 브라우저 언어 설정을 가리킵니다. Windows용 Firefox 159와 161은 이 세션에서 화면 검사 전에 종료됐습니다.</p>
+<p>좁은 화면에서는 최종 기능 검사를 마친 후 촬영용 버튼을 선택하자 페이지가 스크롤되어 캡처 단계가 중단됐습니다. 재촬영용 브라우저도 시작 시간 제한에 걸렸습니다. 아래 좁은 화면 사진은 검사기 수정 전에 같은 제품 컴포넌트로 촬영했습니다. 컴포넌트 파일의 SHA-256을 최종본과 대조했습니다.</p>
+<section><h2>개인 주제 보기</h2><p>PDF 이름과 원문 내용, 검색어, 결과 메시지와 포커스 복귀</p><div class='pair'>
+<figure><a href="ko-topics.png"><img src="ko-topics.png" loading="lazy" alt="개인 주제 보기 검사 화면, 최종 검사기 · 한국어 설정 · 1240 × 1074"></a><figcaption>최종 검사기 · 한국어 설정 · 1240 × 1074</figcaption></figure>
+<figure><a href="en-baseline-topics.png"><img src="en-baseline-topics.png" loading="lazy" alt="개인 주제 보기 검사 화면, 이전 검사기 · 영어 설정 · 500 × 874"></a><figcaption>이전 검사기 · 영어 설정 · 500 × 874</figcaption></figure>
+</div></section>
+<section><h2>메시지 후속 작업</h2><p>생성, 화면 재진입 후 완료 상태 유지, 다시 열기와 원문 포커스 복귀</p><div class='pair'>
+<figure><a href="ko-follow.png"><img src="ko-follow.png" loading="lazy" alt="메시지 후속 작업 검사 화면, 최종 검사기 · 한국어 설정 · 1240 × 1074"></a><figcaption>최종 검사기 · 한국어 설정 · 1240 × 1074</figcaption></figure>
+<figure><a href="en-baseline-follow.png"><img src="en-baseline-follow.png" loading="lazy" alt="메시지 후속 작업 검사 화면, 이전 검사기 · 영어 설정 · 500 × 874"></a><figcaption>이전 검사기 · 영어 설정 · 500 × 874</figcaption></figure>
+</div></section>
+<section><h2>봇 권한 검토</h2><p>오래된 해제 요청 0회, 변경 없는 대조 사례 1회, 추가·회수 권한 비교</p><div class='pair'>
+<figure><a href="ko-bot.png"><img src="ko-bot.png" loading="lazy" alt="봇 권한 검토 검사 화면, 최종 검사기 · 한국어 설정 · 1240 × 1074"></a><figcaption>최종 검사기 · 한국어 설정 · 1240 × 1074</figcaption></figure>
+<figure><a href="en-baseline-bot.png"><img src="en-baseline-bot.png" loading="lazy" alt="봇 권한 검토 검사 화면, 이전 검사기 · 영어 설정 · 500 × 874"></a><figcaption>이전 검사기 · 영어 설정 · 500 × 874</figcaption></figure>
+</div></section>
+<footer><h2>실행 기록</h2><p><a href="ko-1.json">한국어 1회차</a> · <a href="ko-2.json">한국어 2회차</a> · <a href="en-1.json">영어 1회차</a> · <a href="en-baseline.json">이전 검사기의 영어 촬영 기록</a></p><p><a href="../CHECK_BROWSERS.html">이 브라우저에서 검사</a> · <a href="../firefox-edge-status.json">Windows와 Linux 결과</a></p></footer></main></html>

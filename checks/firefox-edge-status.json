@@ -2,9 +2,18 @@
   "firefox": {
     "passed": false,
     "verified": false,
-    "status": "Neither local Firefox build produced a feature receipt or screenshot.",
-    "nightly": {"version": "159.0", "exit_code": "0xC0000005"},
-    "release": {"version": "161.0", "exit_code": 1, "signed_by": "Mozilla Corporation", "system_install_performed": false}
+    "status": "This Windows automation session stopped before feature assertions. The release crash is in Firefox's protected child-process startup.",
+    "nightly": {
+      "version": "159.0",
+      "exit_code": "0xC0000005"
+    },
+    "release": {
+      "version": "161.0",
+      "exit_code": 1,
+      "signed_by": "Mozilla Corporation",
+      "system_install_performed": false
+    },
+    "platform": "Windows x64, native Firefox in this automation session"
   },
   "msedge": {
     "passed": true,
@@ -12,13 +21,28 @@
     "version": "158.0.4370.45",
     "test": "Native headless Edge on Windows, Korean synthetic Web K screens, real-time rendering with an isolated loopback capture harness.",
     "features_passed": 3,
-    "screenshots": ["edge-screens/topics.png", "edge-screens/follow.png", "edge-screens/bot.png"],
-    "receipts": ["edge-screens/topics.json", "edge-screens/follow.json", "edge-screens/bot.json"],
+    "screenshots": [
+      "edge-screens/topics.png",
+      "edge-screens/follow.png",
+      "edge-screens/bot.png"
+    ],
+    "receipts": [
+      "edge-screens/topics.json",
+      "edge-screens/follow.json",
+      "edge-screens/bot.json"
+    ],
     "status": "File lookup and return focus, task completion/reopen and original focus, and stale-disconnect prevention with permission differences all passed."
   },
   "local_file_probe": {
-    "firefox": {"exit_code": "0xC0000005", "screenshot_created": false},
-    "msedge": {"exit_code": 0, "screenshot_created": true, "page": "index_ko.html"},
+    "firefox": {
+      "exit_code": "0xC0000005",
+      "screenshot_created": false
+    },
+    "msedge": {
+      "exit_code": 0,
+      "screenshot_created": true,
+      "page": "index_ko.html"
+    },
     "completed_feature_cases": 0
   },
   "offline_interactive_check": "CHECK_BROWSERS.html",
@@ -26,5 +50,45 @@
     "run": "https://github.com/minikwave/telegram-webk-design-proposals/actions/runs/46460957160",
     "runner_assigned": false,
     "steps_executed": 0
+  },
+  "firefox_linux": {
+    "passed": true,
+    "version": "160.0",
+    "platform": "Alpine Linux 3.24, x86_64 guest on the Windows PC",
+    "driver": "geckodriver 0.36.0, headless Firefox, native WebDriver PNG screenshots",
+    "network": "No guest network adapter; geckodriver uses guest loopback.",
+    "fixture": "file:///qa/CHECK_BROWSERS.html",
+    "runs": 3,
+    "features_per_run": 3,
+    "viewports": {
+      "ko": [
+        1240,
+        1074
+      ],
+      "en": [
+        500,
+        874
+      ]
+    },
+    "receipts": [
+      "firefox-screens/ko-1.json",
+      "firefox-screens/ko-2.json",
+      "firefox-screens/en-1.json"
+    ],
+    "screenshots": [
+      "firefox-screens/ko-topics.png",
+      "firefox-screens/ko-follow.png",
+      "firefox-screens/ko-bot.png"
+    ],
+    "narrow_screenshots": {
+      "revision": "Earlier checker, identical feature fixture SHA-256 values",
+      "receipt": "firefox-screens/en-baseline.json",
+      "files": [
+        "firefox-screens/en-baseline-topics.png",
+        "firefox-screens/en-baseline-follow.png",
+        "firefox-screens/en-baseline-bot.png"
+      ],
+      "capture_note": "The final English interaction receipt passed. Its separate capture check stopped after native navigation scrolled the heading out of view; a new WebDriver session timed out during startup."
+    }
   }
 }

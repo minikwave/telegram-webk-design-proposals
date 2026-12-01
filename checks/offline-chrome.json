@@ -6,7 +6,7 @@
   "runs": [
     {
       "schema": 1,
-      "started": "2026-12-01T02:11:13.501Z",
+      "started": "2026-12-01T02:58:34.071Z",
       "browser": "Chromium 계열",
       "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
       "language": "ko",
@@ -30,6 +30,7 @@
           "checks": [
             "작업 생성",
             "완료 상태 확인",
+            "화면을 다시 연 뒤 완료 상태 유지",
             "진행 중 상태로 복원",
             "원문 메시지 포커스 복귀"
           ],
@@ -39,18 +40,20 @@
           "result": "passed",
           "checks": [
             "기존 연결 유지·해제 요청 0회",
-            "Stars 전송 추가·메시지 답장 회수 확인"
+            "Stars 전송 추가·메시지 답장 회수 확인",
+            "권한이 그대로인 예시 연결은 정확히 1회 해제"
           ],
           "fixture_sha256": "48ee64506e86ee92c2829c85fbacadf38900a5e64e7f80f8a2fb3722c7c9452f",
-          "disconnect_writes": 0
+          "disconnect_writes": 0,
+          "ordinary_disconnect_writes": 1
         }
       },
       "passed": true,
-      "finished": "2026-12-01T02:11:14.262Z"
+      "finished": "2026-12-01T02:58:37.458Z"
     },
     {
       "schema": 1,
-      "started": "2026-12-01T02:11:14.953Z",
+      "started": "2026-12-01T02:58:45.291Z",
       "browser": "Chromium 계열",
       "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
       "language": "ko",
@@ -74,6 +77,7 @@
           "checks": [
             "작업 생성",
             "완료 상태 확인",
+            "화면을 다시 연 뒤 완료 상태 유지",
             "진행 중 상태로 복원",
             "원문 메시지 포커스 복귀"
           ],
@@ -83,18 +87,20 @@
           "result": "passed",
           "checks": [
             "기존 연결 유지·해제 요청 0회",
-            "Stars 전송 추가·메시지 답장 회수 확인"
+            "Stars 전송 추가·메시지 답장 회수 확인",
+            "권한이 그대로인 예시 연결은 정확히 1회 해제"
           ],
           "fixture_sha256": "48ee64506e86ee92c2829c85fbacadf38900a5e64e7f80f8a2fb3722c7c9452f",
-          "disconnect_writes": 0
+          "disconnect_writes": 0,
+          "ordinary_disconnect_writes": 1
         }
       },
       "passed": true,
-      "finished": "2026-12-01T02:11:15.536Z"
+      "finished": "2026-12-01T02:58:46.944Z"
     },
     {
       "schema": 1,
-      "started": "2026-12-01T02:11:16.912Z",
+      "started": "2026-12-01T02:58:52.062Z",
       "browser": "Chromium 계열",
       "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
       "language": "en",
@@ -118,6 +124,7 @@
           "checks": [
             "작업 생성",
             "완료 상태 확인",
+            "화면을 다시 연 뒤 완료 상태 유지",
             "진행 중 상태로 복원",
             "원문 메시지 포커스 복귀"
           ],
@@ -127,18 +134,20 @@
           "result": "passed",
           "checks": [
             "기존 연결 유지·해제 요청 0회",
-            "Stars 전송 추가·메시지 답장 회수 확인"
+            "Stars 전송 추가·메시지 답장 회수 확인",
+            "권한이 그대로인 예시 연결은 정확히 1회 해제"
           ],
           "fixture_sha256": "48ee64506e86ee92c2829c85fbacadf38900a5e64e7f80f8a2fb3722c7c9452f",
-          "disconnect_writes": 0
+          "disconnect_writes": 0,
+          "ordinary_disconnect_writes": 1
         }
       },
       "passed": true,
-      "finished": "2026-12-01T02:11:17.637Z"
+      "finished": "2026-12-01T02:58:52.806Z"
     },
     {
       "schema": 1,
-      "started": "2026-12-01T02:11:18.169Z",
+      "started": "2026-12-01T02:58:53.878Z",
       "browser": "Chromium 계열",
       "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
       "language": "en",
@@ -162,6 +171,7 @@
           "checks": [
             "작업 생성",
             "완료 상태 확인",
+            "화면을 다시 연 뒤 완료 상태 유지",
             "진행 중 상태로 복원",
             "원문 메시지 포커스 복귀"
           ],
@@ -171,14 +181,16 @@
           "result": "passed",
           "checks": [
             "기존 연결 유지·해제 요청 0회",
-            "Stars 전송 추가·메시지 답장 회수 확인"
+            "Stars 전송 추가·메시지 답장 회수 확인",
+            "권한이 그대로인 예시 연결은 정확히 1회 해제"
           ],
           "fixture_sha256": "48ee64506e86ee92c2829c85fbacadf38900a5e64e7f80f8a2fb3722c7c9452f",
-          "disconnect_writes": 0
+          "disconnect_writes": 0,
+          "ordinary_disconnect_writes": 1
         }
       },
       "passed": true,
-      "finished": "2026-12-01T02:11:18.744Z"
+      "finished": "2026-12-01T02:58:54.420Z"
     }
   ]
 }
