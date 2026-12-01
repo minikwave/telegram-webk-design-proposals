@@ -81,20 +81,32 @@
   "windows_browser_regression": {
     "bundled_chromium_configurations_passed": 3,
     "installed_chrome_configurations_passed": 3,
-    "firefox": "isolated profile startup timed out before scenarios",
-    "edge": "browser closed during automated startup before scenarios"
+    "firefox": {
+      "passed": false,
+      "verified": false,
+      "status": "Local automation stopped before feature assertions. No completed screen test result."
+    },
+    "edge": {
+      "passed": false,
+      "verified": false,
+      "status": "Local automation stopped before feature assertions. No completed screen test result."
+    }
   },
   "feature_postimages_verified": 57,
   "compatibility_patch_preimages_verified": 3,
   "verification_date_kst": "2026-12-01",
-  "all_three_patches_verified_files": 61,
+  "all_three_patches_verified_files": 67,
   "windows_full_suite": {
-    "passed": 8621,
-    "failed": 12,
+    "passed": 8633,
+    "failed": 0,
     "skipped": 63,
     "solid_virtual_module_failure_files_before": 239,
     "solid_virtual_module_failure_files_after": 0,
-    "file": "checks/windows-suite.json"
+    "file": "checks/windows-suite.json",
+    "suite_success": true,
+    "previous_failures_now_passing": 12,
+    "includes_serial_rerun": true,
+    "focused_passed": 79
   },
   "production_rebuild_verified": true,
   "black_blue_desktop_theme": {

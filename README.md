@@ -26,7 +26,7 @@ The [Windows Desktop appendix](desktop/README.md) contains the separately built 
 
 ## Apply the code
 
-The [feature patch](WebK-Designers.patch) contains the three proposals across 57 files. The [test compatibility patch](WebK-Typecheck.patch) updates three upstream test files to pass owned byte arrays to browser APIs. The 60 full files under `src/` correspond to these two patches. Run the following from this review folder.
+The [feature patch](WebK-Designers.patch) updates 57 files, the [type compatibility patch](WebK-Typecheck.patch) updates three, and the [Windows test patch](WebK-Windows-tests.patch) updates seven. All 67 files were checked against the applied patches. Run these commands from this review folder.
 
 ```sh
 git clone https://github.com/morethanwords/tweb.git webk
@@ -51,13 +51,16 @@ Use Python with Playwright and Chromium. Recording also requires ffmpeg and ffpr
 python -m playwright install chromium
 python checks/review_cases.py
 python checks/review_cases.py --browser chrome
+python -m playwright install firefox
+python checks/review_cases.py --browser firefox --evidence checks/browser-screens/firefox
+python checks/review_cases.py --browser msedge --evidence checks/browser-screens/msedge
 python checks/screenshot_cases.py
 python checks/record.py
 ```
 
 [Browser regression results](checks/regression-results.json) cover English and Korean, light and dark themes, and three viewport widths. [Recording assertions](checks/recorded-results.json) capture a restored message ID, a reopened task’s source and zero stale disconnect writes.
 
-The same three configurations passed in [installed Google Chrome on Windows](checks/chrome-results.json). Firefox timed out while opening its isolated profile. Edge closed during automated startup. Those two browsers have no scenario results for this build.
+The automated Firefox and Edge launches on this PC ended before feature assertions. The hosted Windows jobs were not assigned a runner. [Windows browser results](checks/firefox-edge-status.json)
 
 The production client bundled on Windows and reached its QR/phone sign-in screen. The bundle checker passed all 680 chunks. The 152 feature tests passed, including both daylight-saving transitions. The full TypeScript check now passes. The audio and widget test suites affected by the compatibility patch passed 47 tests. The live bot-photo suite requires an authenticated test account. [Build results](checks/build-results.json)
 
@@ -69,4 +72,4 @@ The file demo searches a bounded sample, including filenames without captions. T
 
 Web K is distributed under the [GNU GPL v3](LICENSE). Upstream notices are retained. The fixtures, rebuild script and modified source accompany this package.
 
-On Windows, the [test-runner patch](WebK-Windows-tests.patch) disables Solid development hot reload during Vitest. The full run reported 8,621 passing, 12 failing and 63 skipped tests. 0 test files failed before running assertions. The [repository-wide results](checks/windows-suite.json) list the remaining failures.
+The Windows suite reported 8,633 passed, 0 failed and 63 skipped. The 12 previously failing assertions passed. All 79 tests in their seven files passed separately using the normal test timeouts. These totals combine the full parallel run (8,584 passed) with a serial rerun of 3 files whose setup hit a 60-second timeout (49 passed, 0 failed, 0 skipped on retry). [Per-assertion results](checks/windows-suite.json)

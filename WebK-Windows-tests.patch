@@ -12,3 +12,190 @@ index 497c30e6ce90120a940b821996d05aaafa446f42..3c429f0f83c5d843672af959511c9a3f
      widgetSandboxPlugin(rootDir),
      handlebarsPlugin as any,
      compileHintsPlugin(),
+diff --git a/scripts/import-graph.mjs b/scripts/import-graph.mjs
+index 0d183a6f2814e653a24c0ee9a0bd80b860748bcf..0d0f471d7378f7ba520267f421a52a33e4c9aabb 100644
+--- a/scripts/import-graph.mjs
++++ b/scripts/import-graph.mjs
+@@ -148,9 +148,9 @@
+   for(const entry of fs.readdirSync(dir, {withFileTypes: true})) {
+     if(entry.isDirectory()) {
+       if(TEST_SKIP_DIRS.has(entry.name) || (dir === '.' && entry.name === 'e2e')) continue;
+-      listTests(path.join(dir, entry.name), out);
++      listTests(path.posix.join(dir, entry.name), out);
+     } else if(TEST_FILE.test(entry.name) && !/^(vite|vitest)\.config\./.test(entry.name)) {
+-      out.push(path.join(dir, entry.name));
++      out.push(path.posix.join(dir, entry.name));
+     }
+   }
+   return out.sort();
+@@ -185,7 +185,7 @@
+   const found = ['sw.ts'];
+   const walk = (dir) => {
+     for(const entry of fs.readdirSync(dir, {withFileTypes: true})) {
+-      const p = path.join(dir, entry.name);
++      const p = path.posix.join(dir, entry.name);
+       if(entry.isDirectory()) {
+         if(entry.name !== 'tests' && entry.name !== 'vendor') walk(p);
+       } else if(/\.worker\.[jt]s$/.test(entry.name)) {
+@@ -207,7 +207,7 @@
+ const EXTENSIONS = ['', '.ts', '.tsx', '.js', '.jsx', '.mjs', '/index.ts', '/index.tsx', '/index.js'];
+ function resolveSpecifier(from, specifier, known) {
+   let base;
+-  if(specifier.startsWith('.')) base = path.join(path.dirname(from), specifier);
++  if(specifier.startsWith('.')) base = path.posix.join(path.posix.dirname(from), specifier);
+   else if(specifier.startsWith('/')) base = specifier.slice(1);
+   else {
+     for(const [key, target] of Object.entries(TS_PATHS)) {
+diff --git a/src/tests/helpers/walkSources.ts b/src/tests/helpers/walkSources.ts
+index 4870a9d818d0a4f6769fa76c45dab6a72859b52a..b247138067ce58e6172ad2d326e6353bb49ff24a 100644
+--- a/src/tests/helpers/walkSources.ts
++++ b/src/tests/helpers/walkSources.ts
+@@ -1,10 +1,10 @@
+ import {readdirSync, statSync} from 'fs';
+-import {join} from 'path';
++import {posix} from 'path';
+ 
+ /** Every .ts and .tsx file under `dir`, but in the folders `skip` names */
+ export default function walkSources(dir: string, skip: string[] = []): string[] {
+   return readdirSync(dir).flatMap((name) => {
+-    const path = join(dir, name);
++    const path = posix.join(dir, name);
+     if(statSync(path).isDirectory()) return skip.includes(name) ? [] : walkSources(path, skip);
+     return /\.tsx?$/.test(name) ? [path] : [];
+   });
+diff --git a/src/tests/managersBeforeAwaitRule.test.ts b/src/tests/managersBeforeAwaitRule.test.ts
+index 26830548b71148f7f9a93a45148c248014241160..3b0f57d8f76e376e6a38b12c2c81d5bc7985d99b 100644
+--- a/src/tests/managersBeforeAwaitRule.test.ts
++++ b/src/tests/managersBeforeAwaitRule.test.ts
+@@ -3,7 +3,7 @@
+  * account session (bindManagersToSession) - after it, the tab's own managers would be those of whichever
+  * account it shows by then. Runs the rule through oxlint over code that marks every line it must report.
+  */
+-import {execFileSync} from 'node:child_process';
++import {spawnSync} from 'node:child_process';
+ import {mkdtempSync, rmSync, writeFileSync} from 'node:fs';
+ import {tmpdir} from 'node:os';
+ import path from 'node:path';
+@@ -23,12 +23,11 @@
+     rules: {'tweb/managers-before-await': options ? ['error', options] : 'error'}
+   }));
+ 
+-  let output: string;
+-  try {
+-    output = execFileSync(path.join(ROOT, 'node_modules/.bin/oxlint'), ['-c', config, '-f', 'unix', file], {encoding: 'utf8', stdio: 'pipe'});
+-  } catch(err) {
+-    output = (err as {stdout: string}).stdout;
+-  }
++  const cli = path.join(ROOT, 'node_modules/oxlint/bin/oxlint');
++  const result = spawnSync(process.execPath, [cli, '-c', config, '-f', 'unix', file], {encoding: 'utf8'});
++  if(result.error) throw result.error;
++  if(result.status !== 0 && result.status !== 1) throw new Error(result.stderr || result.stdout);
++  const output = result.stdout;
+ 
+   return [...output.matchAll(/fixture\.tsx:(\d+):\d+:.*managers-before-await/g)].map((match) => +match[1]);
+ }
+diff --git a/src/tests/rowTsxSafeMigrations.test.ts b/src/tests/rowTsxSafeMigrations.test.ts
+index 431cb141a1bf56aa411fb6fb78c70fc43d3fd2a3..d57b61f94c2b4f4abee4ad1ee1a0fc6797d5d358 100644
+--- a/src/tests/rowTsxSafeMigrations.test.ts
++++ b/src/tests/rowTsxSafeMigrations.test.ts
+@@ -1,6 +1,7 @@
+ import {existsSync, readdirSync, readFileSync} from 'node:fs';
+-import {relative, resolve} from 'node:path';
++import {relative, resolve, sep} from 'node:path';
+ import {parseSync} from '@babel/core';
++import {parseAst} from 'vite';
+ import {describe, expect, it} from 'vitest';
+ 
+ const rowControllerFiles = [
+@@ -20,11 +21,8 @@
+ 
+ const importsRowController = (file: string) => {
+   const source = readFileSync(file, 'utf8');
+-  const ast = parseSync(source, {
+-    filename: file,
+-    parserOpts: {plugins: file.endsWith('.tsx') ? ['typescript', 'jsx'] : ['typescript']}
+-  });
+-  return ast.program.body.some((statement) => (
++  const ast = parseAst(source, {lang: file.endsWith('.tsx') ? 'tsx' : 'ts'});
++  return ast.body.some((statement) => (
+     statement.type === 'ImportDeclaration' &&
+     statement.source.value === '@components/rowTsxController'
+   ));
+@@ -60,7 +58,7 @@
+     const actual = collectSourceFiles(resolve(root, 'src'))
+     .filter((file) => file !== resolve(root, 'src/components/rowTsxController.tsx'))
+     .filter(importsRowController)
+-    .map((file) => relative(root, file))
++    .map((file) => relative(root, file).split(sep).join('/'))
+     .sort();
+ 
+     expect(actual).toEqual(rowControllerFiles);
+diff --git a/src/tests/walletTransferMessages.test.ts b/src/tests/walletTransferMessages.test.ts
+index 855954649718882f084e88ea5a8534fd4a2d425b..19738dbec06cedc9a3d9269352a028a57d4cf798 100644
+--- a/src/tests/walletTransferMessages.test.ts
++++ b/src/tests/walletTransferMessages.test.ts
+@@ -5,7 +5,8 @@
+  * notification, a reaction, and the fiat its service line is worth in.
+  */
+ 
+-import {beforeAll, describe, expect, it} from 'vitest';
++import {beforeAll, describe, expect, it, vi} from 'vitest';
++import commonStateStorage from '@lib/commonStateStorage';
+ import type {MessageAction} from '@layer';
+ import I18n from '@lib/langPack';
+ import lang from '@/lang';
+@@ -241,9 +242,15 @@
+ });
+ 
+ describe('transfer words outside the card', () => {
+-  beforeAll(() => {
+-    // * the app's own English strings, as the client applies a language pack
+-    I18n.applyLangPack({_: 'langPackDifference', from_version: 0, version: 0, lang_code: undefined, strings: I18n.formatLocalStrings(lang)} as any);
++  beforeAll(async() => {
++    const cachedPack = vi.spyOn(commonStateStorage, 'get').mockResolvedValueOnce({
++      _: 'langPackDifference', from_version: 0, version: 1, lang_code: 'en', strings: I18n.formatLocalStrings(lang)
++    });
++    try {
++      await I18n.getCacheLangPackAndApply();
++    } finally {
++      cachedPack.mockRestore();
++    }
+   });
+ 
+   it('writes an amount with at most three decimals, cut, its unit agreeing with what is written', () => {
+diff --git a/src/tests/widgetSandboxPlugin.test.ts b/src/tests/widgetSandboxPlugin.test.ts
+index 816a943fdcff12bfefc6a876f6d2014ba04cf952..ca89ac994df2f895ffef30b8c81ad749f2be4913 100644
+--- a/src/tests/widgetSandboxPlugin.test.ts
++++ b/src/tests/widgetSandboxPlugin.test.ts
+@@ -2,8 +2,8 @@
+ import {mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync} from 'fs';
+ import {createRequire} from 'module';
+ import {tmpdir} from 'os';
+-import {join, resolve} from 'path';
+-import {build} from 'vite';
++import {dirname, join, resolve} from 'path';
++import {build, normalizePath} from 'vite';
+ import {describe, expect, it} from 'vitest';
+ 
+ // scripts/widget-sandbox-plugin.mjs: what the dev server, the build and the tests resolve the vendored QuickJS build to
+@@ -11,7 +11,7 @@
+ const {default: widgetSandboxPlugin, widgetSandboxQuickjsPlugin} = require('../../scripts/widget-sandbox-plugin.mjs');
+ 
+ const root = resolve(__dirname, '../..');
+-const HERE = root + '/src/vendor/widget-sandbox-quickjs/dist/emscripten-module.wasm';
++const HERE = normalizePath(join(root, 'src/vendor/widget-sandbox-quickjs/dist/emscripten-module.wasm'));
+ // where node_modules takes it from in a worktree whose node_modules is the main checkout's (a symlink)
+ const ELSEWHERE = '/home/someone/tweb/src/vendor/widget-sandbox-quickjs/dist/emscripten-module.wasm';
+ 
+@@ -53,7 +53,10 @@
+   };
+ 
+   const buildWorktree = async(workerPlugins: boolean) => {
+-    const dir = mkdtempSync(join(tmpdir(), 'widget-sandbox-quickjs-'));
++    // A worker URL loses the part after '#'. Keep the fixture outside the real checkout
++    // so the resolver cannot fall back to its installed QuickJS package.
++    const scratch = /[#?]/.test(tmpdir()) ? dirname(root) : tmpdir();
++    const dir = mkdtempSync(join(scratch, 'widget-sandbox-quickjs-'));
+     try {
+       const other = quickjs(join(dir, 'other'), 'the other checkout');
+       const worktree = join(dir, 'worktree');

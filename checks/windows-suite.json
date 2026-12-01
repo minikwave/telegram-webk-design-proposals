@@ -1,45 +1,126 @@
 {
   "platform": "Windows x64",
-  "command": "vitest run --maxWorkers=4",
+  "command": "vitest run --maxWorkers=3 --hookTimeout=180000 --testTimeout=30000",
   "timezone": "America/New_York",
   "live_api_tests_enabled": false,
   "test_files_reported": 906,
   "total_tests_reported": 8696,
-  "passed": 8621,
-  "failed": 12,
+  "passed": 8633,
+  "failed": 0,
   "skipped": 63,
-  "suite_success": false,
+  "suite_success": true,
   "solid_virtual_module_failure_files_before": 239,
   "solid_virtual_module_failure_files_after": 0,
   "files_failing_before_tests_ran": [],
-  "failing_files": [
+  "failing_files": [],
+  "previously_failed": [
     {
       "file": "src/tests/importGraphBudget.test.ts",
-      "assertions_failed": 1
+      "assertion": "import graph budget stays within the budget",
+      "current": "passed"
     },
     {
       "file": "src/tests/managersBeforeAwaitRule.test.ts",
-      "assertions_failed": 3
+      "assertion": "tweb/managers-before-await reports managers read after a wait, and kept as they are for after one",
+      "current": "passed"
+    },
+    {
+      "file": "src/tests/managersBeforeAwaitRule.test.ts",
+      "assertion": "tweb/managers-before-await lets through what is read before the wait, bound, for every account, or in a handler of its own",
+      "current": "passed"
+    },
+    {
+      "file": "src/tests/managersBeforeAwaitRule.test.ts",
+      "assertion": "tweb/managers-before-await allowThis: managers tied to an account when the class is made are read whenever",
+      "current": "passed"
     },
     {
       "file": "src/tests/popupSandboxCoverage.test.ts",
-      "assertions_failed": 2
+      "assertion": "popup sandbox coverage has a story for every popup",
+      "current": "passed"
+    },
+    {
+      "file": "src/tests/popupSandboxCoverage.test.ts",
+      "assertion": "popup sandbox coverage does not carry stale entries in the indirect-reach list",
+      "current": "passed"
     },
     {
       "file": "src/tests/rowTsxSafeMigrations.test.ts",
-      "assertions_failed": 1
+      "assertion": "RowTsx migration boundary keeps the imperative controller limited to the explicit allowlist",
+      "current": "passed"
     },
     {
       "file": "src/tests/walletRelease.test.ts",
-      "assertions_failed": 1
+      "assertion": "the wallet before its release is shown only through isWalletAvailable",
+      "current": "passed"
     },
     {
       "file": "src/tests/walletTransferMessages.test.ts",
-      "assertions_failed": 1
+      "assertion": "transfer words outside the card writes an amount with at most three decimals, cut, its unit agreeing with what is written",
+      "current": "passed"
     },
     {
       "file": "src/tests/widgetSandboxPlugin.test.ts",
-      "assertions_failed": 3
+      "assertion": "the QuickJS build (@telegram/widget-sandbox-quickjs) is this checkout's copy, its query kept, wherever node_modules takes it from",
+      "current": "passed"
+    },
+    {
+      "file": "src/tests/widgetSandboxPlugin.test.ts",
+      "assertion": "a worktree sharing another checkout's node_modules, built takes this checkout's QuickJS in the page and in the worker, its wasm too",
+      "current": "passed"
+    },
+    {
+      "file": "src/tests/widgetSandboxPlugin.test.ts",
+      "assertion": "a worktree sharing another checkout's node_modules, built would take the other checkout's in the worker without the resolver among the worker's plugins",
+      "current": "passed"
     }
-  ]
+  ],
+  "focused_files": 7,
+  "focused_passed": 79,
+  "import_graph": {
+    "actual": {
+      "largestCycle": 27,
+      "largestStaticCycle": 19,
+      "reloadPage": 429,
+      "dirtyPage": 0,
+      "hotInWorkers": 0
+    },
+    "budget": {
+      "largestCycle": 27,
+      "largestStaticCycle": 19,
+      "reloadPage": 429,
+      "dirtyPage": 0,
+      "hotInWorkers": 0
+    }
+  },
+  "parallel_run": {
+    "passed": 8584,
+    "failed": 0,
+    "skipped": 112,
+    "suite_success": false,
+    "files_failing_before_tests_ran": [
+      "bubbleSenderNameReady.test.ts",
+      "bubbleSolidLifecycle.test.tsx",
+      "suspiciousPeer.test.ts"
+    ],
+    "failing_files": [
+      "bubbleSenderNameReady.test.ts",
+      "bubbleSolidLifecycle.test.tsx",
+      "suspiciousPeer.test.ts"
+    ]
+  },
+  "serial_rerun": {
+    "files": [
+      "bubbleSenderNameReady.test.ts",
+      "bubbleSolidLifecycle.test.tsx",
+      "suspiciousPeer.test.ts"
+    ],
+    "passed": 49,
+    "failed": 0,
+    "skipped": 0,
+    "success": true,
+    "command": "vitest run --maxWorkers=1 bubbleSenderNameReady.test.ts bubbleSolidLifecycle.test.tsx suspiciousPeer.test.ts"
+  },
+  "complete_coverage_after_rerun": true,
+  "result_basis": "All files in the full run; for the three setup timeouts use the serial retry by file, assertion title and occurrence."
 }

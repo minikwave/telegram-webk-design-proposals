@@ -1,11 +1,6 @@
 name: Windows browser review
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - 'demo/*.html'
-      - 'checks/review_cases.py'
-      - '.github/workflows/windows-browser-review.yml'
 permissions:
   contents: read
 jobs:

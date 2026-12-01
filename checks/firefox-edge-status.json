@@ -1,0 +1,17 @@
+{
+  "firefox": {
+    "passed": false,
+    "verified": false,
+    "status": "Local automation stopped before feature assertions. No completed screen test result."
+  },
+  "msedge": {
+    "passed": false,
+    "verified": false,
+    "status": "Local automation stopped before feature assertions. No completed screen test result."
+  },
+  "hosted_attempt": {
+    "run": "https://github.com/minikwave/telegram-webk-design-proposals/actions/runs/46460957160",
+    "runner_assigned": false,
+    "steps_executed": 0
+  }
+}

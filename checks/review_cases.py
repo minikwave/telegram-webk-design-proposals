@@ -81,6 +81,7 @@ if __name__=='__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--browser', choices=('chromium', 'chrome', 'msedge', 'firefox'), default='chromium')
     parser.add_argument('--evidence',type=Path)
+    parser.add_argument('--results',type=Path)
     args=parser.parse_args()
     engine=args.browser
     with sync_playwright() as pw:
@@ -93,5 +94,5 @@ if __name__=='__main__':
         results=[cases(browser,*case,args.evidence) for case in [(False,480,'light'),(True,320,'dark'),(False,1280,'dark')]]
         browser.close()
     filename = 'regression-results.json' if engine == 'chromium' else engine+'-results.json'
-    (ROOT/'checks'/filename).write_text(json.dumps(results,indent=2)+'\n',encoding='utf-8')
+    (args.results or ROOT/'checks'/filename).write_text(json.dumps(results,indent=2)+'\n',encoding='utf-8')
     print(engine,len(results),'configurations passed')
