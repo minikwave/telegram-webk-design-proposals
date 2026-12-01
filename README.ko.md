@@ -19,3 +19,5 @@ ZIP을 풀고 `index_ko.html`을 여세요. 각 기능에서 **직접 체험**�
 [Windows 설치형 부록](desktop/README.md)에서 별도로 빌드한 Qt판의 소스 패치, 세 가지 수정 화면과 검수 기록을 볼 수 있습니다.
 
 Windows 전체 테스트 8,696개 중 8,633개 통과, 0개 실패, 63개 건너뜀. 이전에 실패한 12개는 모두 통과했고, 해당 파일 7개의 테스트 79개도 기본 제한 시간으로 통과했습니다. 이 집계에는 병렬 실행에서 60초 준비 제한에 걸린 파일 3개를 워커 1개로 재실행한 결과(통과 49, 실패 0, 미실행 0)가 포함됩니다. 첫 병렬 실행 자체의 통과 수는 8,584개입니다. [원인과 수정 내역](checks/WINDOWS_12_FIXES_KO.md) · [브라우저 검수 상태](checks/firefox-edge-status.json)
+
+이 PC의 Windows용 Edge 158과 Linux 환경의 Firefox 160에서 영문 세 기능을 검증하고 500 × 874 화면을 촬영했습니다. Windows용 Firefox 정식판과 ESR은 보호 프로세스 준비 단계에서 종료됐습니다. [화면과 실행 기록](checks/firefox-screens/index_ko.html)

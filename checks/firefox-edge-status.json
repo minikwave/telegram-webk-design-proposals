@@ -13,7 +13,30 @@
       "signed_by": "Mozilla Corporation",
       "system_install_performed": false
     },
-    "platform": "Windows x64, native Firefox in this automation session"
+    "platform": "Windows x64, native Firefox in this automation session",
+    "minimal_page_control": {
+      "environment": "Windows Codex automation process: AppContainer token and job membership",
+      "page": "Static local HTML, fresh profile for each browser, no Telegram code",
+      "release_x64": {
+        "version": "161.0",
+        "build_id": "20261118180411",
+        "exit": 1,
+        "prefs_created": true,
+        "png_created": false,
+        "exception": "0xC0000005",
+        "fault_symbol": "sandbox::BrokerServicesBase::SpawnTarget"
+      },
+      "esr_x86": {
+        "version": "153.8.0",
+        "build_id": "20261117185949",
+        "exit": 1,
+        "prefs_created": true,
+        "png_created": false,
+        "exception": "0xC0000005",
+        "fault_symbol": "sandbox::AlternateDesktop::UpdateDesktopIntegrity"
+      },
+      "interpretation": "Both crashes occurred during protected process/desktop setup. The traces do not identify which OS operation failed or establish the behavior of an ordinary desktop session."
+    }
   },
   "msedge": {
     "passed": true,
@@ -31,7 +54,23 @@
       "edge-screens/follow.json",
       "edge-screens/bot.json"
     ],
-    "status": "File lookup and return focus, task completion/reopen and original focus, and stale-disconnect prevention with permission differences all passed."
+    "status": "File lookup and return focus, task completion/reopen and original focus, and stale-disconnect prevention with permission differences all passed.",
+    "narrow_screenshots": {
+      "language": "Three product documents set to en; English controls verified",
+      "pixels_per_screen": [
+        500,
+        874
+      ],
+      "receipt": "edge-screens/en-product.json",
+      "sheet": "edge-screens/en-sheet.png",
+      "index": "edge-screens/en-captures.json",
+      "files": [
+        "edge-screens/en-topics.png",
+        "edge-screens/en-follow.png",
+        "edge-screens/en-bot.png"
+      ],
+      "capture_method": "Native headless screenshot after the English interaction receipt; three lossless crops of equally sized product frames."
+    }
   },
   "local_file_probe": {
     "firefox": {
@@ -49,7 +88,8 @@
   "hosted_attempt": {
     "run": "https://github.com/minikwave/telegram-webk-design-proposals/actions/runs/46460957160",
     "runner_assigned": false,
-    "steps_executed": 0
+    "steps_executed": 0,
+    "annotation": "Windows jobs did not start; GitHub Actions reported an account billing lock."
   },
   "firefox_linux": {
     "passed": true,
@@ -81,14 +121,20 @@
       "firefox-screens/ko-bot.png"
     ],
     "narrow_screenshots": {
-      "revision": "Earlier checker, identical feature fixture SHA-256 values",
-      "receipt": "firefox-screens/en-baseline.json",
-      "files": [
-        "firefox-screens/en-baseline-topics.png",
-        "firefox-screens/en-baseline-follow.png",
-        "firefox-screens/en-baseline-bot.png"
+      "language": "Three product documents set to en; English controls verified",
+      "pixels_per_screen": [
+        500,
+        874
       ],
-      "capture_note": "The final English interaction receipt passed. Its separate capture check stopped after native navigation scrolled the heading out of view; a new WebDriver session timed out during startup."
+      "receipt": "firefox-screens/en-product.json",
+      "sheet": "firefox-screens/en-sheet.png",
+      "index": "firefox-screens/en-captures.json",
+      "files": [
+        "firefox-screens/en-topics.png",
+        "firefox-screens/en-follow.png",
+        "firefox-screens/en-bot.png"
+      ],
+      "capture_method": "Native headless screenshot after the English interaction receipt; three lossless crops of equally sized product frames."
     }
   }
 }

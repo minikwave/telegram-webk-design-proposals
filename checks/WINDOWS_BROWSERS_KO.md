@@ -29,3 +29,11 @@ Firefox의 두 브라우저 언어 설정에서 촬영한 화면과 실행 기�
 실패하면 `last_step`을 확인하세요. `browser launch`는 브라우저 시작, `browser context`는 검사 탭 준비 단계입니다. 기능 이름이 있으면 해당 언어·너비·테마에서 마지막으로 열린 기능을 가리킵니다.
 
 공개 GitHub 검토본에는 검사 스크립트가 있습니다. Python용 Playwright 1.65.2와 해당 Firefox 런타임을 별도로 준비한 환경에서는 README의 브라우저별 명령을 사용할 수 있습니다. [Playwright 브라우저 안내](https://playwright.dev/python/docs/browsers)
+
+## 500 × 874 영문 화면과 Windows Firefox 시작 진단
+
+Firefox 160을 이 PC의 Alpine Linux 환경에서 실행해 영문 PDF 검색 복귀, 작업 완료 상태 유지와 다시 열기, 봇 권한 변경에 따른 해제 중단을 검증했습니다. Windows용 Edge 158에서도 세 동작을 검증했습니다. 봇이 그대로인 대조 사례에서 해제 요청은 1회, 권한이 바뀐 경우는 0회였습니다. [영문 화면과 동작 기록](firefox-screens/index_ko.html)
+
+Windows의 자동 실행 환경에서 Mozilla 정식판 161.0(64비트)과 ESR 153.8.0(32비트)을 각각 새 프로필로 열었습니다. 한 줄짜리 로컬 HTML에서도 두 브라우저 모두 설정 파일을 만든 뒤 종료 코드 1로 끝났습니다. 두 크래시 덤프의 예외 코드는 0xC0000005였습니다. 정식판은 보호된 자식 프로세스를 시작하는 SpawnTarget에서, ESR은 대체 데스크톱의 무결성 수준을 처리하는 UpdateDesktopIntegrity에서 멈췄습니다. 실행 프로세스의 AppContainer 토큰과 Windows 작업 개체 소속을 확인했습니다. 일반 사용자 바탕화면에서의 재현 여부와 실패를 일으킨 정확한 Windows 호출은 미확인입니다. [진단 기록](firefox-edge-status.json)
+
+일반 Windows 데스크톱에서 1번 ZIP을 푼 후 `WebK/checks/RUN_FIREFOX_SCREENS.cmd`를 실행하면 임시 프로필로 같은 영문 검사를 수행합니다. Python 3.10 이상이 필요합니다. 설치된 Firefox를 먼저 찾고, 없으면 1번 ZIP에 들어 있는 브라우저를 엽니다. 결과는 `Browser-Results/Firefox-Screens-…`의 `interaction.json`과 `english-sheet.png`에 남습니다. 시작 실패는 `failure.json`과 `launch.log`에서 확인할 수 있습니다.

@@ -1,0 +1,63 @@
+{
+  "ua": "Mozilla/5.0 (X11; Linux x86_64; rv:160.0) Gecko/20100101 Firefox/160.0",
+  "platform": "Linux x86_64",
+  "language": "en-US",
+  "viewport": [
+    500,
+    2622
+  ],
+  "dpr": 1,
+  "features": {
+    "topics": {
+      "query": "weekend-route",
+      "message": "74",
+      "focus_restored": true,
+      "pdf_sha256": "7711b6c2ae119f96d36f17c4618829b7c164aefc39f4cc7017a52d0e17f3d388",
+      "language": "en",
+      "rect": [
+        0,
+        0,
+        500,
+        873.9833374023438
+      ],
+      "fixture_sha256": "fe85943057325467f126f46f3e0c7b6549242938901f8bd273e62b4e57c112ea"
+    },
+    "follow": {
+      "title": "Confirm North Gate",
+      "completion_survived_reload": true,
+      "reopened": true,
+      "original_focused": true,
+      "language": "en",
+      "rect": [
+        0,
+        873.9833374023438,
+        500,
+        1747.9666748046875
+      ],
+      "fixture_sha256": "7932b6c5198085b5d59bde2056686fe3af513352f5fe386cc84e0fbfbdbcf8cd"
+    },
+    "bot": {
+      "stale_writes": 0,
+      "ordinary_writes": 1,
+      "added": "Transfer Stars",
+      "removed": "Reply to Messages",
+      "language": "en",
+      "rect": [
+        0,
+        1747.9666748046875,
+        500,
+        2621.9500122070312
+      ],
+      "fixture_sha256": "48ee64506e86ee92c2829c85fbacadf38900a5e64e7f80f8a2fb3722c7c9452f"
+    }
+  },
+  "started": "2026-12-01T03:35:18.849Z",
+  "passed": true,
+  "finished": "2026-12-01T03:35:34.573Z",
+  "sheet_sha256": "3a285c095736ffdf381b7beccac11535cde081f171d65e00f55de1f456723281",
+  "sheet_pixels": [
+    500,
+    2622
+  ],
+  "harness_sha256": "b4e71082011d337f1ade27e4f828f405278d6ddb3fb755c5e1821b22578b268b"
+}

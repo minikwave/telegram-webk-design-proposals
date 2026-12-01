@@ -1,0 +1,87 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Web K product capture</title>
+<style>*{box-sizing:border-box}html,body{margin:0;overflow:hidden}iframe{border:0;display:block;width:100vw;height:33.333333vh}</style>
+<body><iframe id="topics" title="Personal topic view"></iframe><iframe id="follow" title="Message follow-ups"></iframe><iframe id="bot" title="Business bot access"></iframe>
+<img src="hold" alt="" hidden><script>
+const features={};
+let step='Loading final demos';
+const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+function assert(value,message){if(!value)throw Error(message);return value}
+async function until(read,label){
+  step=label;const started=performance.now();
+  for(;;){const v=read();if(v)return v;if(performance.now()-started>30000)throw Error(label);await pause(50)}
+}
+async function load(id,query=''){
+  const f=document.getElementById(id),old=f.contentDocument;
+  f.src='demo/'+id+'.html?lang=en'+query;
+  await until(()=>f.contentDocument!==old&&f.contentDocument?.readyState==='complete'&&f.contentDocument.documentElement.lang==='en'&&f.contentWindow.location.pathname.endsWith('/'+id+'.html'),'Load English '+id);
+  const doc=()=>f.contentDocument;
+  const q=s=>doc().querySelector(s);
+  const visible=e=>e&&!e.disabled&&e.getClientRects().length&&e;
+  const click=async get=>{const el=await until(get,'Find control in '+id);el.focus();el.click();await pause(20)};
+  const sel=s=>click(()=>visible(q(s)));
+  const press=(name,scope=doc)=>click(()=>[...(scope()?.querySelectorAll('button')||[])].find(e=>visible(e)&&e.textContent.trim()===name));
+  function fill(el,value){el.focus();el.value=value;el.dispatchEvent(new f.contentWindow.Event('input',{bubbles:true}))}
+  return {f,doc,q,sel,press,fill};
+}
+async function topics(){
+  const {doc,q,sel,fill}=await load('topics','&sample=document');
+  await sel('.topic-lens-launch');await sel('.topic-lens-primary');
+  fill(await until(()=>q('input[type=search]'),'File search field'),'weekend-route');
+  const row=await until(()=>{const rows=doc().querySelectorAll('.topic-lens-result');return rows.length===1&&rows[0].textContent.includes('weekend-route-map.pdf')&&rows[0]},'One matching PDF');
+  const mid=assert(row.dataset.topicMid,'Missing message id');row.click();
+  const a=await until(()=>q('#map-download')?.getClientRects().length&&q('#map-download'),'Open original PDF');
+  assert(a.download==='weekend-route-map.pdf'&&a.href.startsWith('data:application/pdf;base64,'),'PDF link');
+  const data=Uint8Array.from(atob(a.href.split(',')[1]),c=>c.charCodeAt(0));
+  const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',data)),n=>n.toString(16).padStart(2,'0')).join('');
+  await sel('#dismiss-origin');await sel('.topic-lens-launch');await sel('.topic-lens-resume');
+  await until(()=>doc().activeElement?.dataset.topicMid===mid,'Focus restored to original result');
+  assert(q('input[type=search]').value==='weekend-route','Search lost');
+  return {query:'weekend-route',message:mid,focus_restored:true,pdf_sha256:digest};
+}
+async function follow(){
+  let {q,doc,sel,press,fill}=await load('follow');
+  const title='Confirm North Gate';
+  await sel('#msg-actions');await press('Add follow-up');
+  fill(await until(()=>q('.sourcebound-body input:not([type=date])'),'Follow-up title field'),title);await press('Save follow-up');
+  const card=()=>[...doc().querySelectorAll('.sourcebound-item')].find(e=>e.querySelector('.sourcebound-task-title')?.textContent===title);
+  await press('Mark done',card);await until(()=>card()?.dataset.status==='done','Task completed');
+  ({q,doc,sel,press,fill}=await load('follow','&visit=2'));
+  await sel('#chat-actions');await press('Follow-ups in this chat');
+  await until(()=>card()?.dataset.status==='done','Completed task survived reload');
+  await press('Reopen',card);await until(()=>card()?.dataset.status==='open','Task reopened');
+  await press('Open original',card);await until(()=>doc().activeElement===q('#source'),'Original message focused');
+  await sel('#chat-actions');await press('Follow-ups in this chat');
+  await until(()=>card()?.dataset.status==='open','Show reopened task');
+  return {title,completion_survived_reload:true,reopened:true,original_focused:true};
+}
+async function bot(){
+  let {f,q,sel,press}=await load('bot');
+  await sel('summary');const mode=q('#mode');mode.value='ordinary';mode.dispatchEvent(new f.contentWindow.Event('change',{bubbles:true}));
+  await sel('#open');await press('Disconnect Telegram bot');await press('Confirm disconnect');
+  await until(()=>q('.authority-lens-status')?.textContent.includes('disconnected and verified'),'Ordinary disconnect verified');
+  assert(f.contentWindow.audit.counts.writes===1&&!f.contentWindow.audit.connected(),'Ordinary write mismatch');
+  ({f,q,sel,press}=await load('bot','&visit=2'));
+  await sel('#open');await press('Disconnect Telegram bot');await press('Confirm disconnect');
+  await until(()=>q('.authority-lens-notice-title')?.textContent.trim()==='Disconnect stopped','Stale disconnect stopped');
+  assert(f.contentWindow.audit.counts.writes===0&&f.contentWindow.audit.connected(),'Stale write mismatch');
+  await press('Refresh');
+  await until(()=>q('.authority-lens-removed')?.textContent.includes('Reply to Messages'),'Removed permission');
+  assert(q('.authority-lens-added')?.parentElement.textContent.includes('Transfer Stars'),'Added permission');
+  return {stale_writes:0,ordinary_writes:1,added:'Transfer Stars',removed:'Reply to Messages'};
+}
+(async()=>{
+  const report={ua:navigator.userAgent,platform:navigator.platform,language:navigator.language,viewport:[innerWidth,innerHeight],dpr:devicePixelRatio,features,started:new Date().toISOString()};
+  try{
+    for(const [id,run] of Object.entries({topics,follow,bot})){
+      const evidence=await run(),frame=document.getElementById(id),r=frame.getBoundingClientRect();
+      const d=frame.contentDocument;
+      assert(d.documentElement.scrollWidth<=frame.contentWindow.innerWidth+1,'Horizontal overflow: '+id);
+      assert(d.documentElement.lang==='en','Wrong product language');
+      features[id]={...evidence,language:d.documentElement.lang,rect:[r.left,r.top,r.right,r.bottom]};
+    }
+    await pause(300);report.passed=true;
+  }catch(error){report.passed=false;report.step=step;report.error=String(error)}
+  report.finished=new Date().toISOString();
+  await fetch('result',{method:'POST',body:JSON.stringify(report)});
+})()
+</script></body></html>

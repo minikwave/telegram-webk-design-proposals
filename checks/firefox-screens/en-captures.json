@@ -1,0 +1,38 @@
+{
+  "sheet": "en-sheet.png",
+  "receipt": "en-product.json",
+  "width": 500,
+  "height": 874,
+  "captures": {
+    "topics": {
+      "file": "en-topics.png",
+      "bounds_px": [
+        0,
+        0,
+        500,
+        874
+      ],
+      "sha256": "1e0ac899436ea0b3207084a8ccf64846839fc8d6621785ce8c41da843173192e"
+    },
+    "follow": {
+      "file": "en-follow.png",
+      "bounds_px": [
+        0,
+        874,
+        500,
+        1748
+      ],
+      "sha256": "a3348605aeabda863c19b7e87261ab3ddc70111b8e2d60c0f8153f995c921f36"
+    },
+    "bot": {
+      "file": "en-bot.png",
+      "bounds_px": [
+        0,
+        1748,
+        500,
+        2622
+      ],
+      "sha256": "e9ed53e993652f37f3f2fe25f05ad38c7f316bc6fbae666423f50c1c224cdd15"
+    }
+  }
+}
