@@ -1,0 +1,96 @@
+diff --git a/src/components/popups/payment.tsx b/src/components/popups/payment.tsx
+index 2d934ad..be94b0d 100644
+--- a/src/components/popups/payment.tsx
++++ b/src/components/popups/payment.tsx
+@@ -983,10 +983,17 @@ export default function showPaymentPopup(options: PopupPaymentOptions): PopupPay
+ }
+ 
+ export async function createPaymentPopup(options: PopupPaymentOptions): Promise<PopupPaymentHandle> {
++  const viewer = rootScope.myId;
++  const managers = bindManagersToSession(rootScope.managers);
++  let sourceInvoice: Message.message;
+   let promise: Promise<PaymentsPaymentForm | PaymentsPaymentReceipt>;
+   if(!options.paymentForm && !options.transaction && !options.noPaymentForm) {
+-    if(options.isReceipt) promise = rootScope.managers.appPaymentsManager.getPaymentReceipt(options.message.peerId, (options.message.media as MessageMedia.messageMediaInvoice).receipt_msg_id || (options.inputInvoice as InputInvoice.inputInvoiceMessage).msg_id);
+-    else promise = rootScope.managers.appPaymentsManager.getPaymentForm(options.inputInvoice);
++    if(options.isReceipt) {
++      sourceInvoice = options.message;
++      promise = managers.appPaymentsManager.getPaymentReceipt(options.message.peerId, (options.message.media as MessageMedia.messageMediaInvoice).receipt_msg_id || (options.inputInvoice as InputInvoice.inputInvoiceMessage).msg_id);
++    } else {
++      promise = managers.appPaymentsManager.getPaymentForm(options.inputInvoice);
++    }
+   } else {
+     promise = Promise.resolve(options.paymentForm);
+   }
+@@ -1000,7 +1007,7 @@ export async function createPaymentPopup(options: PopupPaymentOptions): Promise<
+     paymentForm._ === 'payments.paymentFormStarGift';
+ 
+   if(isStars) {
+-    return showStarsPayPopup({...options, paymentForm}) as PopupPaymentHandle;
++    return showStarsPayPopup({...options, paymentForm}, viewer === rootScope.myId ? sourceInvoice : undefined) as PopupPaymentHandle;
+   }
+ 
+   return showPaymentPopup({...options, paymentForm});
+diff --git a/src/components/popups/receiptSource.ts b/src/components/popups/receiptSource.ts
+new file mode 100644
+index 0000000..9339c87
+--- /dev/null
++++ b/src/components/popups/receiptSource.ts
+@@ -0,0 +1,12 @@
++/** Local message ID for the merchant's original invoice in a verified Stars receipt flow. */
++export function getReceiptSourceMid(
++  message: {peerId:number; mid:number; fwd_from?:unknown; media?:{_:string; currency?:string; receipt_msg_id?:number}} | undefined,
++  botPeerId:number,
++  currency:string
++): number | undefined {
++  if(!message || currency !== 'XTR' || message.peerId !== botPeerId || message.fwd_from ||
++    message.media?._ !== 'messageMediaInvoice' || message.media.currency !== currency ||
++    typeof message.media.receipt_msg_id !== 'number' || !Number.isSafeInteger(message.media.receipt_msg_id) || message.media.receipt_msg_id <= 0 ||
++    !Number.isSafeInteger(message.mid) || message.mid <= 0) return;
++  return message.mid;
++}
+diff --git a/src/components/popups/starsPay.tsx b/src/components/popups/starsPay.tsx
+index eac9a2d..359b984 100644
+--- a/src/components/popups/starsPay.tsx
++++ b/src/components/popups/starsPay.tsx
+@@ -45,6 +45,8 @@ import {hotReloadGuard} from '@lib/solidjs/hotReloadGuardProvider';
+ import type AppMediaViewer from '@components/mediaViewer';
+ import {bindManagersToSession} from '@lib/accounts/bindManagersToAccount';
+ 
++import {getReceiptSourceMid} from './receiptSource';
++
+ const TEST_FIRST_TIME = DEBUG && false;
+ 
+ export type StarsPayOptions = PopupPaymentOptions;
+@@ -59,7 +61,8 @@ export type StarsPayHandle = EventListenerBase<{
+   finish: (result: PopupPaymentResult) => void
+ }>;
+ 
+-export default function showStarsPayPopup(options: StarsPayOptions): StarsPayHandle {
++export default function showStarsPayPopup(options: StarsPayOptions, sourceInvoice?: Message.message): StarsPayHandle {
++  const viewer = rootScope.myId;
+   const emitter: StarsPayHandle = new EventListenerBase();
+   // * the account the payment is asked on: a step after a switch (a retry, a form fetched again) does not go
+   const managers = bindManagersToSession(rootScope.managers);
+@@ -644,11 +647,21 @@ export default function showStarsPayPopup(options: StarsPayOptions): StarsPayHan
+             ['StarsTransactionDate', formatFullSentTime((form as PaymentsPaymentReceipt.paymentsPaymentReceiptStars).date, undefined, true)]
+           ];
+         } else if(isReceipt) {
++          const sourceMid = sourceInvoice && paymentForm?._ === 'payments.paymentReceiptStars' &&
++            getReceiptSourceMid(sourceInvoice, peerId, paymentForm.invoice.currency);
++          const sourceAnchor = sourceMid && anchorCallback((e) => {
++            if(viewer !== rootScope.myId) return;
++            hidePopupsWithCallback(() => {
++              if(viewer === rootScope.myId) hotReloadGuard.appImManager.setInnerPeer({peerId, lastMsgId: sourceMid});
++            }, e);
++          });
++          if(sourceAnchor) sourceAnchor.append(i18n('ShowMessage'));
+           tableContent = [
+             peerId ? [
+               transaction?.subscription_period ? 'Stars.Subscription' : 'BoostingTo',
+               tablePeer
+             ] : ['Stars.Via', _title],
++            sourceAnchor && ['Message', sourceAnchor],
+             ['StarsTransactionID', transactionIdSpan],
+             ['StarsTransactionDate', formatFullSentTime((form as PaymentsPaymentReceipt.paymentsPaymentReceiptStars).date, undefined, true)]
+           ];
