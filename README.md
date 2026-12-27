@@ -45,6 +45,14 @@ The reviewed toolchain used Node 24 and pnpm 11.16.0 on Windows. The three entry
 
 ## Reproduce the interaction checks
 
+Run the offline packager checks before rebuilding the demos. These tests need only Python and use synthetic local build files.
+
+```sh
+python -m unittest discover -s checks -p test_make_offline.py -v
+```
+
+The checks cover UTF-8 HTML, scripts, styles and workers under a non-UTF-8 default locale, matching output bytes, and the required two-worker build shape.
+
 Use Python with Playwright and Chromium. Recording also requires ffmpeg and ffprobe on PATH. With Playwright installed, run these commands from this review folder.
 
 ```sh
